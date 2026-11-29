@@ -198,6 +198,5 @@ jobs:
           token_b64="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
           git -c http.extraheader="AUTHORIZATION: basic $token_b64" push origin HEAD:refs/heads/main
 
-          echo "## Result" >> "$GITHUB_STEP_SUMMARY"
-          echo >> "$GITHUB_STEP_SUMMARY"
-          echo "Validated change pushed to main: `$(git rev-parse --short HEAD)`." >> "$GITHUB_STEP_SUMMARY"
+          short_sha="$(git rev-parse --short HEAD)"
+          echo "Validated change pushed to main: $short_sha" >> "$GITHUB_STEP_SUMMARY"
