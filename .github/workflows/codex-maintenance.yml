@@ -142,7 +142,7 @@ jobs:
           git apply /tmp/codex-patch/human-origins-maintenance.patch
           git add -A
           changed_files="$(git diff --cached --name-only)"
-          if printf '%s\n' "$changed_files" | grep -Eq '^(\.github/|AGENTS\.md$|\.cms-data/|(^|/)\.env($|\.)'; then
+          if printf '%s\n' "$changed_files" | grep -Eq '^(\.github/|AGENTS\.md$|\.cms-data/|(^|/)\.env($|\.))'; then
             echo "::error::Patch touches a protected path. No changes will be pushed."
             printf '%s\n' "$changed_files"
             exit 1
