@@ -142,10 +142,21 @@ jobs:
           git apply /tmp/codex-patch/human-origins-maintenance.patch
           git add -A
           changed_files="$(git diff --cached --name-only)"
-          if printf '%s\n' "$changed_files" | grep -Eq '^(\.github/|AGENTS\.md$|docs/HUMAN-ORIGINS-FIX-PLAN\.md$|tests/plan-integrity\.test\.ts$|\.cms-data/|(^|/)\.env($|\.))'; then
+          if printf '%s\\n' "$changed_files" | grep -Eq '^(\\.github/|AGENTS\\.md$|\\.cms-data/|(^|/)\\.env($|\\.))'; then
             echo "::error::Patch touches a protected path. No changes will be pushed."
-            printf '%s\n' "$changed_files"
+            printf '%s\\n' "$changed_files"
             exit 1
+          fi
+
+          audit_paths="$(printf '%s\\n' "$changed_files" | grep -E '^(docs/HUMAN-ORIGINS-FIX-PLAN\\.md|tests/plan-integrity\\.test\\.ts)$' || true)"
+          if [ -n "$audit_paths" ]; then
+            expected_paths="$(printf '%s\\n' 'docs/HUMAN-ORIGINS-FIX-PLAN.md' 'tests/plan-integrity.test.ts' | sort)"
+            actual_paths="$(printf '%s\\n' "$changed_files" | sort)"
+            if [ "$actual_paths" != "$expected_paths" ]; then
+              echo "::error::The audit plan and its SHA-256 pin may only be updated together in an audit-only patch."
+              printf '%s\\n' "$changed_files"
+              exit 1
+            fi
           fi
           git reset --quiet
           git diff --check
