@@ -1,0 +1,203 @@
+name: Scheduled Codex Maintenance
+
+on:
+  schedule:
+    - cron: "0 */8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-codex-maintenance-main
+  cancel-in-progress: false
+
+jobs:
+  codex:
+    name: Prepare one safe maintenance patch
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      base_sha: ${{ steps.base.outputs.sha }}
+      changed: ${{ steps.patch.outputs.changed }}
+      final_message: ${{ steps.run_codex.outputs.final-message }}
+    steps:
+      - name: Require OpenAI API key
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::error::Add OPENAI_API_KEY under Settings > Secrets and variables > Actions to enable scheduled Codex maintenance."
+            exit 1
+          fi
+
+      - name: Check out main without persisting credentials
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Record starting commit
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up project Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run Codex
+        id: run_codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt-file: .github/codex/maintenance.md
+          permission-profile: ":workspace"
+          safety-strategy: drop-sudo
+
+      - name: Record Codex report
+        if: always()
+        env:
+          CODEX_REPORT: ${{ steps.run_codex.outputs.final-message }}
+        run: |
+          {
+            echo "## Codex maintenance report"
+            echo
+            printf '%s\n' "$CODEX_REPORT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Package patch
+        id: patch
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Patch"
+              echo
+              echo "No repository changes were produced."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            git diff --cached --binary > /tmp/human-origins-maintenance.patch
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "A patch was created for validation in the next job." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git reset --quiet
+
+      - name: Upload patch
+        if: steps.patch.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: human-origins-maintenance-patch
+          path: /tmp/human-origins-maintenance.patch
+          if-no-files-found: error
+          retention-days: 1
+
+  validate-and-push:
+    name: Validate patch and push to main
+    needs: codex
+    if: needs.codex.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Check out current main without persisting credentials
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Ensure main has not moved
+        env:
+          EXPECTED_BASE_SHA: ${{ needs.codex.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD)"
+          if [ "$actual_sha" != "$EXPECTED_BASE_SHA" ]; then
+            echo "::error::main changed while Codex was preparing the patch. Nothing was applied or pushed; rerun against the latest main."
+            exit 1
+          fi
+
+      - name: Download Codex patch
+        uses: actions/download-artifact@v4
+        with:
+          name: human-origins-maintenance-patch
+          path: /tmp/codex-patch
+
+      - name: Apply patch and enforce protected paths
+        run: |
+          set -euo pipefail
+          git apply --check /tmp/codex-patch/human-origins-maintenance.patch
+          git apply /tmp/codex-patch/human-origins-maintenance.patch
+          git add -A
+          changed_files="$(git diff --cached --name-only)"
+          if printf '%s\n' "$changed_files" | grep -Eq '^(\.github/|AGENTS\.md$|docs/HUMAN-ORIGINS-FIX-PLAN\.md$|tests/plan-integrity\.test\.ts$|\.cms-data/|(^|/)\.env($|\.))'; then
+            echo "::error::Patch touches a protected path. No changes will be pushed."
+            printf '%s\n' "$changed_files"
+            exit 1
+          fi
+          git reset --quiet
+          git diff --check
+
+      - name: Set up project Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run full release gate
+        env:
+          SITE_URL: https://example.com
+        run: npm run qa:release
+
+      - name: Install Chromium for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run non-visual end-to-end tests
+        run: npm run test:e2e -- --grep-invert "visual:"
+        env:
+          CMS_ADMIN_PASSWORD: ci-only-password
+
+      - name: Push validated commit to main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_BASE_SHA: ${{ needs.codex.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          remote_sha="$(git rev-parse origin/main)"
+          if [ "$remote_sha" != "$EXPECTED_BASE_SHA" ]; then
+            echo "::error::main advanced during validation. Refusing to push; no force push or rebase will be attempted."
+            exit 1
+          fi
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes remain after validation; skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(maintenance): apply validated scheduled improvement"
+
+          token_b64="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c http.extraheader="AUTHORIZATION: basic $token_b64" push origin HEAD:refs/heads/main
+
+          echo "## Result" >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          echo "Validated change pushed to main: `$(git rev-parse --short HEAD)`." >> "$GITHUB_STEP_SUMMARY"
