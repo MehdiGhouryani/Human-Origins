@@ -12,6 +12,15 @@ const measure=(value:unknown)=>{
   return {rawBytes:Buffer.byteLength(json),gzipBytes:gzipSync(json).byteLength}
 }
 
+// These are the exact collections named by phase 7.3. Keep graph inputs out of this set.
+const phase73=['publications','sources','specimens','occurrences','materialEntities','sites','siteContexts'] as const
+const candidatePayload=Object.fromEntries(phase73.map(name=>{
+  const value=bootstrap[name]
+  if(!Array.isArray(value)) throw new Error(`Phase 7.3 candidate "${name}" is no longer an array.`)
+  return [name,value]
+}))
+const candidate=measure(candidatePayload)
+
 const fields=Object.entries(bootstrap).map(([name,value])=>({
   name,
   ...(Array.isArray(value)?{items:value.length}:{}),
@@ -19,16 +28,12 @@ const fields=Object.entries(bootstrap).map(([name,value])=>({
 })).sort((a,b)=>b.rawBytes-a.rawBytes)
 
 const whole=measure(bootstrap)
-const phase73=['publications','sources','specimens','occurrences','materialEntities','sites','siteContexts']
-const selected=fields.filter(field=>phase73.includes(field.name))
-const selectedRaw=selected.reduce((sum,field)=>sum+field.rawBytes,0)
-const selectedGzip=selected.reduce((sum,field)=>sum+field.gzipBytes,0)
 
-console.log('── Explorer bootstrap payload (read-only) ──')
+console.log('── Explorer bootstrap JSON payload (read-only; not React Flight wire size) ──')
 console.log(`whole object: ${whole.rawBytes} raw bytes · ${whole.gzipBytes} gzip bytes`)
-console.log('top-level fields:')
+console.log('top-level fields (each field measured as a separate JSON value; gzip values are not additive):')
 for(const field of fields){
   const count='items' in field? ` · ${field.items} items`:''
   console.log(`  ${field.name.padEnd(28)} ${String(field.rawBytes).padStart(9)} raw · ${String(field.gzipBytes).padStart(8)} gzip${count}`)
 }
-console.log(`phase 7.3 candidates (sum of field payloads; shared keys/container overhead excluded): ${selectedRaw} raw · ${selectedGzip} gzip bytes`)
+console.log(`phase 7.3 candidates together (one JSON object including keys/container): ${candidate.rawBytes} raw · ${candidate.gzipBytes} gzip bytes`)
