@@ -15,7 +15,7 @@ try{
   execFileSync(process.execPath,[join(out,'scripts/audit-bootstrap-payload-entry.js')],{
     cwd:root,
     stdio:'inherit',
-    env:{...process.env,NODE_OPTIONS:nodeOptions},
+    env:{...process.env,NODE_OPTIONS:nodeOptions,NODE_PATH:join(root,'node_modules')},
   })
 }finally{
   rmSync(out,{recursive:true,force:true})
