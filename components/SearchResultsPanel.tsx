@@ -1,25 +1,52 @@
-import {ExternalLink} from 'lucide-react'
-import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
-import {searchExplorerCatalog} from '../features/explorer/selectors'
-import {groupSearchResults,normalizeQuery} from '../features/search/targets'
+'use client'
 
-/**
- * In-flow search results for `/?q=…`. Rendered in normal document flow (never fixed or offset against the viewport), so it
- * works without JavaScript, is shareable as a URL, and cannot collide with the header at any width.
- */
-export default function SearchResultsPanel({bootstrap,query,onClear,onSelectTaxon}:{bootstrap:ExplorerBootstrap;query:string;onClear:()=>void;onSelectTaxon:(id:string)=>void}){
+import {useEffect,useState} from 'react'
+import {ExternalLink} from 'lucide-react'
+import {normalizeQuery} from '../features/search/targets'
+
+type SearchItem={id:string;title:string;subtitle?:string;href:string;external:boolean}
+type SearchGroup={kind:string;label:string;items:SearchItem[]}
+type SearchResponse={query:string;total:number;groups:SearchGroup[]}
+type SearchSnapshot={query:string;response?:SearchResponse;error:boolean}
+
+export default function SearchResultsPanel({query,onClear,onSelectTaxon}:{query:string;onClear:()=>void;onSelectTaxon:(id:string)=>void}){
   const q=normalizeQuery(query)
+  const [snapshot,setSnapshot]=useState<SearchSnapshot>({query:'',error:false})
+
+  useEffect(()=>{
+    if(q.length<2) return
+    let active=true
+    void fetch(`/api/search?q=${encodeURIComponent(q)}`,{cache:'no-store',headers:{Accept:'application/json'}})
+      .then(async response=>{
+        if(!response.ok) throw new Error(`Search request failed (${response.status})`)
+        return await response.json() as SearchResponse
+      })
+      .then(response=>{
+        if(active&&response.query===q) setSnapshot({query:q,response,error:false})
+        else if(active) setSnapshot({query:q,error:true})
+      })
+      .catch(()=>{
+        if(active) setSnapshot({query:q,error:true})
+      })
+    return ()=>{active=false}
+  },[q])
+
   if(q.length<2) return null
-  const groups=groupSearchResults(bootstrap,searchExplorerCatalog(bootstrap,q,80))
-  const total=groups.reduce((sum,g)=>sum+g.items.length,0)
+  const response=snapshot.query===q?snapshot.response:undefined
+  const error=snapshot.query===q&&snapshot.error
+
   return <section className="search-page" aria-labelledby="search-page-title">
-    <h2 id="search-page-title">{total?`${total} ${total===1?'result':'results'} for “${q}”`:`No results for “${q}”`}</h2>
-    {total===0&&<p className="empty-state">Nothing in the atlas matches that. Try a taxon name (for example “erectus”), a site, or a source title. Searching covers taxa, specimens, sites, evidence, claims, sources, publications and institutions.</p>}
-    {groups.map(group=><div key={group.kind} className="search-page-group"><h3>{group.label}</h3><ul>{group.items.map(item=><li key={`${item.kind}:${item.id}`}>
-      {item.kind==='taxon'?<button type="button" className="search-taxon" onClick={()=>onSelectTaxon(String(item.id))}><strong>{item.title}</strong>{item.subtitle&&<small>{item.subtitle}</small>}</button>:<a href={item.target.href} {...(item.target.external?{target:'_blank',rel:'noopener noreferrer'}:{})}>
-        <strong>{item.title}</strong>{item.subtitle&&<small>{item.subtitle}</small>}
-        {item.target.external&&<><ExternalLink size={12} aria-hidden="true"/><span className="sr-only"> (opens in a new tab)</span></>}
-      </a>}</li>)}</ul></div>)}
+    {!response&&!error&&<p role="status">Searching the full atlas catalogue…</p>}
+    {error&&<p role="alert">Search is temporarily unavailable. Please try again.</p>}
+    {response&&<>
+      <h2 id="search-page-title">{response.total? `${response.total} ${response.total===1?'result':'results'} for “${q}”`:`No results for “${q}”`}</h2>
+      {response.total===0&&<p className="empty-state">Nothing in the atlas matches that. Try a taxon name (for example “erectus”), a site, or a source title. Searching covers taxa, specimens, sites, evidence, claims, sources, publications and institutions.</p>}
+      {response.groups.map(group=><div key={group.kind} className="search-page-group"><h3>{group.label}</h3><ul>{group.items.map(item=><li key={`${group.kind}:${item.id}`}>
+        {group.kind==='taxon'?<button type="button" className="search-taxon" onClick={()=>onSelectTaxon(item.id)}><strong>{item.title}</strong>{item.subtitle&&<small>{item.subtitle}</small>}</button>:<a href={item.href} {...(item.external?{target:'_blank',rel:'noopener noreferrer'}:{})}>
+          <strong>{item.title}</strong>{item.subtitle&&<small>{item.subtitle}</small>}
+          {item.external&&<><ExternalLink size={12} aria-hidden="true"/><span className="sr-only"> (opens in a new tab)</span></>}
+        </a>}</li>)}</ul></div>)}
+    </>}
     <p><button type="button" className="search-clear" onClick={onClear}>Clear search</button></p>
   </section>
 }

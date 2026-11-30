@@ -78,6 +78,8 @@ export type ExplorerBootstrap={
   graph:ExplorerGraph
   /** Editorial defaults (validated against the catalogue by tests); components never name taxon ids. */
   featured:{defaultTaxonId:string;compareTaxonIds:readonly string[]}
+  /** Compact capability index only; full site records are deferred to the atlas request. */
+  taxaWithMappedSites:readonly string[]
   schemaVersion:string
   fingerprint:string
   species:readonly ExplorerSpecies[]
@@ -351,6 +353,7 @@ export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog
     release:catalogRuntimeMetadata.release,
     graph,
     featured:{defaultTaxonId:projection.defaultTaxonId||String(featured.defaultTaxonId),compareTaxonIds:featured.compareTaxonIds.map(String)},
+    taxaWithMappedSites:Object.freeze([...new Set(sites.flatMap(site=>site.relatedTaxonIds.map(String)))]),
     schemaVersion:catalogRuntimeMetadata.schemaVersion,
     fingerprint:isBase?catalogRuntimeMetadata.fingerprint:createCatalogFingerprint(contentCatalog),
     species,

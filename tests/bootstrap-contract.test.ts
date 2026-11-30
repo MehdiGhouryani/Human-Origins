@@ -47,6 +47,8 @@ describe('Explorer read model',()=>{
     expect(configuredCore.sources).toBeUndefined()
     expect(configuredCore.specimens).toBeUndefined()
     expect(configuredCore.sites).toBeUndefined()
+    expect(configuredCore.taxaWithMappedSites).toEqual(expect.arrayContaining(['sahelanthropus','habilis','boisei','robustus']))
+    expect(slim.taxaWithMappedSites).toEqual(full.taxaWithMappedSites)
     expect(slim.sources).toBeUndefined()
     expect(slim.publications).toBeUndefined()
     expect(slim.specimens).toBeUndefined()

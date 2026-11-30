@@ -60,8 +60,8 @@ async function runOnce(browser, scenario) {
   const pending = []
   page.on('requestfinished', (req) => {
     pending.push(req.sizes().then(
-      (s) => ({type: req.resourceType(), bytes: (s.responseBodySize || 0) + (s.responseHeadersSize || 0)}),
-      () => ({type: req.resourceType(), bytes: 0}),
+      (s) => ({type: req.resourceType(), url: req.url(), bytes: (s.responseBodySize || 0) + (s.responseHeadersSize || 0)}),
+      () => ({type: req.resourceType(), url: req.url(), bytes: 0}),
     ))
   })
   await page.goto(opts.base + scenario.path, {waitUntil: 'load', timeout: 120000})
@@ -106,8 +106,12 @@ async function runOnce(browser, scenario) {
     bytes[k] += s.bytes
   }
   bytes.total = Object.values(bytes).reduce((a, b) => a + b, 0)
+  const scriptResources=sizes
+    .filter(item=>item.type==='script')
+    .map(item=>({path:new URL(item.url).pathname,bytes:item.bytes}))
+    .sort((a,b)=>b.bytes-a.bytes)
   await context.close()
-  return {...data, requests: sizes.length, bytes}
+  return {...data, requests: sizes.length, bytes, scriptResources}
 }
 
 const commit = (() => { try { return execSync('git rev-parse --short HEAD').toString().trim() } catch { return 'unknown' } })()
@@ -128,6 +132,10 @@ try {
       controlsAboveFold: pick((r) => r.controlsAboveFold), controlsNonGraph: pick((r) => r.controlsNonGraph),
       requests: pick((r) => r.requests),
       bytes: {document: bytesOf('document'), script: bytesOf('script'), stylesheet: bytesOf('stylesheet'), image: bytesOf('image'), font: bytesOf('font'), other: bytesOf('other'), total: bytesOf('total')},
+      scriptResources: [...new Set(runs.flatMap(run=>run.scriptResources.map(item=>item.path)))].map(path=>({
+        path,
+        bytes:median(runs.map(run=>run.scriptResources.find(item=>item.path===path)?.bytes??0)),
+      })).sort((a,b)=>b.bytes-a.bytes),
       lcpRuns: runs.map((r) => r.lcp),
       tbtRuns: runs.map((r) => r.tbt),
     }

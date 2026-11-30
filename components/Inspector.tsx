@@ -1,15 +1,17 @@
 'use client'
 import {useEffect,useMemo,useState} from 'react'
+import dynamic from 'next/dynamic'
+import {useExplorerResearchData} from '../features/explorer/useResearchData'
 import Link from 'next/link'
 import {evidenceClassLabel} from '../domain/media-slots'
 import {Bookmark,ChevronRight,ExternalLink,Image as ImageIcon,X,ArrowRight,MapPin,GitBranch} from 'lucide-react'
 import {motion} from 'motion/react'
 import MediaImage from './MediaImage'
 import type {ExplorerSpecies as Species} from '../features/explorer/types'
-import EvidenceGraph from './EvidenceGraph'
-import SourceIntelligence from './SourceIntelligence'
-import RelationshipHypotheses from './RelationshipHypotheses'
-import {getExplorerEvidenceForTaxon,getExplorerEvidenceSites,getExplorerSourceById,getExplorerSourcesForTaxon,getExplorerSpeciesList} from '../features/explorer/selectors'
+const EvidenceGraph=dynamic(()=>import('./EvidenceGraph'))
+const SourceIntelligence=dynamic(()=>import('./SourceIntelligence'))
+const RelationshipHypotheses=dynamic(()=>import('./RelationshipHypotheses'))
+import {getExplorerEvidenceForTaxon,getExplorerSourceById,getExplorerSourcesForTaxon,getExplorerSpeciesList} from '../features/explorer/selectors'
 import {LIFESTYLE_TOPICS,factTopic,factsByTopic} from '../domain/facts'
 import {rangesOverlap} from '../domain/time'
 import {isInferredNode,taxonStatusLabel} from '../domain/taxon-model'
@@ -39,15 +41,16 @@ function EvidenceList({bootstrap,records,researchData}:{bootstrap:ExplorerBootst
   </li>)}</ul>
 }
 
-type Props={bootstrap:ExplorerBootstrap;species:Species;bookmarked:boolean;onToggleBookmark:()=>boolean;onRevealSite:(id:string)=>void;onClose?:()=>void;open?:boolean;initialTab?:InspectorTab;researchData?:ExplorerResearchData}
+type Props={bootstrap:ExplorerBootstrap;species:Species;bookmarked:boolean;onToggleBookmark:()=>boolean;onRevealSite:(id:string)=>void;onClose?:()=>void;open?:boolean;initialTab?:InspectorTab}
 export type InspectorTab=Tab
 
 /**
  * The profile of the selected species. It stays mounted while the species changes: only its content fades, so the
  * panel never blanks. On wide screens it is a column; below 1024px it is a bottom sheet that `open` shows.
  */
-export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark,onRevealSite,onClose,open=false,initialTab='Overview',researchData}:Props){
+export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark,onRevealSite,onClose,open=false,initialTab='Overview'}:Props){
   const [tab,setTab]=useState<Tab>(initialTab)
+  const researchData=useExplorerResearchData({scope:'taxon',taxonId:species.id},tab==='Evidence')
   const [saveMessage,setSaveMessage]=useState('')
   const m=species.media.find(item=>item.roles.includes('profile-portrait')&&!item.placeholder) ??
     species.media.find(item=>item.roles.includes('profile-portrait')) ??
@@ -59,7 +62,7 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
   const geneticRecords=useMemo(()=>evidence.filter(r=>r.kind==='genetics'),[evidence])
   const archaeologyRecords=useMemo(()=>evidence.filter(r=>r.kind==='archaeology'),[evidence])
   // The map has something of this taxon to show only if a registered site names it, or (for H. sapiens) a migration corridor exists.
-  const hasMapRange=useMemo(()=>species.id==='sapiens'||getExplorerEvidenceSites(bootstrap,researchData).some(site=>site.relatedTaxonIds.map(String).includes(species.id)),[bootstrap,species.id,researchData])
+  const hasMapRange=species.id==='sapiens'||bootstrap.taxaWithMappedSites.includes(species.id)
   const geneFlow=useMemo(()=>relationsOf(species.id,bootstrap.relationships).geneFlow,[bootstrap,species.id])
   const lifestyleFacts=factsByTopic(species.facts,...LIFESTYLE_TOPICS)
   const otherFacts=species.facts.filter(([label])=>factTopic(label)==='other')

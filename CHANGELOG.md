@@ -131,4 +131,7 @@
 - The baseline recorded mobile TBT 191 ms on Compare and 115 ms on About; Migration was 221 ms and remains above the 200 ms budget. Home and species are graph-bearing routes and remain exempt under the frozen-graph owner decision. The baseline is a reference point, not phase acceptance.
 - Began phase 7.3 by separating taxon-, atlas- and relationship-scoped research records from the initial client bootstrap. Search remains server-side; graph records and indexes are unchanged.
 - The phase 7.3 payload diagnostic now measures the actual slim initial bootstrap separately from taxon, atlas and relationship projections; its comparison still retains the seven full-catalog research arrays. JSON sizes remain explicitly distinct from React Flight wire bytes.
+- Corrected search after bootstrap slimming: the query panel now calls `/api/search`, which searches the full server-side catalogue and returns grouped display records, including sites, specimens, sources and publications. Added an end-to-end regression test using the Dmanisi/D2282 records.
+- Taxon evidence records are now requested only when the profile's Evidence tab or the dedicated Evidence view opens. A compact `taxaWithMappedSites` ID summary preserves the existing Map range action without restoring the site records to the initial payload.
+- Split search, Compare, Journey, relationship-table and profile Evidence panels into interaction-triggered chunks. The five-run performance artifact now records each loaded script chunk's URL path and transferred bytes to support targeted bundle analysis.
 
