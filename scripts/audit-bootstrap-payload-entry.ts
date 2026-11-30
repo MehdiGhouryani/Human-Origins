@@ -1,3 +1,5 @@
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {dirname,resolve} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {buildExplorerBootstrap} from '../features/explorer/bootstrap'
 
@@ -28,6 +30,14 @@ const fields=Object.entries(bootstrap).map(([name,value])=>({
 })).sort((a,b)=>b.rawBytes-a.rawBytes)
 
 const whole=measure(bootstrap)
+const report={
+  schema:'bootstrap-payload/1',
+  measuredAt:new Date().toISOString(),
+  measurement:'JSON serialization of buildExplorerBootstrap; not the React Flight wire payload.',
+  whole,
+  phase73Candidates:{names:phase73,...candidate},
+  fields,
+}
 
 console.log('── Explorer bootstrap JSON payload (read-only; not React Flight wire size) ──')
 console.log(`whole object: ${whole.rawBytes} raw bytes · ${whole.gzipBytes} gzip bytes`)
@@ -37,3 +47,11 @@ for(const field of fields){
   console.log(`  ${field.name.padEnd(28)} ${String(field.rawBytes).padStart(9)} raw · ${String(field.gzipBytes).padStart(8)} gzip${count}`)
 }
 console.log(`phase 7.3 candidates together (one JSON object including keys/container): ${candidate.rawBytes} raw · ${candidate.gzipBytes} gzip bytes`)
+
+const output=process.env.BOOTSTRAP_PAYLOAD_OUT
+if(output){
+  const target=resolve(output)
+  mkdirSync(dirname(target),{recursive:true})
+  writeFileSync(target,JSON.stringify(report,null,2)+'\\n')
+  console.log(`written ${target}`)
+}
