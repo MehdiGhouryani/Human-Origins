@@ -33,6 +33,9 @@ const whole=measure(bootstrap)
 const report={
   schema:'bootstrap-payload/1',
   measuredAt:new Date().toISOString(),
+  commit:process.env.GITHUB_SHA??'local',
+  runtime:{node:process.version,platform:process.platform,arch:process.arch},
+  source:'Built-in content catalog; published CMS media/copy are not included.',
   measurement:'JSON serialization of buildExplorerBootstrap; not the React Flight wire payload.',
   whole,
   phase73Candidates:{names:phase73,...candidate},
