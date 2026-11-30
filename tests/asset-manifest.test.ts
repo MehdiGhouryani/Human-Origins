@@ -6,7 +6,7 @@ const root=resolve(import.meta.dirname,'..')
 
 describe('public asset manifest and retired assets',()=>{
   const manifest=JSON.parse(readFileSync(join(root,'public/assets/asset-manifest.json'),'utf8')) as {
-    assets:{id:string;path:string;sha256?:string}[]
+    assets:{id:string;path:string;sha256?:string;kind?:string}[]
     rules:Record<string,string>
   }
 
@@ -14,14 +14,24 @@ describe('public asset manifest and retired assets',()=>{
     expect(manifest.assets.some(asset=>asset.id==='hero-evolution')).toBe(false)
     expect(manifest.assets.some(asset=>asset.path==='/assets/hero-evolution.webp')).toBe(false)
     expect(existsSync(join(root,'public/assets/hero-evolution.webp'))).toBe(false)
+  })
+
+  it('tracks each responsive hero variant with an integrity hash',()=>{
+    const page=readFileSync(join(root,'app/page.tsx'),'utf8')
+    const expected=[
+      {id:'hero-mobile',file:'hero-mobile.webp'},
+      {id:'hero-tablet',file:'hero-tablet.webp'},
+      {id:'hero-desktop',file:'hero-desktop.webp'},
+    ]
     expect(manifest.rules.hero).toContain('hero-mobile.webp')
     expect(manifest.rules.hero).toContain('hero-tablet.webp')
     expect(manifest.rules.hero).toContain('hero-desktop.webp')
-  })
 
-  it('keeps all responsive hero variants present and wired into the home page',()=>{
-    const page=readFileSync(join(root,'app/page.tsx'),'utf8')
-    for(const file of ['hero-mobile.webp','hero-tablet.webp','hero-desktop.webp']){
+    for(const {id,file} of expected){
+      const path=`/assets/${file}`
+      const asset=manifest.assets.find(item=>item.id===id)
+      expect(asset?.path,path).toBe(path)
+      expect(asset?.sha256,path).toMatch(/^[a-f0-9]{64}$/)
       expect(existsSync(join(root,'public/assets',file)),file).toBe(true)
       expect(page).toContain(file)
     }
