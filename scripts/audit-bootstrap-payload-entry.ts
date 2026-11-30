@@ -52,6 +52,6 @@ const output=process.env.BOOTSTRAP_PAYLOAD_OUT
 if(output){
   const target=resolve(output)
   mkdirSync(dirname(target),{recursive:true})
-  writeFileSync(target,JSON.stringify(report,null,2)+'\\n')
+  writeFileSync(target,JSON.stringify(report,null,2)+'\n')
   console.log(`written ${target}`)
 }
