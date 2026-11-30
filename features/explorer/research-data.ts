@@ -19,7 +19,7 @@ export type ExplorerResearchData={
   siteContexts:readonly CanonicalSiteContextRecord[]
 }
 
-const freeze=<T,>(items:T[]):readonly T[]=>Object.freeze(items)
+const freeze=<T,>(items:readonly T[]):readonly T[]=>Object.freeze([...items])
 const idOf=(value:unknown)=>String(value)
 const collectPublications=(bootstrap:ExplorerBootstrap,sources:readonly ClientSourceRecord[])=>{
   const ids=new Set(sources.map(source=>source.publicationId).filter((id):id is NonNullable<typeof id>=>id!==undefined).map(idOf))
