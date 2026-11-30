@@ -1,0 +1,70 @@
+name: Performance baseline
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'content/**'
+      - 'domain/**'
+      - 'features/**'
+      - 'infrastructure/**'
+      - 'presentation/**'
+      - 'public/**'
+      - 'scripts/perf-baseline.mjs'
+      - 'tests/perf/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'playwright.config.ts'
+      - '.github/workflows/performance-baseline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start production server
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/human-origins-next.log 2>&1 &
+          echo $! > /tmp/human-origins-next.pid
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:3000/about > /dev/null; then
+              echo "Production server is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/human-origins-next.log
+          echo "Production server did not become ready." >&2
+          exit 1
+
+      - name: Measure five-run performance medians
+        run: npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out tests/perf/baseline.json
+
+      - name: Upload performance baseline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-baseline-${{ github.sha }}
+          path: tests/perf/baseline.json
+          if-no-files-found: ignore
+          retention-days: 30
