@@ -35,14 +35,16 @@ export function resolveSearchTarget(bootstrap:ExplorerBootstrap,result:SearchRes
 /** Groups results by type in a fixed, meaningful order, capping each group so one type cannot crowd out the rest. */
 export function groupSearchResults(bootstrap:ExplorerBootstrap,results:readonly SearchResult[],perKind=5):SearchGroup[]{
   const groups:SearchGroup[]=[]
-  const seenExternal=new Set<string>()   // a source and its publication share one URL: list it once, under the first type
+  const seenExternalByKind=new Map<SearchResultKind,Set<string>>()   // keep distinct source/publication records; only collapse duplicate links within a result type
   for(const kind of SEARCH_KIND_ORDER){
     const items:ResolvedSearchResult[]=[]
     for(const result of results){
       if(result.kind!==kind) continue
       const target=resolveSearchTarget(bootstrap,result)
-      if(!target||(target.external&&seenExternal.has(target.href))) continue
-      if(target.external) seenExternal.add(target.href)
+      if(!target) continue
+      const seenExternal=seenExternalByKind.get(kind)??new Set<string>()
+      if(target.external&&seenExternal.has(target.href)) continue
+      if(target.external){seenExternal.add(target.href);seenExternalByKind.set(kind,seenExternal)}
       items.push({...result,target})
       if(items.length>=perKind) break
     }
