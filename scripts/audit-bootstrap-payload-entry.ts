@@ -2,7 +2,11 @@ import {gzipSync} from 'node:zlib'
 import {buildExplorerBootstrap} from '../features/explorer/bootstrap'
 
 const bootstrap=buildExplorerBootstrap()
-const serialize=(value:unknown)=>JSON.stringify(value)
+const serialize=(value:unknown):string=>{
+  const json=JSON.stringify(value)
+  if(json===undefined) throw new Error('A bootstrap field cannot be serialized as JSON.')
+  return json
+}
 const measure=(value:unknown)=>{
   const json=serialize(value)
   return {rawBytes:Buffer.byteLength(json),gzipBytes:gzipSync(json).byteLength}
