@@ -14,6 +14,8 @@ on:
       - 'presentation/**'
       - 'public/**'
       - 'scripts/perf-baseline.mjs'
+      - 'scripts/audit-bootstrap-payload.mjs'
+      - 'scripts/audit-bootstrap-payload-entry.ts'
       - 'tests/perf/**'
       - 'package.json'
       - 'package-lock.json'
@@ -41,6 +43,9 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      - name: Measure normalized bootstrap payload
+        run: npm run audit:bootstrap-payload -- --json "$RUNNER_TEMP/bootstrap-payload.json"
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
@@ -67,6 +72,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: performance-baseline-${{ github.sha }}
-          path: tests/perf/baseline.json
+          path: |
+            tests/perf/baseline.json
+            ${{ runner.temp }}/bootstrap-payload.json
           if-no-files-found: ignore
           retention-days: 30
