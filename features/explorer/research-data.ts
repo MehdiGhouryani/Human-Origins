@@ -21,10 +21,6 @@ export type ExplorerResearchData={
 
 const freeze=<T,>(items:readonly T[]):readonly T[]=>Object.freeze([...items])
 const idOf=(value:unknown)=>String(value)
-const collectPublications=(bootstrap:ExplorerBootstrap,sources:readonly ClientSourceRecord[])=>{
-  const ids=new Set(sources.map(source=>source.publicationId).filter((id):id is NonNullable<typeof id>=>id!==undefined).map(idOf))
-  return freeze((bootstrap.publications??[]).filter(item=>ids.has(idOf(item.id))))
-}
 
 /** Projects the seven phase-7.3 arrays into the smallest request-specific public payload. */
 export function buildExplorerResearchData(

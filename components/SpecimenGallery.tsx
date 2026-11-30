@@ -9,7 +9,7 @@ import type {ExplorerResearchData} from '../features/explorer/research-data'
 type Props={bootstrap:ExplorerBootstrap;species:Species;onRevealSite?:(siteId:string)=>void;researchData?:ExplorerResearchData}
 
 export default function SpecimenGallery({bootstrap,species,onRevealSite,researchData}:Props){
- const records=useMemo(()=>getExplorerSpecimensForTaxon(bootstrap,species.id,researchData),[bootstrap,species.id])
+ const records=useMemo(()=>getExplorerSpecimensForTaxon(bootstrap,species.id,researchData),[bootstrap,species.id,researchData])
  const [selected,setSelected]=useState(records[0]?.id ?? '')
  const active=records.find(r=>r.id===selected) ?? records[0]
  if(!records.length) return <div className="specimen-empty"><Database size={16}/><strong>No specimen-level records linked yet.</strong><p>The species record is intentionally kept separate from unverified specimen claims. Add a source-backed specimen when an institutional record is available.</p></div>

@@ -71,7 +71,7 @@ export default function SourceIntelligence({bootstrap,species,researchData}:{boo
     const byId=new Map<string,SourceRecord>()
     merged.forEach(record=>byId.set(record.id,record))
     return Array.from(byId.values())
-  },[claims,species.id,bootstrap])
+  },[claims,species.id,bootstrap,researchData])
   const filtered=filter==='all'?records:records.filter(r=>r.type===filter)
   const peer=records.filter(r=>r.type==='primary-study'||r.type==='peer-reviewed-paper').length
   const institutional=records.filter(r=>r.type!=='primary-study'&&r.type!=='peer-reviewed-paper').length

@@ -42,20 +42,17 @@ export function useExplorerResearchData(
   const taxonId=request.scope==='taxon'?request.taxonId:undefined
   const key=scope==='taxon'? `taxon:${taxonId}`:scope
   const url=scope==='taxon'? `/api/explorer/research?taxon=${encodeURIComponent(taxonId??'')}`:`/api/explorer/research?scope=${scope}`
-  const [entry,setEntry]=useState<{key:string;data?:ExplorerResearchData}>({key})
+  const [entry,setEntry]=useState<{key:string;data?:ExplorerResearchData}>({key:''})
   useEffect(()=>{
+    if(!enabled) return
     let active=true
-    if(!enabled){setEntry({key});return ()=>{active=false}}
-    const cached=cache.get(key)
-    if(cached){setEntry({key,data:cached});return ()=>{active=false}}
-    setEntry({key})
     const query:ExplorerResearchRequest=scope==='taxon'?{scope:'taxon',taxonId:taxonId??''}:{scope}
     void load(query).then(data=>{
       if(active) setEntry({key,data})
     }).catch(()=>{
-      if(active) setEntry({key})
+      // Failed research data stays absent; core graph/catalog content remains available.
     })
     return ()=>{active=false}
   },[key,url,enabled,scope,taxonId])
-  return enabled&&entry.key===key?entry.data:undefined
+  return enabled?(entry.key===key?entry.data:cache.get(key)):undefined
 }
