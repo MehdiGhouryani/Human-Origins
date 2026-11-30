@@ -22,7 +22,7 @@ Reference for how the system is built and the rules it enforces. The work plan i
 | `components/`, `app/` | React UI; admin under `app/admin`, API under `app/api/admin` | `'use client'` files may not import infrastructure or `bootstrap` except types (`audit:runtime-boundaries`) |
 | `migrations/` | V21 → V23 append-only migration manifest | Never delete legacy content without a disposition record |
 
-Data flow: `content/` → `buildResearchIndexes` / `buildResearchGraph` → `buildExplorerBootstrap(catalog, copy)` (server) → deep-frozen props (only the fields the browser reads; see `ClientPublicationRecord` and `ClientSourceRecord`) → client selectors. The public page calls `getLiveContent()`, which merges **published** CMS media/copy over the built-in catalog.
+Data flow: `content/` → `buildResearchIndexes` / `buildResearchGraph` → `buildExplorerBootstrap(catalog, copy)` (server) → deep-frozen core props for the first paint. Phase 7.3 keeps `publications`, `sources`, `specimens`, `occurrences`, `materialEntities`, `sites` and `siteContexts` out of the home-page client bootstrap. `features/explorer/research-data.ts` projects those records by taxon, atlas or relationship scope; `GET /api/explorer/research` serves the current public projection with `no-store`, and `useResearchData.ts` deduplicates and caches it in memory by scope/taxon. The species route builds and passes only that species' projection during SSR. Core graph records and indexes remain in the bootstrap. Search resolves the full catalog server-side and returns only grouped display fields and destinations. The public page calls `getLiveContent()`, which merges **published** CMS media/copy over the built-in catalog.
 
 ## 3. Data model
 
@@ -56,7 +56,7 @@ Data flow: `content/` → `buildResearchIndexes` / `buildResearchGraph` → `bui
 
 ## 5. Explorer runtime
 
-Server builds the bootstrap once per request; the client only reads it. URL state (`species`, `mode`, `time`, `site`, `q`, `journey`) is decoded once after mount (SSR-safe) and written back throttled. Explorer views (one tab bar, also shown above Compare): Tree, Timeline, Migration, Compare. Journey and Evidence are header destinations that keep the selected species. Profile tabs: Overview, Evidence (evidence graph, competing relationship hypotheses, claim ledger with provenance trail), Lifestyle.
+Server builds a small core bootstrap once per request; the client reads it and requests taxon/atlas research records only when the selected surface needs them. Site IDs remain in the frozen index so deep links can be validated before site records load. URL state (`species`, `mode`, `time`, `site`, `q`, `journey`) is decoded once after mount (SSR-safe) and written back throttled. Explorer views (one tab bar, also shown above Compare): Tree, Timeline, Migration, Compare. Journey and Evidence are header destinations that keep the selected species. Profile tabs: Overview, Evidence (evidence graph, competing relationship hypotheses, claim ledger with provenance trail), Lifestyle.
 
 **Migration atlas** (`components/MigrationGlobe.tsx` + `components/migration/` + `presentation/globe/`). Map-first stage; the page hero, species rail, global timebar and milestones are not rendered in this mode.
 * **Layers**: the base map (ocean, graticule, coastline) is drawn on a 2D canvas by the pure `drawBase`; markers and corridors are an SVG overlay that uses the *same* `makeProjection`, so both always align. Present-day Natural Earth land (public domain) is served from `public/geo` (`land-110m` at once, `land-50m` when idle and the connection is not data-saver or 2G; the detailed one is used only when zoomed in and the camera has settled).
@@ -68,7 +68,7 @@ Server builds the bootstrap once per request; the client only reads it. URL stat
 
 ## 5b. Species pages (`/species`, `/species/[id]`)
 
-Server-rendered per request from `getLiveContent()`. `features/explorer/dossier.ts` is the pure read model: lineage and gene flow from registered relationships only, coexistence by time overlap (never ancestry), sites with dating method, merged sources, previous/next, a **computed** completeness tier and schema.org `Taxon` JSON-LD. Unknown ids → `notFound()`. Canonical URLs, OG, `sitemap.xml` and `robots.txt` use `SITE_URL` (`infrastructure/site/url.ts`).
+Server-rendered per request from `getLiveContent()`. `features/explorer/dossier.ts` is the pure read model: lineage and gene flow from registered relationships only, coexistence by time overlap (never ancestry), taxon-scoped sites/specimens/sources from the research projection, previous/next, a **computed** completeness tier and schema.org `Taxon` JSON-LD. Unknown ids → `notFound()`. Canonical URLs, OG, `sitemap.xml` and `robots.txt` use `SITE_URL` (`infrastructure/site/url.ts`).
 
 ## 6. CMS (`/admin`)
 

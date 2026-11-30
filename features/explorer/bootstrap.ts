@@ -83,19 +83,26 @@ export type ExplorerBootstrap={
   species:readonly ExplorerSpecies[]
   relationships:readonly RelationshipRecord[]
   taxonNames:readonly TaxonNameRecord[]
-  siteContexts:readonly CanonicalSiteContextRecord[]
+  /** Present in server read models; omitted from public client bootstrap by phase 7.3. */
+  siteContexts?:readonly CanonicalSiteContextRecord[]
   media:readonly ExplorerMedia[]
-  sites:readonly EvidenceSite[]
+  /** Present in server read models; loaded on demand for the public client. */
+  sites?:readonly EvidenceSite[]
   evidence:readonly EvidenceRecord[]
   claims:readonly ProvenanceClaim[]
-  specimens:readonly ExplorerSpecimen[]
-  occurrences:readonly ExplorerOccurrence[]
+  /** Present in server read models; loaded on demand for the public client. */
+  specimens?:readonly ExplorerSpecimen[]
+  /** Present in server read models; loaded on demand for the public client. */
+  occurrences?:readonly ExplorerOccurrence[]
   migrationCorridors:readonly MigrationCorridorRecord[]
-  sources:readonly ClientSourceRecord[]
-  publications:readonly ClientPublicationRecord[]
+  /** Present in server read models; loaded on demand for the public client. */
+  sources?:readonly ClientSourceRecord[]
+  /** Present in server read models; loaded on demand for the public client. */
+  publications?:readonly ClientPublicationRecord[]
   institutions:readonly InstitutionRecord[]
   collections:readonly CollectionRecord[]
-  materialEntities:readonly MaterialEntityRecord[]
+  /** Present in server read models; loaded on demand for the public client. */
+  materialEntities?:readonly MaterialEntityRecord[]
   interpretationSets:readonly InterpretationSetRecord[]
   interpretationPositions:readonly InterpretationPositionRecord[]
   relationshipHypothesisSets:readonly RelationshipHypothesisSetRecord[]
@@ -255,7 +262,9 @@ function buildIndexes(
   })
 }
 
-export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog,copy:Readonly<Record<string,string>>={},graphConfig?:GraphConfig):ExplorerBootstrap{
+export type ExplorerBootstrapOptions={includeResearchData?:boolean}
+
+export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog,copy:Readonly<Record<string,string>>={},graphConfig?:GraphConfig,options:ExplorerBootstrapOptions={}):ExplorerBootstrap{
   const isBase=contentCatalog===baseCatalog
   // Oldest first everywhere (deck, species index, previous/next), regardless of the order taxa were added to the catalog.
   const species=contentCatalog.taxa.map(taxon=>toExplorerSpecies(taxon,contentCatalog)).sort((a,b)=>b.start-a.start||a.end-b.end||a.id.localeCompare(b.id))
@@ -347,23 +356,25 @@ export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog
     species,
     relationships,
     media,
-    sites,
     evidence,
     claims,
-    specimens,
-    occurrences,
     migrationCorridors,
-    sources,
-    publications,
     institutions,
     collections,
-    materialEntities:contentCatalog.materialEntities,
+    ...((options.includeResearchData??true)?{
+      sites,
+      specimens,
+      occurrences,
+      sources,
+      publications,
+      materialEntities:contentCatalog.materialEntities,
+    }:{}),
     interpretationSets,
     interpretationPositions,
     relationshipHypothesisSets,
     relationshipHypothesisPositions,
     taxonNames:contentCatalog.taxonNames,
-    siteContexts:contentCatalog.siteContexts,
+    ...((options.includeResearchData??true)?{siteContexts:contentCatalog.siteContexts}:{}),
     researchIndexes:isBase?baseResearchIndexes:buildResearchIndexes(contentCatalog),
     copy,
     indexes:buildIndexes(species,media,sources,publications,institutions,collections,contentCatalog.materialEntities,contentCatalog.taxonNames,contentCatalog.siteContexts,occurrences,sites,claims,evidence,specimens,interpretationSets,interpretationPositions,migrationCorridors),

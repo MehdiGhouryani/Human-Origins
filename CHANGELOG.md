@@ -125,3 +125,9 @@
 - Authored species pages exist for two species only.
 - The explorer payload is 290 KB before compression (45 KB gzip). Lazy-loading evidence data is not done.
 - Safari and Firefox were not tested.
+### 2026-11-30 — Phase 7 measurement and payload work
+
+- Added a reproducible Chromium performance baseline (five-run medians, mobile CPU ×4/Fast 4G, desktop unthrottled) and a bootstrap payload report to CI artifacts. The run on `4652006886838884b89b8fe6db8fb01556945567` completed successfully. Pre-7.3 reference: home HTML 72.7 KB; species HTML 84.4 KB; the seven research arrays total 149.3 KB raw / 25.2 KB gzip in the built-in catalog. This diagnostic is JSON serialization, not React Flight, and does not include live CMS media/copy.
+- The baseline recorded mobile TBT 191 ms on Compare and 115 ms on About; Migration was 221 ms and remains above the 200 ms budget. Home and species are graph-bearing routes and remain exempt under the frozen-graph owner decision. The baseline is a reference point, not phase acceptance.
+- Began phase 7.3 by separating taxon-, atlas- and relationship-scoped research records from the initial client bootstrap. Search remains server-side; graph records and indexes are unchanged.
+

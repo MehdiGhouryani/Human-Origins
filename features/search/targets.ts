@@ -22,12 +22,12 @@ const internal=(params:Record<string,string>):SearchTarget=>({href:`/?${new URLS
 export function resolveSearchTarget(bootstrap:ExplorerBootstrap,result:SearchResult):SearchTarget|null{
   switch(result.kind){
     case 'taxon': return bootstrap.species.some(t=>t.id===result.id)?internal({species:result.id,mode:'tree'}):null
-    case 'specimen': {const s=bootstrap.specimens.find(x=>String(x.id)===result.id);return s?internal({species:String(s.taxonId),mode:'evidence'}):null}
+    case 'specimen': {const s=(bootstrap.specimens??[]).find(x=>String(x.id)===result.id);return s?internal({species:String(s.taxonId),mode:'evidence'}):null}
     case 'evidence': {const e=bootstrap.evidence.find(x=>String(x.id)===result.id);return e?internal({species:String(e.taxonId),mode:'evidence'}):null}
     case 'claim': {const c=bootstrap.claims.find(x=>String(x.id)===result.id);return c?internal({species:String(c.taxonId),mode:'evidence'}):null}
-    case 'site': return bootstrap.sites.some(x=>String(x.id)===result.id)?internal({mode:'migration',site:result.id}):null
-    case 'source': {const url=safeExternalUrl(bootstrap.sources.find(x=>String(x.id)===result.id)?.url);return url?{href:url,external:true}:null}
-    case 'publication': {const url=safeExternalUrl(bootstrap.publications.find(x=>String(x.id)===result.id)?.url);return url?{href:url,external:true}:null}
+    case 'site': return (bootstrap.sites??[]).some(x=>String(x.id)===result.id)?internal({mode:'migration',site:result.id}):null
+    case 'source': {const url=safeExternalUrl((bootstrap.sources??[]).find(x=>String(x.id)===result.id)?.url);return url?{href:url,external:true}:null}
+    case 'publication': {const url=safeExternalUrl((bootstrap.publications??[]).find(x=>String(x.id)===result.id)?.url);return url?{href:url,external:true}:null}
     case 'institution': {const url=safeExternalUrl(bootstrap.institutions.find(x=>String(x.id)===result.id)?.website);return url?{href:url,external:true}:null}
   }
 }

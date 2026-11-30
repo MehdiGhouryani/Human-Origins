@@ -4,6 +4,7 @@ import {geoPath,type GeoPermissibleObjects} from 'd3-geo'
 import {Info,Layers3,List,Map as FlatMapIcon,Globe2,Minus,Plus,RotateCcw,ChevronUp} from 'lucide-react'
 import {getExplorerEvidenceSites,getExplorerSourceById,getExplorerSpeciesById} from '../features/explorer/selectors'
 import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
+import type {ExplorerResearchData} from '../features/explorer/research-data'
 import type {EvidenceKind} from '../domain/contracts'
 import {maToKa,formatAgeMa,getExploratoryTemporalWindow,evaluateSiteWindowOverlap,type TemporalMode} from '../domain/time'
 import {routes,globePalette} from '../presentation/migrationScene'
@@ -25,6 +26,7 @@ type Selection={type:'site'|'route';id:string}
 export type SpeciesOption={id:string;label:string}
 type Props={
   bootstrap:ExplorerBootstrap
+  researchData?:ExplorerResearchData
   /** Age of the map's moment, in Ma. */
   time:number
   selected:string
@@ -53,7 +55,7 @@ function usePrefersReducedMotion(){
   )
 }
 
-export default function MigrationGlobe({bootstrap,time,selected,speciesOptions,onSelectSpecies,onTimeChange,focusSite,onFocused,temporalMode:propTemporalMode,onTemporalModeChange}:Props){
+export default function MigrationGlobe({bootstrap,researchData,time,selected,speciesOptions,onSelectSpecies,onTimeChange,focusSite,onFocused,temporalMode:propTemporalMode,onTemporalModeChange}:Props){
   const stageRef=useRef<HTMLDivElement>(null)
   const [size,setSize]=useState<Size>({width:0,height:0})
   const [projectionKind,setProjectionKind]=useState<ProjectionKind>('globe')
@@ -224,10 +226,10 @@ export default function MigrationGlobe({bootstrap,time,selected,speciesOptions,o
   useEffect(()=>{resetRef.current=resetView},[resetView])
 
   // ---- evidence
-  const evidenceSites=getExplorerEvidenceSites(bootstrap)
+  const evidenceSites=getExplorerEvidenceSites(bootstrap,researchData)
   const timeMa=ka/1000
   const temporalWindow=useMemo(()=>getExploratoryTemporalWindow(timeMa),[timeMa])
-  const siteContextMap=useMemo(()=>new Map(bootstrap.siteContexts.map(context=>[String(context.siteId),context])),[bootstrap.siteContexts])
+  const siteContextMap=useMemo(()=>new Map((researchData?.siteContexts??bootstrap.siteContexts??[]).map(context=>[String(context.siteId),context])),[researchData?.siteContexts,bootstrap.siteContexts])
   const selectedSiteId=selection?.type==='site'?selection.id:null
   const siteEvaluations=useMemo(()=>{
     const map=new Map<string,ReturnType<typeof evaluateSiteWindowOverlap>>()
@@ -320,7 +322,7 @@ export default function MigrationGlobe({bootstrap,time,selected,speciesOptions,o
     if(selection?.type==='site'){
       const site=siteById.get(selection.id)
       if(site){
-        const source=getExplorerSourceById(bootstrap,String(site.sourceIds[0]??''))
+        const source=getExplorerSourceById(bootstrap,String(site.sourceIds[0]??''),researchData)
         const taxa=site.relatedTaxonIds.map(id=>getExplorerSpeciesById(bootstrap,String(id))?.short).filter(Boolean).join(' · ')||'Multi-taxon context'
         const context=siteContextMap.get(String(site.id))
         const evaluation=siteEvaluations.get(String(site.id))
@@ -331,7 +333,7 @@ export default function MigrationGlobe({bootstrap,time,selected,speciesOptions,o
       }
     }
     if(selection?.type==='route'&&activeRoute){
-      const source=activeRoute.sourceId?getExplorerSourceById(bootstrap,activeRoute.sourceId):undefined
+      const source=activeRoute.sourceId?getExplorerSourceById(bootstrap,activeRoute.sourceId,researchData):undefined
       return <RouteCard label={activeRoute.label} color={activeRoute.color} percent={Math.round(routeProgress(activeRoute.startKa,activeRoute.endKa)*100)} window={`${activeRoute.startKa}–${activeRoute.endKa} ka`} sourceTitle={source?.title} sourceUrl={source?.url} onClose={()=>setSelection(null)}/>
     }
     return <SceneCard index={sceneIndex} count={SCENE_COUNT} title={scene.title} subtitle={scene.subtitle} note={scene.note} following={follow} shelfNote={shelfOn} onFocus={()=>{setFollow(true);setFocusToken(token=>token+1)}}/>

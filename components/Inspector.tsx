@@ -17,6 +17,7 @@ import {relationsOf} from '../presentation/treeSelectors'
 import {findMedia,resolveMediaSrc} from '../presentation/mediaDelivery'
 import {taxonInitials} from './TaxonNavigator'
 import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
+import type {ExplorerResearchData} from '../features/explorer/research-data'
 import type {EvidenceRecord} from '../domain/contracts'
 
 const mediaLabels={'specimen-photo':'Specimen photograph','cast-photo':'Cast / museum photograph',reconstruction:'Scientific reconstruction','context-schematic':'Context schematic'} as const
@@ -30,35 +31,35 @@ const kaOrMa=(ageMa:number)=>ageMa>=1?`${ageMa} Ma`:`${Math.round(ageMa*1000)} k
 /** Distinguishes "the atlas holds no data" from "no evidence exists": the two are scientifically different statements. */
 const NoData=({what,short,hint}:{what:string;short:string;hint?:string})=><div className="empty-tab" role="note"><strong>No {what} data is represented for {short}.</strong><p>This describes what the atlas currently holds, not a finding that none exists.{hint?` ${hint}`:''}</p></div>
 
-function EvidenceList({bootstrap,records}:{bootstrap:ExplorerBootstrap;records:readonly EvidenceRecord[]}){
+function EvidenceList({bootstrap,records,researchData}:{bootstrap:ExplorerBootstrap;records:readonly EvidenceRecord[];researchData?:ExplorerResearchData}){
   return <ul className="evidence-list">{records.map(record=><li key={String(record.id)}>
     <strong>{record.title}</strong><small>{record.ageLabel}{record.datingMethod?` · ${record.datingMethod}`:''}</small>
     <p>{record.claim}</p>
-    <span className="evidence-list-sources">{record.sourceIds.map(id=>{const source=getExplorerSourceById(bootstrap,String(id));return source?<a key={String(id)} href={source.url} target="_blank" rel="noreferrer">{source.title}<span className="sr-only"> (opens in a new tab)</span><ExternalLink size={11} aria-hidden="true"/></a>:null})}</span>
+    <span className="evidence-list-sources">{record.sourceIds.map(id=>{const source=getExplorerSourceById(bootstrap,String(id),researchData);return source?<a key={String(id)} href={source.url} target="_blank" rel="noreferrer">{source.title}<span className="sr-only"> (opens in a new tab)</span><ExternalLink size={11} aria-hidden="true"/></a>:null})}</span>
   </li>)}</ul>
 }
 
-type Props={bootstrap:ExplorerBootstrap;species:Species;bookmarked:boolean;onToggleBookmark:()=>boolean;onRevealSite:(id:string)=>void;onClose?:()=>void;open?:boolean;initialTab?:InspectorTab}
+type Props={bootstrap:ExplorerBootstrap;species:Species;bookmarked:boolean;onToggleBookmark:()=>boolean;onRevealSite:(id:string)=>void;onClose?:()=>void;open?:boolean;initialTab?:InspectorTab;researchData?:ExplorerResearchData}
 export type InspectorTab=Tab
 
 /**
  * The profile of the selected species. It stays mounted while the species changes: only its content fades, so the
  * panel never blanks. On wide screens it is a column; below 1024px it is a bottom sheet that `open` shows.
  */
-export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark,onRevealSite,onClose,open=false,initialTab='Overview'}:Props){
+export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark,onRevealSite,onClose,open=false,initialTab='Overview',researchData}:Props){
   const [tab,setTab]=useState<Tab>(initialTab)
   const [saveMessage,setSaveMessage]=useState('')
   const m=species.media.find(item=>item.roles.includes('profile-portrait')&&!item.placeholder) ??
     species.media.find(item=>item.roles.includes('profile-portrait')) ??
     findMedia(species.media,species.defaultMediaId)
   const inferred=isInferredNode(species)
-  const linkedSources=useMemo(()=>getExplorerSourcesForTaxon(bootstrap,species.id),[bootstrap,species.id])
+  const linkedSources=useMemo(()=>getExplorerSourcesForTaxon(bootstrap,species.id,researchData),[bootstrap,species.id,researchData])
   const coexisting=useMemo(()=>inferred?[]:getExplorerSpeciesList(bootstrap).filter(o=>o.id!==species.id&&!isInferredNode(o)&&rangesOverlap({olderMa:species.start,youngerMa:species.end},{olderMa:o.start,youngerMa:o.end})),[bootstrap,species,inferred])
   const evidence=useMemo(()=>getExplorerEvidenceForTaxon(bootstrap,species.id),[bootstrap,species.id])
   const geneticRecords=useMemo(()=>evidence.filter(r=>r.kind==='genetics'),[evidence])
   const archaeologyRecords=useMemo(()=>evidence.filter(r=>r.kind==='archaeology'),[evidence])
   // The map has something of this taxon to show only if a registered site names it, or (for H. sapiens) a migration corridor exists.
-  const hasMapRange=useMemo(()=>species.id==='sapiens'||getExplorerEvidenceSites(bootstrap).some(site=>site.relatedTaxonIds.map(String).includes(species.id)),[bootstrap,species.id])
+  const hasMapRange=useMemo(()=>species.id==='sapiens'||getExplorerEvidenceSites(bootstrap,researchData).some(site=>site.relatedTaxonIds.map(String).includes(species.id)),[bootstrap,species.id,researchData])
   const geneFlow=useMemo(()=>relationsOf(species.id,bootstrap.relationships).geneFlow,[bootstrap,species.id])
   const lifestyleFacts=factsByTopic(species.facts,...LIFESTYLE_TOPICS)
   const otherFacts=species.facts.filter(([label])=>factTopic(label)==='other')
@@ -119,17 +120,17 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
           </>}
           {tab==='Evidence'&&<>
             {(geneticRecords.length>0||geneFlow.length>0)?<>
-              {geneticRecords.length>0&&<><h4 className="tab-subhead">Genetic evidence records</h4><EvidenceList bootstrap={bootstrap} records={geneticRecords}/></>}
-              {geneFlow.length>0&&<><h4 className="tab-subhead">Documented gene flow</h4><ul className="evidence-list">{geneFlow.map(l=>{const other=getExplorerSpeciesList(bootstrap).find(t=>t.id===(String(l.from)===species.id?String(l.to):String(l.from)));return <li key={String(l.id)}><strong>With {other?.short??'another population'}</strong>{l.eventAgeMa!==undefined&&<small>Dated signal ≈ {kaOrMa(l.eventAgeMa)} ago</small>}<p>{l.note??'Genetic evidence shows DNA moved between these populations.'}</p><span className="evidence-list-sources">{l.sourceIds.map(id=>{const s=getExplorerSourceById(bootstrap,String(id));return s?<a key={String(id)} href={s.url} target="_blank" rel="noreferrer">{s.title}<span className="sr-only"> (opens in a new tab)</span><ExternalLink size={11} aria-hidden="true"/></a>:null})}</span></li>})}</ul></>}
+              {geneticRecords.length>0&&<><h4 className="tab-subhead">Genetic evidence records</h4><EvidenceList bootstrap={bootstrap} records={geneticRecords} researchData={researchData}/></>}
+              {geneFlow.length>0&&<><h4 className="tab-subhead">Documented gene flow</h4><ul className="evidence-list">{geneFlow.map(l=>{const other=getExplorerSpeciesList(bootstrap).find(t=>t.id===(String(l.from)===species.id?String(l.to):String(l.from)));return <li key={String(l.id)}><strong>With {other?.short??'another population'}</strong>{l.eventAgeMa!==undefined&&<small>Dated signal ≈ {kaOrMa(l.eventAgeMa)} ago</small>}<p>{l.note??'Genetic evidence shows DNA moved between these populations.'}</p><span className="evidence-list-sources">{l.sourceIds.map(id=>{const s=getExplorerSourceById(bootstrap,String(id),researchData);return s?<a key={String(id)} href={s.url} target="_blank" rel="noreferrer">{s.title}<span className="sr-only"> (opens in a new tab)</span><ExternalLink size={11} aria-hidden="true"/></a>:null})}</span></li>})}</ul></>}
             </>:<NoData what="genetic" short={species.short} hint={species.evidence.includes('Genetics')?'The taxon is tagged with genetic evidence, but no itemised record is attached yet.':undefined}/>}
-            <EvidenceGraph bootstrap={bootstrap} species={species} onRevealSite={onRevealSite}/>
+            <EvidenceGraph bootstrap={bootstrap} species={species} onRevealSite={onRevealSite} researchData={researchData}/>
             <RelationshipHypotheses bootstrap={bootstrap} species={species}/>
             <div className="evidence-panel"><div className="evidence-head"><strong>Source-backed record</strong><span>{linkedSources.length} {linkedSources.length===1?'source':'sources'}</span></div>{linkedSources.map(s=><a className="source-card" key={s.id} href={s.url} target="_blank" rel="noreferrer"><span><b>{s.title}</b><small>{s.note}</small></span><ExternalLink size={14} aria-hidden="true"/><span className="sr-only">(opens in a new tab)</span></a>)}</div>
-            <SourceIntelligence bootstrap={bootstrap} species={species}/>
+            <SourceIntelligence bootstrap={bootstrap} species={species} researchData={researchData}/>
           </>}
           {tab==='Lifestyle'&&<>
             {lifestyleFacts.length>0&&<dl className="facts">{lifestyleFacts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
-            {archaeologyRecords.length>0&&<><h4 className="tab-subhead">Archaeological records</h4><EvidenceList bootstrap={bootstrap} records={archaeologyRecords}/></>}
+            {archaeologyRecords.length>0&&<><h4 className="tab-subhead">Archaeological records</h4><EvidenceList bootstrap={bootstrap} records={archaeologyRecords} researchData={researchData}/></>}
             {lifestyleFacts.length===0&&archaeologyRecords.length===0&&<NoData what="lifestyle or archaeology" short={species.short} hint={species.evidence.includes('Archaeology')?'The taxon is tagged with archaeological evidence; see the Evidence tab for the sources.':undefined}/>}
           </>}
         </div>

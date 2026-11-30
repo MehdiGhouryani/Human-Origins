@@ -29,6 +29,7 @@ import {Crosshair,GitBranch,List,Maximize2,Minus,Plus,Route} from 'lucide-react'
 import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
 import type {ExplorerSpecies} from '../features/explorer/types'
 import {getExplorerSourceById} from '../features/explorer/selectors'
+import type {ExplorerResearchData} from '../features/explorer/research-data'
 import {groupColors,relationshipColors} from '../presentation/palette'
 import {findMedia,resolveMediaSrc} from '../presentation/mediaDelivery'
 import {RELATION_SEMANTICS} from '../domain/relationship-semantics'
@@ -41,6 +42,7 @@ import {LineageList,buildLineageTree} from './LineageList'
 
 type Props={
   bootstrap:ExplorerBootstrap
+  researchData?:ExplorerResearchData
   selected:string
   setSelected:(id:string)=>void
   time:number
@@ -184,9 +186,9 @@ const GraphNode=memo(function GraphNode({species,node,r,isSelected,tabStop,alive
   </g>
 })
 
-function RelationCaption({bootstrap,link,byId}:{bootstrap:ExplorerBootstrap;link:Link;byId:ReadonlyMap<string,ExplorerSpecies>}){
+function RelationCaption({bootstrap,link,byId,researchData}:{bootstrap:ExplorerBootstrap;link:Link;byId:ReadonlyMap<string,ExplorerSpecies>;researchData?:ExplorerResearchData}){
   const semantics=RELATION_SEMANTICS[link.relation]
-  const sources=link.sourceIds.map(id=>getExplorerSourceById(bootstrap,String(id))?.title??String(id))
+  const sources=link.sourceIds.map(id=>getExplorerSourceById(bootstrap,String(id),researchData)?.title??String(id))
   return <>
     <strong>{byId.get(String(link.from))?.short} {link.relation==='gene-flow'?'⇄':'→'} {byId.get(String(link.to))?.short}: {semantics.label}{link.relation==='gene-flow'&&link.eventAgeMa!==undefined?` · about ${formatEventAge(link.eventAgeMa)} ago`:''}</strong>
     <span>{semantics.meaning}</span>
@@ -213,7 +215,7 @@ export function lineageOf(links:readonly {readonly from:string;readonly to:strin
   return out
 }
 
-export default function EvolutionGraph({bootstrap,selected,setSelected,time,pinnedRelationId=null,onPinRelation}:Props){
+export default function EvolutionGraph({bootstrap,researchData,selected,setSelected,time,pinnedRelationId=null,onPinRelation}:Props){
   const byIdAll=useMemo(()=>new Map(bootstrap.species.map(item=>[item.id,item])),[bootstrap])
   const species=useMemo(()=>bootstrap.graph.taxonIds.map(id=>byIdAll.get(id)).filter((item):item is ExplorerSpecies=>Boolean(item)),[bootstrap,byIdAll])
   const links=bootstrap.graph.relationships
@@ -444,9 +446,9 @@ export default function EvolutionGraph({bootstrap,selected,setSelected,time,pinn
         <span>Selected: <strong>{selectedSpecies.name}</strong> ({selectedSpecies.date}){!byId.has(selected)&&<span className="taxon-chip-tag taxon-chip-off" style={{marginLeft:8}}>Outside graph</span>}</span>
       </div>}
       {view==='rails'&&activeLink
-        ?phoneWrap(<RelationCaption bootstrap={bootstrap} link={activeLink} byId={byId}/>)
+        ?phoneWrap(<RelationCaption bootstrap={bootstrap} researchData={researchData} link={activeLink} byId={byId}/>)
         :view==='list'&&selectedSpecies&&selectedParent
-          ?phoneWrap(<RelationCaption bootstrap={bootstrap} link={selectedParent} byId={byId}/>)
+          ?phoneWrap(<RelationCaption bootstrap={bootstrap} researchData={researchData} link={selectedParent} byId={byId}/>)
           :<span>{view==='rails'?'Tap a taxon to inspect it, or a line to read its claim.':'Tap a taxon to inspect it. The line that places it in the tree is explained here.'}</span>}
     </div>
   </div>

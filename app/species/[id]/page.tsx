@@ -11,6 +11,7 @@ import SpecimenGallery from '../../../components/SpecimenGallery'
 import SourceIntelligence from '../../../components/SourceIntelligence'
 import RelationshipHypotheses from '../../../components/RelationshipHypotheses'
 import {buildExplorerBootstrap} from '../../../features/explorer/bootstrap'
+import {buildExplorerResearchData,stripExplorerResearchData} from '../../../features/explorer/research-data'
 import {buildSpeciesDossier,completenessTierLabel,speciesJsonLd} from '../../../features/explorer/dossier'
 import type {DossierLink} from '../../../features/explorer/dossier'
 import {getLiveContent} from '../../../infrastructure/cms/live'
@@ -54,12 +55,14 @@ const mediaKindLabel={
 
 const loadDossier=cache(function loadDossier(id:string){
   const live=getLiveContent()
-  const bootstrap=buildExplorerBootstrap(live.catalog,live.copy,live.graphConfig)
+  const fullBootstrap=buildExplorerBootstrap(live.catalog,live.copy,live.graphConfig)
   // Next already decodes the segment; a second decode of e.g. "%E0%A4%A" would throw URIError (500 instead of 404).
   let taxonId=id
-  try{ taxonId=decodeURIComponent(id) }catch{ return {bootstrap,dossier:undefined} }
-  const dossier=buildSpeciesDossier(bootstrap,taxonId)
-  return {bootstrap,dossier}
+  try{ taxonId=decodeURIComponent(id)}catch{return {bootstrap:stripExplorerResearchData(fullBootstrap),researchData:undefined,dossier:undefined}}
+  if(fullBootstrap.indexes.speciesById[taxonId]===undefined) return {bootstrap:stripExplorerResearchData(fullBootstrap),researchData:undefined,dossier:undefined}
+  const researchData=buildExplorerResearchData(fullBootstrap,{scope:'taxon',taxonId})
+  const dossier=buildSpeciesDossier(fullBootstrap,taxonId,researchData)
+  return {bootstrap:stripExplorerResearchData(fullBootstrap),researchData,dossier}
 })
 
 export async function generateMetadata({params}:Params):Promise<Metadata>{
@@ -96,7 +99,7 @@ function LinkList({items,empty}:{items:readonly DossierLink[];empty:string}){
 
 export default async function SpeciesPage({params}:Params){
   const {id}=await params
-  const {bootstrap,dossier}=loadDossier(id)
+  const {bootstrap,researchData,dossier}=loadDossier(id)
   if(!dossier) notFound()
   const {species,portrait,gallery,ancestors,descendants,geneFlow,coexisting,sites,specimens,claims,evidence,sources,previous,next,completeness}=dossier
   const color=groupColors[species.group as keyof typeof groupColors]??'#e8bd70'
@@ -202,20 +205,20 @@ export default async function SpeciesPage({params}:Params){
 
     <section className="dossier-section dossier-panel dossier-fold" aria-labelledby="panel-evidence-h">
       <ResponsiveDetails id="panel-evidence" summary={<h2 id="panel-evidence-h">Evidence and relationships</h2>}>
-        <EvidenceGraph bootstrap={bootstrap} species={species}/>
+        <EvidenceGraph bootstrap={bootstrap} species={species} researchData={researchData}/>
         <RelationshipHypotheses bootstrap={bootstrap} species={species}/>
       </ResponsiveDetails>
     </section>
 
     <section className="dossier-section dossier-panel dossier-fold" aria-labelledby="panel-specimens-h">
       <ResponsiveDetails id="panel-specimens" summary={<h2 id="panel-specimens-h">Specimens and records</h2>}>
-        <SpecimenGallery bootstrap={bootstrap} species={species}/>
+        <SpecimenGallery bootstrap={bootstrap} species={species} researchData={researchData}/>
       </ResponsiveDetails>
     </section>
 
     {content&&numbering?<ReferenceList numbering={numbering} publications={publicationsById}/>:<section className="dossier-section dossier-panel dossier-fold" aria-labelledby="panel-sources-h">
       <ResponsiveDetails id="panel-sources" summary={<h2 id="panel-sources-h">Sources and claims</h2>}>
-        <SourceIntelligence bootstrap={bootstrap} species={species}/>
+        <SourceIntelligence bootstrap={bootstrap} species={species} researchData={researchData}/>
       </ResponsiveDetails>
     </section>}
 

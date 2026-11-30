@@ -3,6 +3,7 @@ import type {EvidenceRecord,EvidenceSite,ProvenanceClaim,RelationClass,Relations
 import type {DatingClass} from '../../domain/time'
 import {rangesOverlap} from '../../domain/time'
 import type {ExplorerBootstrap,ClientSourceRecord} from './bootstrap'
+import type {ExplorerResearchData} from './research-data'
 import type {ExplorerMedia,ExplorerSpecies,ExplorerSpecimen} from './types'
 import {
   getExplorerClaimsForTaxon,getExplorerEvidenceForTaxon,getExplorerMediaForTaxon,getExplorerRelationships,
@@ -69,14 +70,14 @@ function linkFor(bootstrap:ExplorerBootstrap,otherId:string,type:RelationshipTyp
 
 const defined=<T,>(value:T|undefined):value is T=>value!==undefined
 
-function collectSources(bootstrap:ExplorerBootstrap,species:ExplorerSpecies,claims:readonly ProvenanceClaim[],specimens:readonly ExplorerSpecimen[]):ClientSourceRecord[]{
+function collectSources(bootstrap:ExplorerBootstrap,species:ExplorerSpecies,claims:readonly ProvenanceClaim[],specimens:readonly ExplorerSpecimen[],researchData?:ExplorerResearchData):ClientSourceRecord[]{
   const ids=[
     ...species.sourceIds,
     ...claims.flatMap(claim=>claim.sourceIds.map(String)),
     ...specimens.flatMap(record=>record.sourceIds),
   ]
   const byId=new Map<string,ClientSourceRecord>()
-  for(const id of ids){const source=getExplorerSourceById(bootstrap,id);if(source&&!byId.has(String(source.id)))byId.set(String(source.id),source)}
+  for(const id of ids){const source=getExplorerSourceById(bootstrap,id,researchData);if(source&&!byId.has(String(source.id)))byId.set(String(source.id),source)}
   return [...byId.values()]
 }
 
@@ -113,7 +114,7 @@ export function computeCompleteness(input:{
   return {tier,checks,missing:checks.filter(check=>!check.met).map(check=>check.label)}
 }
 
-export function buildSpeciesDossier(bootstrap:ExplorerBootstrap,id:string):SpeciesDossier|undefined{
+export function buildSpeciesDossier(bootstrap:ExplorerBootstrap,id:string,researchData?:ExplorerResearchData):SpeciesDossier|undefined{
   if(!hasExplorerSpecies(bootstrap,id)) return undefined
   const species=bootstrap.species[bootstrap.indexes.speciesById[id]]
   const portrait=mediaByRole(species.media,'profile-portrait',species.defaultMediaId)
@@ -133,14 +134,15 @@ export function buildSpeciesDossier(bootstrap:ExplorerBootstrap,id:string):Speci
   const coexisting=species.inferred?[]:bootstrap.species.filter(other=>other.id!==id&&!other.inferred
     &&rangesOverlap({olderMa:species.start,youngerMa:species.end},{olderMa:other.start,youngerMa:other.end}))
 
-  const sites:DossierSite[]=bootstrap.sites.filter(site=>site.relatedTaxonIds.some(taxonId=>String(taxonId)===id))
-    .map(site=>({...site,datingClass:getExplorerSiteContextsForSite(bootstrap,String(site.id))[0]?.timeInterval?.datingClass}))
-  const specimens=getExplorerSpecimensForTaxon(bootstrap,id)
+  const researchSites=researchData?.sites??bootstrap.sites??[]
+  const sites:DossierSite[]=researchSites.filter(site=>site.relatedTaxonIds.some(taxonId=>String(taxonId)===id))
+    .map(site=>({...site,datingClass:getExplorerSiteContextsForSite(bootstrap,String(site.id),researchData)[0]?.timeInterval?.datingClass}))
+  const specimens=getExplorerSpecimensForTaxon(bootstrap,id,researchData)
   const claims=getExplorerClaimsForTaxon(bootstrap,id)
   const evidence=getExplorerEvidenceForTaxon(bootstrap,id)
-  const sources=collectSources(bootstrap,species,claims,specimens)
+  const sources=collectSources(bootstrap,species,claims,specimens,researchData)
   // The taxon's own source list is canonical; keep it reachable even if a claim source is missing.
-  if(sources.length===0) sources.push(...getExplorerSourcesForTaxon(bootstrap,id))
+  if(sources.length===0) sources.push(...getExplorerSourcesForTaxon(bootstrap,id,researchData))
 
   const position=bootstrap.indexes.speciesById[id]
   const previous=position>0?bootstrap.species[position-1]:undefined

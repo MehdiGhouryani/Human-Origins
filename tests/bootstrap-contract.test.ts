@@ -1,6 +1,7 @@
 import {describe,expect,it} from 'vitest'
 import {buildExplorerBootstrap} from '../features/explorer/bootstrap'
-import {getExplorerSpeciesById,getExplorerClaimsForTaxon,getExplorerSpecimensForTaxon,getExplorerSourceById,getExplorerProvenanceChainForClaim} from '../features/explorer/selectors'
+import {buildExplorerResearchData,stripExplorerResearchData} from '../features/explorer/research-data'
+import {getExplorerSpeciesById,getExplorerClaimsForTaxon,getExplorerSpecimensForTaxon,getExplorerSourcesForTaxon,getExplorerSourceById,getExplorerProvenanceChainForClaim} from '../features/explorer/selectors'
 
 describe('Explorer read model',()=>{
   it('exposes deterministic release metadata and frozen indexes',()=>{
@@ -13,8 +14,8 @@ describe('Explorer read model',()=>{
     expect(Object.isFrozen(bootstrap.researchIndexes)).toBe(true)
     expect(bootstrap.indexes.mediaById['media:neanderthal']).toBeDefined()
     expect(bootstrap.researchIndexes.taxonNamesByTaxonId.neanderthal).toEqual([12])
-    expect(bootstrap.materialEntities.length).toBe(22)
-    expect(bootstrap.siteContexts.length).toBe(bootstrap.sites.length)
+    expect(bootstrap.materialEntities?.length).toBe(22)
+    expect(bootstrap.siteContexts?.length).toBe(bootstrap.sites?.length)
   })
   it('resolves indexed lookups without falling back to another record',()=>{
     const bootstrap=buildExplorerBootstrap()
@@ -38,4 +39,36 @@ describe('Explorer read model',()=>{
     }
     expect(getExplorerProvenanceChainForClaim(bootstrap,'not-a-real-claim')).toBeUndefined()
   })
+  it('keeps research records out of the public bootstrap and resolves a taxon-scoped projection',()=>{
+    const full=buildExplorerBootstrap()
+    const researchData=buildExplorerResearchData(full,{scope:'taxon',taxonId:'neanderthal'})
+    const slim=stripExplorerResearchData(full)
+    const configuredCore=buildExplorerBootstrap(undefined,{},undefined,{includeResearchData:false})
+    expect(configuredCore.sources).toBeUndefined()
+    expect(configuredCore.specimens).toBeUndefined()
+    expect(configuredCore.sites).toBeUndefined()
+    expect(slim.sources).toBeUndefined()
+    expect(slim.publications).toBeUndefined()
+    expect(slim.specimens).toBeUndefined()
+    expect(slim.occurrences).toBeUndefined()
+    expect(slim.materialEntities).toBeUndefined()
+    expect(slim.sites).toBeUndefined()
+    expect(slim.siteContexts).toBeUndefined()
+    expect(slim.species).toEqual(full.species)
+    expect(researchData.specimens.length).toBeGreaterThan(0)
+    expect(researchData.specimens.every(item=>item.taxonId==='neanderthal')).toBe(true)
+    expect(getExplorerSpecimensForTaxon(slim,'neanderthal',researchData).length).toBe(researchData.specimens.length)
+    expect(getExplorerSourcesForTaxon(slim,'neanderthal',researchData).length).toBeGreaterThan(0)
+  })
+  it('loads atlas and relationship research scopes separately from the core read model',()=>{
+    const full=buildExplorerBootstrap()
+    const atlas=buildExplorerResearchData(full,{scope:'atlas'})
+    const relationships=buildExplorerResearchData(full,{scope:'relationships'})
+    expect(atlas.sites.length).toBe(full.sites?.length)
+    expect(atlas.siteContexts.length).toBe(full.siteContexts?.length)
+    expect(atlas.sources.length).toBeGreaterThan(0)
+    expect(relationships.sources.length).toBeGreaterThan(0)
+    expect(relationships.sites).toHaveLength(0)
+  })
+
 })
