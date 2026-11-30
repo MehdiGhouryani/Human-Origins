@@ -1,10 +1,22 @@
-import {readFileSync, existsSync, readdirSync} from 'node:fs'
+import {readFileSync, existsSync, readdirSync, statSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {join, resolve} from 'node:path'
+import {join, resolve, sep} from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
+const assetsRoot = join(root, 'public/assets')
+const manifestPath = join(assetsRoot, 'asset-manifest.json')
 const errors = []
-const manifestPath = join(root, 'public/assets/asset-manifest.json')
+
+function listAssetFiles(directory, relative = '') {
+  const files = []
+  for (const entry of readdirSync(join(directory, relative), {withFileTypes: true})) {
+    const child = join(relative, entry.name)
+    if (entry.isDirectory()) files.push(...listAssetFiles(directory, child))
+    else if (entry.isFile()) files.push('/assets/' + child.split(sep).join('/'))
+    else errors.push(`public/assets/${child}: unsupported filesystem entry`)
+  }
+  return files
+}
 
 if (!existsSync(manifestPath)) {
   errors.push('missing: public/assets/asset-manifest.json')
@@ -26,32 +38,48 @@ if (!existsSync(manifestPath)) {
       errors.push('asset-manifest assets must be an array')
     } else {
       const listed = new Set()
+      const ids = new Set()
+
       for (const item of data.assets) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {
+          errors.push('asset-manifest contains a non-object asset entry')
+          continue
+        }
+
+        const id = typeof item.id === 'string' ? item.id : ''
         const path = typeof item.path === 'string' ? item.path : ''
-        if (!path.startsWith('/assets/')) {
+        if (!id) errors.push('asset-manifest contains an asset without an id')
+        else if (ids.has(id)) errors.push(`duplicate asset id: ${id}`)
+        else ids.add(id)
+
+        if (!path.startsWith('/assets/') || path.split('/').includes('..')) {
           errors.push(`invalid asset path: ${path || '(empty)'}`)
           continue
         }
         if (listed.has(path)) errors.push(`${path}: duplicate manifest entry`)
         listed.add(path)
 
-        const fp = join(root, 'public', path.replace(/^\//, ''))
-        if (!existsSync(fp)) {
-          errors.push(`${path}: listed asset is missing`)
+        const fp = join(assetsRoot, path.slice('/assets/'.length))
+        if (!existsSync(fp) || !statSync(fp).isFile()) {
+          errors.push(`${path}: listed asset is missing or is not a file`)
           continue
         }
 
-        if (item.sha256) {
+        if (typeof item.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(item.sha256)) {
+          errors.push(`${path}: missing or invalid SHA-256 in manifest`)
+        } else {
           const actual = createHash('sha256').update(readFileSync(fp)).digest('hex')
           if (actual !== item.sha256) errors.push(`${path}: sha256 mismatch`)
         }
       }
 
-      const samplesDir = join(root, 'public/assets/species/samples')
-      if (existsSync(samplesDir)) {
-        for (const file of readdirSync(samplesDir)) {
-          const path = `/assets/species/samples/${file}`
-          if (!listed.has(path)) errors.push(`${path}: missing from asset manifest`)
+      const excluded = new Set([
+        '/assets/asset-manifest.json',
+        '/assets/catalog-runtime-manifest.json',
+      ])
+      for (const path of listAssetFiles(assetsRoot)) {
+        if (!excluded.has(path) && !listed.has(path)) {
+          errors.push(`${path}: missing from asset manifest`)
         }
       }
     }
