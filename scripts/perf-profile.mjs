@@ -97,6 +97,18 @@ async function runTimelineOnce(browser,scenario){
   const {context,page,cdp}=await createPage(browser,scenario)
   try{
     await context.addInitScript(INIT)
+    await cdp.send('Debugger.enable')
+    const parsedScripts=new Map()
+    cdp.on('Debugger.scriptParsed',event=>{
+      if(!event.url?.includes('/_next/static/chunks/')) return
+      parsedScripts.set(event.url,{
+        url:event.url,
+        sourceMapURL:event.sourceMapURL||'',
+        hash:event.hash||'',
+        length:event.length??null,
+        hasSourceURL:Boolean(event.hasSourceURL)
+      })
+    })
     const started=Date.now()
     await page.goto(opts.base+scenario.path,{waitUntil:'load',timeout:120000})
     await page.waitForTimeout(1500)
@@ -118,6 +130,7 @@ async function runTimelineOnce(browser,scenario){
         resources
       }
     })
+    const scriptMetadata=[...parsedScripts.values()].sort((a,b)=>a.url.localeCompare(b.url))
     const scriptResources=observed.resources.filter(item=>item.initiatorType==='script')
       .sort((a,b)=>b.transferSize-a.transferSize).slice(0,20)
     const longTasks=observed.longTasks.sort((a,b)=>b.duration-a.duration)
@@ -130,7 +143,8 @@ async function runTimelineOnce(browser,scenario){
       observerErrors:observed.observerErrors,
       longTasks:longTasks.slice(0,20),
       longFrames:longFrames.slice(0,15),
-      topScriptResources:scriptResources
+      topScriptResources:scriptResources,
+      scriptMetadata
     }
   }finally{
     await cdp.detach().catch(()=>undefined)
@@ -142,16 +156,21 @@ function summarizeCpuProfile(profile){
   const nodes=new Map((profile.nodes||[]).map(node=>[node.id,node]))
   const byFunction=new Map()
   const byScript=new Map()
+  const runtime={idleMs:0,programMs:0,garbageCollectionMs:0,nativeOtherMs:0}
   const samples=profile.samples||[]
   const deltas=profile.timeDeltas||[]
   for(let i=0;i<samples.length;i++){
     const node=nodes.get(samples[i])
     if(!node) continue
     const frame=node.callFrame||{}
-    const url=frame.url||'(native/runtime)'
+    const url=frame.url||''
     const name=frame.functionName||'(anonymous)'
     const line=Number.isInteger(frame.lineNumber)?frame.lineNumber+1:null
     const elapsed=Math.max(0,deltas[i]||0)/1000
+    if(name==='(idle)'){runtime.idleMs+=elapsed;continue}
+    if(name==='(program)'){runtime.programMs+=elapsed;continue}
+    if(name==='(garbage collector)'){runtime.garbageCollectionMs+=elapsed;continue}
+    if(!url){runtime.nativeOtherMs+=elapsed;continue}
     const functionKey=url+'|'+name+'|'+(line??'')
     const fn=byFunction.get(functionKey)||{url,functionName:name,line,samples:0,sampledMs:0}
     fn.samples++;fn.sampledMs+=elapsed;byFunction.set(functionKey,fn)
@@ -160,9 +179,17 @@ function summarizeCpuProfile(profile){
   }
   const sorted=map=>[...map.values()].map(item=>({...item,sampledMs:round(item.sampledMs)}))
     .sort((a,b)=>b.sampledMs-a.sampledMs)
+  const applicationSampledMs=round([...byScript.values()].reduce((sum,item)=>sum+item.sampledMs,0))
   return {
     sampleCount:samples.length,
     sampledMs:round(deltas.reduce((sum,value)=>sum+Math.max(0,value),0)/1000),
+    runtime:{
+      idleMs:round(runtime.idleMs),
+      programMs:round(runtime.programMs),
+      garbageCollectionMs:round(runtime.garbageCollectionMs),
+      nativeOtherMs:round(runtime.nativeOtherMs)
+    },
+    applicationSampledMs,
     topFunctions:sorted(byFunction).slice(0,25),
     topScripts:sorted(byScript).slice(0,15)
   }
