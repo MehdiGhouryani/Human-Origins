@@ -60,6 +60,7 @@ test('query navigation aborts an in-flight search for the previous URL',async({p
   await started
   await page.evaluate(()=>window.history.pushState(null,'','/?q=Olduvai'))
   await expect(page.getByRole('heading',{name:/results for “Olduvai”/i})).toBeVisible()
+  await expect(page.getByRole('heading',{name:/results for “Dmanisi”/i})).toHaveCount(0)
   await expect.poll(()=>previousRequestAborted).toBe(true)
 
   releaseResponse()
