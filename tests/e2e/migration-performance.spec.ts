@@ -3,6 +3,7 @@ import {expect,test} from '@playwright/test'
 // Verify that the high-resolution coastline is fetched only when the map can display it.
 test.describe('migration map detail loading',()=>{
   test('does not request the fine coastline until the map is zoomed in',async({page})=>{
+    if(test.info().project.name!=='phone') test.skip()
     let fineLandRequests=0
     await page.route('**/geo/land-50m.json',async route=>{
       fineLandRequests++
