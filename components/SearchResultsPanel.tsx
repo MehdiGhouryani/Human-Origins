@@ -15,8 +15,13 @@ export default function SearchResultsPanel({query,onClear,onSelectTaxon}:{query:
 
   useEffect(()=>{
     if(q.length<2) return
+    const controller=new AbortController()
     let active=true
-    void fetch(`/api/search?q=${encodeURIComponent(q)}`,{cache:'no-store',headers:{Accept:'application/json'}})
+    void fetch(`/api/search?q=${encodeURIComponent(q)}`,{
+      cache:'no-store',
+      headers:{Accept:'application/json'},
+      signal:controller.signal,
+    })
       .then(async response=>{
         if(!response.ok) throw new Error(`Search request failed (${response.status})`)
         return await response.json() as SearchResponse
@@ -25,10 +30,13 @@ export default function SearchResultsPanel({query,onClear,onSelectTaxon}:{query:
         if(active&&response.query===q) setSnapshot({query:q,response,error:false})
         else if(active) setSnapshot({query:q,error:true})
       })
-      .catch(()=>{
-        if(active) setSnapshot({query:q,error:true})
+      .catch(error=>{
+        if(active&&!controller.signal.aborted&&(error as Error).name!=='AbortError') setSnapshot({query:q,error:true})
       })
-    return ()=>{active=false}
+    return ()=>{
+      active=false
+      controller.abort()
+    }
   },[q])
 
   if(q.length<2) return null
