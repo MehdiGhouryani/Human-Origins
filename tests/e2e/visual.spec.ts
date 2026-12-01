@@ -1,9 +1,18 @@
 import {expect,test} from '@playwright/test'
 
-// Visual regression baselines. First run (or after an intended UI change): `npm run test:visual:update`,
-// review the PNGs under tests/e2e/__screenshots__/ and commit them. Remote (Wikimedia) images are blocked
-// and replaced by the neutral fallback so baselines never depend on the network.
-const SHOTS=[['atlas-tree','/'],['atlas-timeline','/?mode=timeline'],['atlas-migration','/?mode=migration'],['atlas-evidence','/?mode=evidence'],['atlas-journey','/?journey=1'],['species-index','/species'],['species-neanderthal','/species/neanderthal']] as const
+// Candidate coverage for the nine primary product surfaces across all four Chromium viewports.
+// The candidate workflow generates fresh PNGs as an artifact; it does not commit snapshots or enable a release gate.
+const SHOTS=[
+  ['about','/about'],
+  ['compare-route','/compare?cmp=sapiens,neanderthal'],
+  ['home-compare','/?mode=compare&cmp=sapiens,neanderthal,erectus'],
+  ['home-evidence','/?mode=evidence'],
+  ['home-journey','/?journey=1'],
+  ['home-migration','/?mode=migration'],
+  ['home-profile-sapiens','/?species=sapiens'],
+  ['home-timeline','/?mode=timeline'],
+  ['home-tree','/?mode=tree'],
+] as const
 
 for(const [name,path] of SHOTS){
   test(`visual: ${name}`,async({page})=>{

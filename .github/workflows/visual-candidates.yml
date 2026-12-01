@@ -1,0 +1,61 @@
+name: Visual baseline candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'visual/**']
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'content/**'
+      - 'domain/**'
+      - 'features/**'
+      - 'infrastructure/**'
+      - 'presentation/**'
+      - 'public/**'
+      - 'tests/e2e/visual.spec.ts'
+      - 'playwright.config.ts'
+      - 'scripts/visual-contact-sheets.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - '.github/workflows/visual-candidates.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      SITE_URL: https://example.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Install Chromium
+        run: npx playwright install chromium
+
+      - name: Generate fresh visual candidates across four viewports
+        run: npm run test:visual:update
+
+      - name: Build contact sheets and SHA-256 manifest
+        run: node scripts/visual-contact-sheets.mjs --input tests/e2e/__screenshots__ --out "$RUNNER_TEMP/visual-candidates"
+
+      - name: Upload review-only visual candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-candidates-${{ github.sha }}
+          path: |
+            tests/e2e/__screenshots__/
+            ${{ runner.temp }}/visual-candidates/
+          if-no-files-found: error
+          retention-days: 30
