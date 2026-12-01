@@ -10,11 +10,20 @@
 //   references. A class referenced only by tests is reported separately: e2e selectors are load-bearing.
 // Graph-lineage classes are flagged rather than recommended for deletion: the graph is frozen by decision.
 import {readFileSync, readdirSync, statSync, writeFileSync, mkdirSync} from 'node:fs'
-import {join, dirname} from 'node:path'
+import {join, dirname, relative, sep} from 'node:path'
 
 const root=process.cwd()
 const jsonOut=(process.argv.includes('--json'))?process.argv[process.argv.indexOf('--json')+1]:null
-const STYLESHEETS=['app/globals.css','app/atlas.css']
+const collectStylesheets=directory=>readdirSync(directory,{withFileTypes:true})
+  .sort((a,b)=>a.name.localeCompare(b.name))
+  .flatMap(entry=>{
+    const full=join(directory,entry.name)
+    if(entry.isDirectory()) return collectStylesheets(full)
+    return entry.isFile()&&entry.name.endsWith('.css')
+      ?[relative(root,full).split(sep).join('/')]
+      :[]
+  })
+const STYLESHEETS=collectStylesheets(join(root,'app')).sort()
 const SOURCE_DIRS=['app','components','features','domain','presentation','infrastructure','content','tests','scripts','tools','migrations']
 const GRAPH_HINT=/^(graph|lineage|atlas-graph|rel-|family-|taxon-node|tree-)/
 
