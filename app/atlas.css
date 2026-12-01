@@ -207,6 +207,10 @@ details[open] .rel-legend-preview{display:none}
    second, fixed-height scroller around them: on phones that clipped the list (H. sapiens was unreachable without an
    inner scroll) and trapped the finger in a scroll-inside-scroll. */
 .tree-panel .tree-shell.is-tree{height:auto;min-height:0;max-height:none;overflow:visible}
+/* Evidence is a long-form reading view on small screens, not a bounded graph canvas. */
+@media (max-width:820px){
+  .tree-panel .tree-shell.is-evidence{height:auto;min-height:0;max-height:none;overflow:visible}
+}
 
 /* Graph v2: the map is intentionally wider than the viewport on desktop, but its rails never overlap labels. */
 
@@ -451,3 +455,10 @@ small{font-size:11px}
 
 /* Real reconstructions in the profile preview: fill the frame and keep the face, instead of the letter-boxed placeholder plate. */
 .species-visual img.is-real{object-fit:cover;object-position:50% 14%;filter:none}
+
+
+/* A visible cue complements the comparison region's accessible horizontal-scroll label. */
+.compare-scroll-hint{display:none}
+@media (max-width:639px){
+  .compare-scroll-hint{display:block;margin:4px 0 8px;color:#aebdb9;font-size:11px;line-height:1.4}
+}

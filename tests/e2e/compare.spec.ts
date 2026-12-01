@@ -105,3 +105,13 @@ test('compare portraits are avatars and the chips are touch-sized',async({page})
   const small=await page.$$eval('.compare-chip',els=>els.filter(el=>el.getBoundingClientRect().height<44).length)
   expect(small).toBe(0)
 })
+
+test('the phone comparison shows a visible horizontal-scroll hint',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/?mode=compare&cmp=sapiens,neanderthal,erectus')
+  const hint=page.locator('.compare-scroll-hint')
+  await expect(hint).toBeVisible()
+  await expect(hint).toContainText('Swipe horizontally to see every taxon')
+  await page.setViewportSize({width:1440,height:900})
+  await expect(hint).toBeHidden()
+})

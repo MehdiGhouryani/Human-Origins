@@ -110,6 +110,7 @@ export default function CompareMatrix({bootstrap,selectedIds,onChange}:{bootstra
       <p className="compare-limit" role="status">{atLimit?`${COMPARE_LIMIT} taxa are selected. Remove one to add another.`:''}</p>
     </div>
 
+    <p className="compare-scroll-hint">Swipe horizontally to see every taxon <span aria-hidden="true">→</span></p>
     <div className="compare-scroll" role="region" tabIndex={0} aria-label="Comparison matrix. Scroll sideways to see every selected taxon.">
       <div className="compare-grid" style={{'--cmp-cols':selectedSpecies.length} as CSSProperties}>
         <div className="compare-cell compare-row-header-cell">

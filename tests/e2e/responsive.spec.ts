@@ -40,6 +40,40 @@ test.describe('responsive layout contract',()=>{
     }
   })
 
+  test('Evidence mode expands in normal page flow on a small phone',async({page})=>{
+    // This is a 320px small-phone contract; run once in the phone project, not redundantly in every device project.
+    if(test.info().project.name!=='phone') test.skip()
+    await page.setViewportSize({width:320,height:568})
+    await page.goto('/?mode=evidence',{waitUntil:'networkidle'})
+    const shell=page.locator('.tree-shell.is-evidence')
+    await expect(shell).toBeVisible()
+    await expect(page.locator('.model-note')).toHaveCount(0)
+    const layout=await page.evaluate(()=>{
+      const shell=document.querySelector<HTMLElement>('.tree-shell.is-evidence')!
+      const lastCards=shell.querySelectorAll<HTMLElement>('.evidence-claim-card')
+      const integrity=shell.querySelector<HTMLElement>('.evidence-integrity')!
+      const timebar=document.querySelector<HTMLElement>('.timebar')!
+      const bottom=(element:HTMLElement)=>element.getBoundingClientRect().bottom+window.scrollY
+      return {
+        overflow:getComputedStyle(shell).overflowY,
+        maxHeight:getComputedStyle(shell).maxHeight,
+        height:getComputedStyle(shell).height,
+        cardCount:lastCards.length,
+        shellBottom:bottom(shell),
+        lastCardBottom:bottom(lastCards[lastCards.length-1]),
+        integrityBottom:bottom(integrity),
+        timebarTop:timebar.getBoundingClientRect().top+window.scrollY,
+      }
+    })
+    expect(layout.cardCount).toBeGreaterThan(0)
+    expect(layout.overflow).toBe('visible')
+    expect(layout.maxHeight).toBe('none')
+    expect(layout.height).not.toBe('880px')
+    expect(layout.shellBottom).toBeGreaterThanOrEqual(layout.lastCardBottom)
+    expect(layout.shellBottom).toBeGreaterThanOrEqual(layout.integrityBottom)
+    expect(layout.timebarTop).toBeGreaterThanOrEqual(layout.integrityBottom)
+  })
+
   test('mobile menu: focus moves in, Tab is trapped, Escape closes and restores focus',async({page})=>{
     await page.setViewportSize({width:390,height:820})
     await page.goto('/')
