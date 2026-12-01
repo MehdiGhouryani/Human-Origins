@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Diagnostic companion to perf:baseline. CPU profiling is run separately so sampling overhead
+// Diagnostic companion to perf:baseline. CPU profiling runs separately so sampling overhead
 // does not contaminate the Long Task / Long Animation Frame observations.
 import {chromium} from '@playwright/test'
 import {execSync} from 'node:child_process'
@@ -14,7 +14,7 @@ for(let i=2;i<process.argv.length;i++){
   else if(arg==='--runs') opts.runs=Number(process.argv[++i])
   else if(arg==='--out') opts.out=process.argv[++i]
   else if(arg==='--only') opts.only=new Set(process.argv[++i].split(',').map(value=>value.trim()).filter(Boolean))
-  else throw new Error(\`Unknown argument: \${arg}\`)
+  else throw new Error('Unknown argument: '+arg)
 }
 if(!Number.isInteger(opts.runs)||opts.runs<1||opts.runs>3) throw new Error('--runs must be an integer from 1 to 3.')
 
@@ -24,52 +24,54 @@ const SCENARIOS=[
   {id:'migration-mobile',path:'/?mode=migration',viewport:{width:390,height:844},mobile:true},
 ]
 const unknown=[...(opts.only??[])].filter(id=>!SCENARIOS.some(s=>s.id===id))
-if(unknown.length) throw new Error(\`Unknown scenario(s): \${unknown.join(', ')}\`)
+if(unknown.length) throw new Error('Unknown scenario(s): '+unknown.join(', '))
 
-const INIT=String.raw\`(()=>{
-  const m=window.__perfProfile={longTasks:[],longFrames:[],observerSupport:[]};
-  const supports=PerformanceObserver.supportedEntryTypes||[];
-  const capture=(type,callback)=>{
-    if(!supports.includes(type)) return;
-    try{
-      const observer=new PerformanceObserver(list=>callback(list.getEntries()));
-      observer.observe({type,buffered:true});
-      m.observerSupport.push(type);
-    }catch(error){m[ type+'Error' ]=String(error)}
-  };
-  capture('longtask',entries=>{
-    for(const entry of entries){
-      m.longTasks.push({
-        startTime:Math.round(entry.startTime*100)/100,
-        duration:Math.round(entry.duration*100)/100,
-        attribution:Array.from(entry.attribution||[]).map(item=>({
-          name:item.name||'',entryType:item.entryType||'',containerType:item.containerType||'',
-          containerName:item.containerName||'',containerId:item.containerId||'',containerSrc:item.containerSrc||''
-        }))
-      });
-    }
-  });
-  capture('long-animation-frame',entries=>{
-    for(const entry of entries){
-      const scripts=Array.from(entry.scripts||[]).map(item=>({
-        invoker:item.invoker||'',invokerType:item.invokerType||'',
-        sourceURL:item.sourceURL||'',sourceFunctionName:item.sourceFunctionName||'',
-        sourceCharPosition:Number.isFinite(item.sourceCharPosition)?item.sourceCharPosition:null,
-        executionStart:Math.round(item.executionStart*100)/100,
-        duration:Math.round(item.duration*100)/100,
-        forcedStyleAndLayoutDuration:Math.round((item.forcedStyleAndLayoutDuration||0)*100)/100
-      }));
-      m.longFrames.push({
-        startTime:Math.round(entry.startTime*100)/100,
-        duration:Math.round(entry.duration*100)/100,
-        blockingDuration:Math.round((entry.blockingDuration||0)*100)/100,
-        renderStart:Math.round((entry.renderStart||0)*100)/100,
-        styleAndLayoutStart:Math.round((entry.styleAndLayoutStart||0)*100)/100,
-        scripts
-      });
-    }
-  });
-})();\`
+const INIT=[
+  '(()=>{',
+  '  const m=window.__perfProfile={longTasks:[],longFrames:[],observerSupport:[]};',
+  '  const supports=PerformanceObserver.supportedEntryTypes||[];',
+  '  const capture=(type,callback)=>{',
+  '    if(!supports.includes(type)) return;',
+  '    try{',
+  '      const observer=new PerformanceObserver(list=>callback(list.getEntries()));',
+  '      observer.observe({type,buffered:true});',
+  '      m.observerSupport.push(type);',
+  '    }catch(error){m[type+\"Error\"]=String(error)}',
+  '  };',
+  '  capture(\"longtask\",entries=>{',
+  '    for(const entry of entries){',
+  '      m.longTasks.push({',
+  '        startTime:Math.round(entry.startTime*100)/100,',
+  '        duration:Math.round(entry.duration*100)/100,',
+  '        attribution:Array.from(entry.attribution||[]).map(item=>({',
+  '          name:item.name||\"\",entryType:item.entryType||\"\",containerType:item.containerType||\"\",',
+  '          containerName:item.containerName||\"\",containerId:item.containerId||\"\",containerSrc:item.containerSrc||\"\"',
+  '        }))',
+  '      });',
+  '    }',
+  '  });',
+  '  capture(\"long-animation-frame\",entries=>{',
+  '    for(const entry of entries){',
+  '      const scripts=Array.from(entry.scripts||[]).map(item=>({',
+  '        invoker:item.invoker||\"\",invokerType:item.invokerType||\"\",',
+  '        sourceURL:item.sourceURL||\"\",sourceFunctionName:item.sourceFunctionName||\"\",',
+  '        sourceCharPosition:Number.isFinite(item.sourceCharPosition)?item.sourceCharPosition:null,',
+  '        executionStart:Math.round((item.executionStart||0)*100)/100,',
+  '        duration:Math.round((item.duration||0)*100)/100,',
+  '        forcedStyleAndLayoutDuration:Math.round((item.forcedStyleAndLayoutDuration||0)*100)/100',
+  '      }));',
+  '      m.longFrames.push({',
+  '        startTime:Math.round(entry.startTime*100)/100,',
+  '        duration:Math.round(entry.duration*100)/100,',
+  '        blockingDuration:Math.round((entry.blockingDuration||0)*100)/100,',
+  '        renderStart:Math.round((entry.renderStart||0)*100)/100,',
+  '        styleAndLayoutStart:Math.round((entry.styleAndLayoutStart||0)*100)/100,',
+  '        scripts',
+  '      });',
+  '    }',
+  '  });',
+  '})();'
+].join('\n')
 
 function gitCommit(){
   try{return execSync('git rev-parse HEAD',{stdio:['ignore','pipe','ignore']}).toString().trim()}
@@ -124,6 +126,8 @@ async function runTimelineOnce(browser,scenario){
       elapsedMs:Date.now()-started,
       taskCount:longTasks.length,
       blockingTimeMs:round(longTasks.reduce((sum,item)=>sum+Math.max(0,item.duration-50),0)),
+      observerSupport:observed.observerSupport,
+      observerErrors:observed.observerErrors,
       longTasks:longTasks.slice(0,20),
       longFrames:longFrames.slice(0,15),
       topScriptResources:scriptResources
@@ -148,7 +152,7 @@ function summarizeCpuProfile(profile){
     const name=frame.functionName||'(anonymous)'
     const line=Number.isInteger(frame.lineNumber)?frame.lineNumber+1:null
     const elapsed=Math.max(0,deltas[i]||0)/1000
-    const functionKey=\`\${url}|\${name}|\${line??''}\`
+    const functionKey=url+'|'+name+'|'+(line??'')
     const fn=byFunction.get(functionKey)||{url,functionName:name,line,samples:0,sampledMs:0}
     fn.samples++;fn.sampledMs+=elapsed;byFunction.set(functionKey,fn)
     const file=byScript.get(url)||{url,samples:0,sampledMs:0}
@@ -190,7 +194,7 @@ try{
     for(let i=0;i<opts.runs;i++){
       const timeline=await runTimelineOnce(browser,scenario)
       runs.push({run:i+1,...timeline})
-      console.log(\`\${scenario.id} run \${i+1}: \${timeline.taskCount} long tasks, \${timeline.blockingTimeMs}ms blocking time, \${timeline.longFrames.length} long animation frames\`)
+      console.log(scenario.id+' run '+(i+1)+': '+timeline.taskCount+' long tasks, '+timeline.blockingTimeMs+'ms blocking time, '+timeline.longFrames.length+' long animation frames')
     }
     const cpu=await runCpuProfileOnce(browser,scenario)
     scenarios[scenario.id]={path:scenario.path,viewport:scenario.viewport,runs,cpuProfile:cpu}
@@ -211,4 +215,4 @@ const report={
 }
 mkdirSync(dirname(opts.out),{recursive:true})
 writeFileSync(opts.out,JSON.stringify(report,null,2)+'\n')
-console.log(\`written \${opts.out}\`)
+console.log('written '+opts.out)
