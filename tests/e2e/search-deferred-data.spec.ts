@@ -40,3 +40,27 @@ test('the query view renders the server-side search projection from the URL',asy
   await expect(groups.filter({has:page.getByRole('heading',{name:'Specimens'})}).getByText('D2282')).toBeVisible()
   await expect(groups.filter({has:page.getByRole('heading',{name:'Sources'})}).getByText('D2282')).toBeVisible()
 })
+test('query navigation aborts an in-flight search for the previous URL',async({page})=>{
+  let requestStarted=()=>{}
+  let releaseResponse=()=>{}
+  const started=new Promise<void>(resolve=>{requestStarted=resolve})
+  const responseGate=new Promise<void>(resolve=>{releaseResponse=resolve})
+  let previousRequestAborted=false
+
+  page.on('requestfailed',request=>{
+    if(request.url().includes('/api/search?q=Dmanisi')) previousRequestAborted=true
+  })
+  await page.route('**/api/search?q=Dmanisi',async route=>{
+    requestStarted()
+    await responseGate
+    await route.continue().catch(()=>undefined)
+  })
+
+  await page.goto('/?q=Dmanisi')
+  await started
+  await page.evaluate(()=>window.history.pushState(null,'','/?q=Olduvai'))
+  await expect(page.getByRole('heading',{name:/results for “Olduvai”/i})).toBeVisible()
+  await expect.poll(()=>previousRequestAborted).toBe(true)
+
+  releaseResponse()
+})
