@@ -451,3 +451,10 @@ small{font-size:11px}
 
 /* Real reconstructions in the profile preview: fill the frame and keep the face, instead of the letter-boxed placeholder plate. */
 .species-visual img.is-real{object-fit:cover;object-position:50% 14%;filter:none}
+
+
+/* A visible cue complements the comparison region's accessible horizontal-scroll label. */
+.compare-scroll-hint{display:none}
+@media (max-width:639px){
+  .compare-scroll-hint{display:block;margin:4px 0 8px;color:#aebdb9;font-size:11px;line-height:1.4}
+}
