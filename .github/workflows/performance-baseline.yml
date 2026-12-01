@@ -41,6 +41,7 @@ jobs:
     timeout-minutes: 30
     env:
       SITE_URL: https://example.com
+      PERF_ENABLE_SOURCE_MAPS: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -91,5 +92,6 @@ jobs:
             .next/build-manifest.json
             .next/app-build-manifest.json
             .next/server/app-paths-manifest.json
+            .next/static/**/*.map
           if-no-files-found: ignore
           retention-days: 30
