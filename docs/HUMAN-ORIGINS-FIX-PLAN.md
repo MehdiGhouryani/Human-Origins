@@ -662,7 +662,7 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 
 #### File cleanup and consolidation
 
-- FILES-01 — P2 — تأییدشده و آماده‌ی review؛ در main scripts/validate-assets.py وجود دارد، اما npm از JS validator استفاده می‌کند؛ hero-evolution.webp در manifest است، در حالی که app/page.tsx سه responsive variant را preload می‌کند. PR #35 این موارد را با migration disposition و تست پوشش داده و CI run #220 موفق است، ولی PR هنوز draft و merge نشده. پذیرش: review diff، تأیید مالک، migration hash/bytes، CI سبز؛ تا ادغام، main را تغییر‌یافته فرض نکن. تأیید: مالک.
+- FILES-01 — P2 — تغییرات دارایی در PR #35 از نظر `qa:release` معتبرند؛ در main، scripts/validate-assets.py هنوز نسخه‌ی تکراری است و hero-evolution.webp در manifest است، در حالی که app/page.tsx سه responsive variant را preload می‌کند. PR #35 در head `ab45e0104371f02849d0ad932e0802bdccc84b40` این موارد را با migration disposition، metadata، hash و تست پوشش داده است؛ در هر دو attempt اجرای run #223، `npm ci`، `qa:release` و نصب Chromium موفق بودند، اما E2E به‌علت شکست تست موجود graph در `species-selection.spec.ts` قرمز شد (هر attempt: 267 passed / 4 expected skips / 1 failed). کد گراف و فایل تست در PR #35 تغییر نکرده‌اند؛ این شکست را به تغییرات asset نسبت نده و گیت کامل PR را سبز تلقی نکن. پذیرش: review diff، تأیید مالک، migration hash/bytes، CI سبز یا تصمیم صریح مالک درباره‌ی گراف فریز‌شده؛ تا ادغام، main را تغییر‌یافته فرض نکن. تأیید: مالک.
 - FILES-02 — P3 — نیازمند تصمیم؛ package-lock.json و bun.lock هر دو tracked هستند، اما CI و README از npm/npm ci استفاده می‌کنند. حذف bun.lock فقط با تصمیم صریح عدم پشتیبانی Bun. هیچ حذف خودکار.
 - FILES-03 — P3 — محافظت‌شده؛ content/media-slots.generated.ts و خروجی‌های image tooling تولیدی‌اند. پیش از جابه‌جایی باید مصرف build، ترتیب generator و reproducibility اثبات شود. صرف تولیدی بودن دلیل حذف نیست.
 
@@ -670,7 +670,7 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 
 - TEST-01 — P2 — تأییدشده؛ CI با --grep-invert visual: visual E2E را اجرا نمی‌کند و snapshot directory در درخت مبنا حاضر نیست. پذیرش: ثبت و بازبینی baseline در مسیرهای غیرگراف، commit snapshot و سپس visual gate؛ snapshot برای پوشاندن regression regenerate نشود. تأیید بصری مالک.
 - TEST-02 — P2 — تأییدشده؛ PRهای ۳۲، ۳۳ و ۳۴ draft و stacked هستند؛ PR33 بر پایه‌ی branch PR32 و PR34 بر پایه‌ی branch PR33 است. PR31 نیز draft قدیمی و diverged است. merge یا cherry-pick کورکورانه ممنوع. پذیرش: compare با main فعلی، rebase/close کنترل‌شده و تأیید مالک.
-- TEST-03 — P2 — نیازمند بررسی؛ run #216 چهار E2E skip گزارش می‌کند، اما دلیل تک‌تک آن‌ها در summary خلاصه نشده است. پذیرش: مشخص‌کردن test title، شرط skip، دلیل و مالکیت؛ skip دائمی بی‌صاحب نماند. تأیید: اگر مربوط به دستگاه/محیط است، مالک.
+- TEST-03 — چهار skip در runهای #216، #222 و #223 شناسایی و توضیح داده شده‌اند؛ هر چهار مورد مورد انتظارند: `tests/e2e/species-responsive.spec.ts` دو تست برای هر یک از `afarensis` و `sahelanthropus` دارد و `beforeEach` آن‌ها را فقط در پروژه‌ی `desktop` skip می‌کند تا در phone / iPhone SE / tablet اجرا شوند. شرط skip در `responsive.spec.ts` فقط browser غیر Chromium را حذف می‌کند و همه‌ی پروژه‌های فعلی Chromium هستند؛ شرط `admin-slots.spec.ts` نیز به `CMS_ADMIN_PASSWORD` وابسته است و CI آن را تنظیم می‌کند. در نتیجه چهار skip ناشی از اجرای desktop-only همین تست‌های responsive هستند، نه تست پنل مدیریت یا مرورگر. محدودیت مستقل: CI فعلی Firefox/WebKit و visual suite را اجرا نمی‌کند (TEST-01 و TEST-04).
 - TEST-04 — P2 — تأییدشده؛ check:references، Safari/Firefox، visual suite و live smoke در qa:release فعلی gate کامل نیستند. پذیرش: gateهای وابسته به اینترنت/دستگاه/دامنه در workflow یا checklist release ثبت شوند؛ هیچ نتیجه‌ی اجرا‌نشده‌ای سبز اعلام نشود. تأیید: برای محیط واقعی مالک.
 
 #### Operations and deployment
@@ -693,7 +693,7 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 
 | ترتیب | کار | پیش‌نیاز | وضعیت |
 |---|---|---|---|
-| ۱ | بازبینی و تصمیم مالک درباره‌ی PR #35 | CI run #220 موفق؛ PR draft است | آماده‌ی review، ادغام‌نشده |
+| ۱ | بازبینی و تصمیم مالک درباره‌ی PR #35 | head `ab45e010…`؛ `qa:release` سبز، ولی E2E در هر دو attempt از run #223 روی `species-selection.spec.ts` شکست خورد؛ 267 passed / 4 expected skips / 1 failed | تغییرات asset تست واحد/ساخت/اعتبارسنجی را گذرانده‌اند؛ گیت E2E هنوز قرمز است؛ draft و ادغام‌نشده |
 | ۲ | تکمیل ۷.۱ با ذخیره‌ی artifact run 46458258182 در tests/perf/baseline.json | پذیرش ممیزی و کنترل commit/environment artifact | نخستین کار فنی واجد پیش‌نیاز |
 | ۳ | ۷.۲: علت‌یابی و کاهش TBT موبایل خانه، species و Migration | baseline tracked و تکرارپذیر | بعد از ۷.۱ |
 | ۴ | ۷.۳: اندازه‌گیری Flight/RSC واقعی و بررسی deferred scope/cache freshness | ۷.۱ و ۷.۲؛ حفظ graph/provenance | بخشی از کد حاضر است؛ پذیرش رسمی ثبت نشده |
