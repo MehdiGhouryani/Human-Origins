@@ -3,7 +3,7 @@ name: Visual baseline candidates
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'visual/**']
     paths:
       - 'app/**'
       - 'components/**'
