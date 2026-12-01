@@ -13,7 +13,7 @@ import {loadLand} from '../presentation/globe/land'
 import {loadShelf} from '../presentation/globe/shelf'
 import {clusterPins,type Pin} from '../presentation/globe/cluster'
 import {sliceRoute,smoothRoute,type LonLat} from '../presentation/globe/routes'
-import {ZOOM_MAX,cameraFor,landDetailFor,makeProjection,onVisibleHemisphere,type Insets,type ProjectionKind,type Size} from '../presentation/globe/view'
+import {ZOOM_MAX,cameraFor,landDetailFor,makeProjection,onVisibleHemisphere,shouldLoadFineLand,type Insets,type ProjectionKind,type Size} from '../presentation/globe/view'
 import GlobeCanvas from './migration/GlobeCanvas'
 import AtlasDock from './migration/AtlasDock'
 import {RouteCard,SceneCard,SiteCard} from './migration/AtlasCard'
@@ -101,23 +101,38 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
   const projection=useMemo(()=>makeProjection(projectionKind,camera,size,insets),[projectionKind,camera,size,insets])
   const [settledCamera,setSettledCamera]=useState<typeof camera|null>(null)
 
-  // ---- coastline data (110m immediately, 50m when idle and affordable)
+  // ---- coastline data (110m immediately; 50m only when zoomed, settled and affordable)
   useEffect(()=>{
     let cancelled=false
     loadLand('110m').then(land=>{if(!cancelled) setLand110(land)}).catch(()=>undefined)
-    const connection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection
-    const lean=Boolean(connection?.saveData)||/(^|-)2g$/.test(connection?.effectiveType??'')
-    const idleWindow=window as Window&{requestIdleCallback?:(callback:()=>void)=>number}
-    const idle=(callback:()=>void)=>(idleWindow.requestIdleCallback?idleWindow.requestIdleCallback(callback):window.setTimeout(callback,1200))
-    if(!lean) idle(()=>{loadLand('50m').then(land=>{if(!cancelled) setLand50(land)}).catch(()=>undefined)})
     return ()=>{cancelled=true}
   },[])
+  const settled=settledCamera===camera
+  useEffect(()=>{
+    if(land50) return
+    const connection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection
+    if(!shouldLoadFineLand(camera.zoom,settled,Boolean(connection?.saveData),connection?.effectiveType??'')) return
+    let cancelled=false
+    const load=()=>{if(!cancelled) loadLand('50m').then(land=>{if(!cancelled) setLand50(land)}).catch(()=>undefined)}
+    const idleWindow=window as Window&{
+      requestIdleCallback?:(callback:()=>void,options?:{timeout:number})=>number
+      cancelIdleCallback?:(id:number)=>void
+    }
+    let idleId:number|null=null
+    let timeoutId:number|null=null
+    if(idleWindow.requestIdleCallback) idleId=idleWindow.requestIdleCallback(load,{timeout:1000})
+    else timeoutId=window.setTimeout(load,0)
+    return ()=>{
+      cancelled=true
+      if(idleId!==null) idleWindow.cancelIdleCallback?.(idleId)
+      if(timeoutId!==null) window.clearTimeout(timeoutId)
+    }
+  },[camera.zoom,settled,land50])
   // "Settled" = the camera has not changed for a moment. While it moves, the light coastline keeps frames cheap.
   useEffect(()=>{
     const timer=window.setTimeout(()=>setSettledCamera(camera),160)
     return ()=>window.clearTimeout(timer)
   },[camera])
-  const settled=settledCamera===camera
   const detail=landDetailFor(camera.zoom,settled,Boolean(land50))
   const land=detail==='50m'?land50:land110
   // The shelf layer is fetched only while it is switched on (about 66 KB gzipped); the detailed one once the person zooms in.

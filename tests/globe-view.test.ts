@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest'
-import {DETAIL_ZOOM,ZOOM_MAX,ZOOM_MIN,baseRadius,cameraFor,centreOf,clampTilt,clampZoom,freeArea,landDetailFor,makeProjection,onVisibleHemisphere,wrapLongitude} from '../presentation/globe/view'
+import {DETAIL_ZOOM,ZOOM_MAX,ZOOM_MIN,baseRadius,cameraFor,centreOf,clampTilt,clampZoom,freeArea,landDetailFor,makeProjection,onVisibleHemisphere,shouldLoadFineLand,wrapLongitude} from '../presentation/globe/view'
 
 const size={width:830,height:620}
 const none={top:0,bottom:0}
@@ -50,6 +50,14 @@ describe('level of detail',()=>{
     expect(landDetailFor(DETAIL_ZOOM,true,true)).toBe('50m')
     expect(landDetailFor(DETAIL_ZOOM,false,true)).toBe('110m')
     expect(landDetailFor(DETAIL_ZOOM,true,false)).toBe('110m')
+  })
+  it('does not request the fine coastline before it can be displayed',()=>{
+    expect(shouldLoadFineLand(1.05,true,false,'4g')).toBe(false)
+    expect(shouldLoadFineLand(DETAIL_ZOOM,false,false,'4g')).toBe(false)
+    expect(shouldLoadFineLand(DETAIL_ZOOM,true,true,'4g')).toBe(false)
+    expect(shouldLoadFineLand(DETAIL_ZOOM,true,false,'2g')).toBe(false)
+    expect(shouldLoadFineLand(DETAIL_ZOOM,true,false,'slow-2g')).toBe(false)
+    expect(shouldLoadFineLand(DETAIL_ZOOM,true,false,'4g')).toBe(true)
   })
 })
 

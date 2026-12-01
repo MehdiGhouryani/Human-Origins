@@ -7,6 +7,13 @@ on:
       - 'scripts/perf-profile.mjs'
       - '.github/workflows/performance-baseline.yml'
       - 'package.json'
+      - 'components/MigrationGlobe.tsx'
+      - 'components/migration/**'
+      - 'presentation/globe/**'
+      - 'presentation/migrationScene.ts'
+      - 'presentation/migrationTimeline.ts'
+      - 'tests/globe-view.test.ts'
+      - 'tests/e2e/migration-performance.spec.ts'
   push:
     branches: [main]
     paths:
