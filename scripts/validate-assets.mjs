@@ -1,5 +1,6 @@
 import {readFileSync, existsSync, readdirSync, statSync} from 'node:fs'
 import {createHash} from 'node:crypto'
+import sharp from 'sharp'
 import {join, resolve, sep} from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -70,6 +71,25 @@ if (!existsSync(manifestPath)) {
         } else {
           const actual = createHash('sha256').update(readFileSync(fp)).digest('hex')
           if (actual !== item.sha256) errors.push(`${path}: sha256 mismatch`)
+        }
+
+        if (item.kind === 'hero') {
+          if (item.format !== 'webp' || !Number.isInteger(item.width) || item.width <= 0 ||
+              !Number.isInteger(item.height) || item.height <= 0) {
+            errors.push(`${path}: hero manifest requires format=webp and positive width/height`)
+          } else {
+            try {
+              const metadata = await sharp(fp).metadata()
+              if (metadata.format !== item.format) {
+                errors.push(`${path}: expected ${item.format}, got ${metadata.format || 'unknown'}`)
+              }
+              if (metadata.width !== item.width || metadata.height !== item.height) {
+                errors.push(`${path}: expected ${item.width}x${item.height}, got ${metadata.width || '?'}x${metadata.height || '?'}`)
+              }
+            } catch {
+              errors.push(`${path}: unreadable image`)
+            }
+          }
         }
       }
 
