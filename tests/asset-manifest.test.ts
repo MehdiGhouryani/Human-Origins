@@ -6,7 +6,7 @@ const root=resolve(import.meta.dirname,'..')
 
 describe('public asset manifest and retired assets',()=>{
   const manifest=JSON.parse(readFileSync(join(root,'public/assets/asset-manifest.json'),'utf8')) as {
-    assets:{id:string;path:string;sha256?:string;kind?:string}[]
+    assets:{id:string;path:string;sha256?:string;kind?:string;format?:string;width?:number;height?:number}[]
     rules:Record<string,string>
   }
 
@@ -19,19 +19,22 @@ describe('public asset manifest and retired assets',()=>{
   it('tracks each responsive hero variant with an integrity hash',()=>{
     const page=readFileSync(join(root,'app/page.tsx'),'utf8')
     const expected=[
-      {id:'hero-mobile',file:'hero-mobile.webp'},
-      {id:'hero-tablet',file:'hero-tablet.webp'},
-      {id:'hero-desktop',file:'hero-desktop.webp'},
+      {id:'hero-mobile',file:'hero-mobile.webp',width:1080,height:480},
+      {id:'hero-tablet',file:'hero-tablet.webp',width:1536,height:420},
+      {id:'hero-desktop',file:'hero-desktop.webp',width:2560,height:550},
     ]
     expect(manifest.rules.hero).toContain('hero-mobile.webp')
     expect(manifest.rules.hero).toContain('hero-tablet.webp')
     expect(manifest.rules.hero).toContain('hero-desktop.webp')
 
-    for(const {id,file} of expected){
+    for(const {id,file,width,height} of expected){
       const path=`/assets/${file}`
       const asset=manifest.assets.find(item=>item.id===id)
       expect(asset?.path,path).toBe(path)
       expect(asset?.sha256,path).toMatch(/^[a-f0-9]{64}$/)
+      expect(asset?.format,path).toBe('webp')
+      expect(asset?.width,path).toBe(width)
+      expect(asset?.height,path).toBe(height)
       expect(existsSync(join(root,'public/assets',file)),file).toBe(true)
       expect(page).toContain(file)
     }
