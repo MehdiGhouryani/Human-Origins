@@ -458,6 +458,8 @@ Tree، Timeline، Migration و Compare نباید در header تکرار شون�
 | migrations/ | ۴ | ۱۶٬۳۹۷ بایت |
 | public/ | ۴۹ | ۲٬۵۲۵٬۳۴۰ بایت |
 | docs/ | ۱۱ | ۲٬۲۸۴٬۰۱۴ بایت |
+| .github/ | ۵ | ۲۳٬۴۲۲ بایت |
+| فایل‌های ریشه (بدون پوشه) | ۱۸ | ۴۲۲٬۹۱۰ بایت |
 
 از ۴۹ فایل public، تعداد ۴۲ فایل زیر public/assets قرار دارند و ۱٬۳۱۵٬۷۱۶ بایت هستند. فایل docs/reference-ui.png به‌تنهایی ۱٬۹۸۱٬۹۷۶ بایت است. هفت stylesheet در مخزن وجود دارد و مجموع آن‌ها ۷٬۰۸۵ خط است: app/globals.css برابر ۵٬۳۰۳ خط، app/atlas.css برابر ۴۵۴، app/species/species.css برابر ۸۷۵، app/species/species-page.css برابر ۲۰۰، app/migration-atlas.css برابر ۱۳۱، app/admin/admin.css برابر ۹۵ و stylesheet مربوط به CMS slot برابر ۲۷ خط.
 
@@ -500,7 +502,32 @@ route صفحه‌ی گونه از کاتالوگ ساخته می‌شود؛ ۱۸
 | sites، siteContexts و siteViews | ۲۷، ۲۷ و ۲۷ |
 | relationships و migrationCorridors | ۲۰ و ۴ |
 
-audit:media تعداد ۱۸ تاکسون، ۳۶ رسانه و ۳۶ منبع یکتا را تأیید کرده است. audit:species-pages یازده صفحه‌ی main path را با صفر خطا و صفر هشدار گزارش کرده است؛ پذیرش فاز ۶ نیز ۱۱ از ۱۱ است. هفت تاکسون خارج از گراف عمداً از این پذیرش خارج و پارک شده‌اند.
+audit:media تعداد ۱۸ رکورد کاتالوگ، ۳۶ رسانه و ۳۶ منبع یکتا را تأیید کرده است. audit:species-pages یازده صفحه‌ی main path را با صفر خطا و صفر هشدار گزارش کرده است؛ پذیرش فاز ۶ نیز ۱۱ از ۱۱ است. بازشماری شناسه‌ها نشان می‌دهد ۷ رکورد بیرون از main path هستند: یک گره‌ی استنباطی/informal با شناسه‌ی common که صفحه‌ی گونه برای آن انتظار نمی‌رود، و شش تاکسون خارج از محدوده‌ی فعلی که پارک شده‌اند.
+
+ماتریس ردیفی پوشش در commit مبنا (مبنای کنترل: content/taxa.ts، content/species-pages/index.ts و پوشه‌ی content/species-pages/):
+
+| شناسه | نام ثبت‌شده در کاتالوگ | در main path | dossier محتوایی | وضعیت پوشش |
+|---|---|---:|---:|---|
+| common | Human–Chimpanzee Common Ancestor | خیر؛ گره‌ی informal | خیر؛ مورد انتظار نیست | گره‌ی استنباطی، نه species dossier |
+| sahelanthropus | Sahelanthropus tchadensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| orrin | Orrorin tugenensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| ardipithecus | Ardipithecus ramidus | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| anamensis | Australopithecus anamensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| afarensis | Australopithecus afarensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| africanus | Australopithecus africanus | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| boisei | Paranthropus boisei | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| robustus | Paranthropus robustus | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| habilis | Homo habilis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| ergaster | Homo ergaster | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| erectus | Homo erectus | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| heidelbergensis | Homo heidelbergensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| neanderthal | Homo neanderthalensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| sapiens | Homo sapiens | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| naledi | Homo naledi | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| denisovan | Denisovans | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| floresiensis | Homo floresiensis | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+
+بنابراین پوشش dossier علمی برای ۱۱ از ۱۱ رکورد main path است؛ برای شش تاکسون پارک‌شده dossier وجود ندارد و این یک محدوده‌ی تعمدی/مصوب است، نه خطای validator. رکورد common نیز به‌دلیل ماهیت informal و استنباطی نباید به‌عنوان گونه‌ی فاقد صفحه شمرده شود.
 
 صفر بودن collections به‌تنهایی نقص نیست؛ تا وقتی منبع واقعی Collection موجود نشده، نباید رکورد یا شناسه‌ی ساختگی تولید شود. docs/ARCHITECTURE.md تصریح می‌کند که روش تاریخ‌گذاری برخی siteها هنوز به بازبینی منبع‌به‌منبع نیاز دارد؛ این یک کار provenance پژوهشی است و مجوز تغییر سن‌ها بدون منبع نیست.
 
@@ -535,17 +562,39 @@ audit:media تعداد ۱۸ تاکسون، ۳۶ رسانه و ۳۶ منبع یک
 | Performance baseline پنج‌اجرایی | workflow شماره‌ی ۱۲ روی commit مبنا موفق و artifact تولید شده | baseline تازه هنوز در فایل tracked ثبت نشده است |
 | CI پاک‌سازی PR #35 | release gate و E2E موفق در run #220 | branch جدا و PR draft است؛ main را تغییر نداده |
 
+#### فرمان‌های دقیق، وضعیت خروج و شناسه‌ی شواهد
+
+در موارد زیر «خروج ۰» از موفق بودن step/job در GitHub Actions استنباط شده است؛ لاگ‌ها خطای shell یا شکست step ندارند.
+
+| workflow / شواهد | فرمان یا مرحله‌ی دقیق | نتیجه‌ی ثبت‌شده |
+|---|---|---|
+| CI main، run #216 / job release-gate | `npm ci` | step موفق؛ خروج ۰ |
+| CI main، run #216 / job release-gate | `npm run qa:release` | step موفق؛ خروج ۰؛ شامل `qa:phase3`، `check`، `test` و `build`؛ Vitest: ۶۸ فایل و ۵۱۰ تست پاس؛ Next build با پیام Compiled successfully |
+| CI main، run #216 / job release-gate | `npx playwright install --with-deps chromium` | step موفق؛ خروج ۰ |
+| CI main، run #216 / job release-gate | `npm run test:e2e -- --grep-invert "visual:"` | step موفق؛ خروج ۰؛ ۲۶۸ پاس، ۴ skip از ۲۷۲ تست |
+| Performance، run #12 / job baseline | `npm ci` و `npm run build` | هر دو step موفق؛ خروج ۰ |
+| Performance، run #12 / job baseline | `npm run audit:bootstrap-payload -- --json "$RUNNER_TEMP/bootstrap-payload.json"` | step موفق؛ فایل JSON نوشته شد؛ خروج ۰ |
+| Performance، run #12 / job baseline | `npx playwright install --with-deps chromium` | step موفق؛ خروج ۰ |
+| Performance، run #12 / job baseline | `npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out tests/perf/baseline.json` | step موفق؛ هشت سناریو و پنج run؛ فایل baseline نوشته شد؛ خروج ۰ |
+| Performance، run #12 / job baseline | `actions/upload-artifact@v4` | upload موفق؛ artifact ID برابر 15397013540 |
+
+لینک‌های شواهد: CI اصلی [run 46458258153](https://github.com/MehdiGhouryani/Human-Origins/actions/runs/46458258153)، Performance [run 46458258182](https://github.com/MehdiGhouryani/Human-Origins/actions/runs/46458258182)، CI ممیزی [run 46605393281](https://github.com/MehdiGhouryani/Human-Origins/actions/runs/46605393281).
+
+artifact عملکرد با نام `performance-baseline-138a8d2ae63c53de2900e9d14a0848835828a7c3` در ۲۰۲۶-۱۱-۳۰T16:12:19Z، به حجم ZIP برابر ۳٬۵۸۷ بایت و شامل دو فایل بارگذاری شد. SHA-256 خود ZIP: `4b7b94f52a78f148979fdb8cf855f148ac2dc2336771f2606537fc836cbb5db4`. SHA-256 فایل `tests/perf/baseline.json` استخراج‌شده: `562064efede8b0e1046f60cabeef588a1fa66e0556a1d75a745b9663ef71884c`. فایل bootstrap JSON نیز در همان artifact وجود دارد؛ SHA-256 آن `33def359c616a276b2d2cdad05a43132f0d160c8bbe05233ab6df955967b8784`. متادیتای artifact می‌گوید commit کوتاه `138a8d2` و run metadata، SHA کامل commit مبنا را مشخص می‌کند. artifact دارای retention سی‌روزه و تاریخ انقضای ۲۰۲۶-۱۲-۳۰ است؛ برای استفاده‌ی بعدی باید پیش از انقضا به نسخه‌ی tracked منتقل شود.
+
+محیط baseline: Linux x64، پردازنده AMD EPYC 9V74، Node v22.23.5؛ موبایل 390×844 با CPU×۴ و Fast 4G (150ms latency، 1.6Mbps down و 0.75Mbps up)؛ دسکتاپ 1440×900 بدون throttle. مقادیر جدول عملکرد، median پنج اجرا هستند.
+
 Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ نوامبر، با Chromium، موبایل CPU×۴ و Fast 4G و دسکتاپ بدون throttle، این میانه‌های TBT را ثبت کرده است:
 
-| سناریو موبایل | TBT | LCP | INP اندازه‌گیری‌شده |
+| سناریو موبایل | TBT | LCP | CLS | INP اندازه‌گیری‌شده |
 |---|---:|---:|---:|
-| خانه | ۲۷۷ms | ۱٬۶۹۲ms | ۵۶ms |
-| صفحه‌ی گونه | ۲۴۴ms | ۱٬۵۷۶ms | اندازه‌گیری نشده |
-| Compare | ۱۸۸ms | ۱٬۵۸۴ms | ۲۰۸ms |
-| Migration | ۲۲۲ms | ۱٬۲۷۶ms | ۱۵۲ms |
-| About | ۱۲۰ms | ۱٬۱۵۶ms | اندازه‌گیری نشده |
+| خانه | ۲۷۷ms | ۱٬۶۹۲ms | ۰٫۰۰۰۷ | ۵۶ms |
+| صفحه‌ی گونه | ۲۴۴ms | ۱٬۵۷۶ms | ۰ | اندازه‌گیری نشده |
+| Compare | ۱۸۸ms | ۱٬۵۸۴ms | ۰٫۰۰۰۴ | ۲۰۸ms |
+| Migration | ۲۲۲ms | ۱٬۲۷۶ms | ۰٫۰۹۵۹ | ۱۵۲ms |
+| About | ۱۲۰ms | ۱٬۱۵۶ms | ۰ | اندازه‌گیری نشده |
 
-بنابراین TBT موبایل در خانه، صفحه‌ی گونه و Migration از هدف زیر ۲۰۰ms بیشتر است. سند tracked tests/perf/baseline.json هنوز به ۲۰۲۶-۱۱-۰۸ و commit cb981db اشاره می‌کند؛ خروجی تازه‌ی ۳۰ نوامبر فقط به‌صورت artifact در run 46458258182 ساخته شده است. اندازه‌ی document در سناریوها حدود ۷ تا ۶۳KB و JS اولیه حدود ۱۴۹ تا ۲۴۷KB بوده است.
+بنابراین TBT موبایل در خانه، صفحه‌ی گونه و Migration از هدف زیر ۲۰۰ms بیشتر است. CLS موبایل Migration برابر ۰٫۰۹۵۹ است و به آستانه‌ی ۰٫۱ نزدیک می‌شود؛ هرچند در این baseline از آن عبور نکرده، باید در مقایسه‌های بعدی به‌عنوان ریسک regression مستقل رصد شود. سند tracked tests/perf/baseline.json هنوز به ۲۰۲۶-۱۱-۰۸ و commit cb981db اشاره می‌کند؛ خروجی تازه‌ی ۳۰ نوامبر فقط به‌صورت artifact در run 46458258182 ساخته شده است. اندازه‌ی document در سناریوها حدود ۷ تا ۶۳KB و JS اولیه حدود ۱۴۹ تا ۲۴۷KB بوده است.
 
 گزارش audit-bootstrap-payload صریحاً اندازه‌ی JSON را می‌سنجد، نه React Flight/RSC wire bytes. عدد ۱۴۵٬۷۱۳ خام و ۲۴٬۰۱۳ gzip به‌تنهایی پذیرش Flight خانه ≤۱۶۰KB و گونه ≤۱۲۰KB را ثابت نمی‌کند؛ برای پذیرش باید request/response واقعی HTML و RSC اندازه‌گیری شود.
 
@@ -564,7 +613,7 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 
 #### Content completion
 
-- CONTENT-01 — P3 — تأییدشده به‌عنوان محدوده‌ی پارک‌شده؛ content/species-pages: یازده صفحه‌ی main path پذیرفته شده‌اند؛ هفت تاکسون خارج گراف در پذیرش فاز ۶ نیستند. پیش‌نیاز: تصمیم مالک برای بازکردن محدوده. ریسک: ادعای علمی بی‌منبع. پذیرش: validator، provenance، uncertainty و بازبینی منبع برای هر صفحه؛ بدون حدس. تأیید: مالک و پژوهشگر.
+- CONTENT-01 — P3 — تأییدشده به‌عنوان محدوده‌ی پارک‌شده؛ content/species-pages: یازده صفحه‌ی main path پذیرفته شده‌اند؛ شش تاکسون خارج گراف در پذیرش فاز ۶ نیستند و رکورد common یک گره‌ی informal است. پیش‌نیاز: تصمیم مالک برای بازکردن محدوده. ریسک: ادعای علمی بی‌منبع. پذیرش: validator، provenance، uncertainty و بازبینی منبع برای هر صفحه؛ بدون حدس. تأیید: مالک و پژوهشگر.
 - CONTENT-02 — P2 — نیازمند بررسی؛ content/sites.ts و content/site contexts: ۲۷ site وجود دارد و docs/ARCHITECTURE.md می‌گوید روش تاریخ‌گذاری برخی سایت‌ها هنوز source-level review نشده است. پیش‌نیاز: فهرست دقیق siteContextهای فاقد منبع اولیه. ریسک: تغییر سن/روش بدون منبع. پذیرش: هر روش به منبع واقعی متصل یا صریحاً نامعلوم بماند؛ audit semantic/provenance/uncertainty سبز. تأیید: پژوهشگر.
 
 #### Data and scientific provenance
@@ -635,7 +684,7 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 ۲. Claim، Evidence، Source، Publication، site age، dating method، uncertainty، competing hypothesis و provenance برای ساده‌سازی UI حذف یا ادغام نشوند.
 ۳. license، credit، generator، assumptions، review و publication status رسانه داده‌ی ضروری‌اند، نه تزئین.
 ۴. .cms-data، backupها، DB، رسانه‌های live/draft و داده‌ی ادمین بدون manifest، migration disposition و تأیید انسانی تغییر نکنند.
-۵. هفت تاکسون خارج از main path پارک‌شده بمانند؛ هیچ واقعیت علمی، شناسه یا منبعی از حافظه ساخته نشود.
+۵. شش تاکسون خارج از main path پارک‌شده بمانند؛ رکورد common یک گره‌ی استنباطی/informal است و species dossier برای آن انتظار نمی‌رود. هیچ واقعیت علمی، شناسه یا منبعی از حافظه ساخته نشود.
 ۶. bun.lock، package-lock، خروجی‌های generator و مرزهای domain/content/infrastructure فقط با اثبات مصرف و تصمیم مربوط تغییر کنند.
 ۷. caching عمومی، CSP، rate limiting چند-instance، CDN، RUM، analytics و deployment تا تصمیم‌های hosting/privacy مالک شروع نشوند.
 ۸. تغییر hero، فونت، رنگ، تراکم و layout بصری بدون fingerprint یا screenshot قبل/بعد و sign-off مالک انجام نشود.
