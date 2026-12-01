@@ -2,6 +2,11 @@ name: Performance baseline
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/perf-profile.mjs'
+      - '.github/workflows/performance-baseline.yml'
+      - 'package.json'
   push:
     branches: [main]
     paths:
@@ -14,6 +19,7 @@ on:
       - 'presentation/**'
       - 'public/**'
       - 'scripts/perf-baseline.mjs'
+      - 'scripts/perf-profile.mjs'
       - 'scripts/audit-bootstrap-payload.mjs'
       - 'scripts/audit-bootstrap-payload-entry.ts'
       - 'scripts/lib/**'
@@ -70,7 +76,10 @@ jobs:
       - name: Measure five-run performance medians
         run: npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out tests/perf/baseline.json
 
-      - name: Upload performance baseline
+      - name: Profile mobile long tasks and CPU hotspots
+        run: npm run perf:profile -- --base http://127.0.0.1:3000 --runs 1 --out "$RUNNER_TEMP/performance-profile.json"
+
+      - name: Upload performance and diagnostic profiles
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -78,5 +87,6 @@ jobs:
           path: |
             tests/perf/baseline.json
             ${{ runner.temp }}/bootstrap-payload.json
+            ${{ runner.temp }}/performance-profile.json
           if-no-files-found: ignore
           retention-days: 30
