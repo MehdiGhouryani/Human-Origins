@@ -21,6 +21,7 @@ if(!Number.isInteger(opts.runs)||opts.runs<1||opts.runs>3) throw new Error('--ru
 const SCENARIOS=[
   {id:'home-mobile',path:'/',viewport:{width:390,height:844},mobile:true},
   {id:'species-mobile',path:'/species/neanderthal',viewport:{width:390,height:844},mobile:true},
+  {id:'compare-mobile',path:'/?mode=compare&cmp=sapiens,neanderthal',viewport:{width:390,height:844},mobile:true},
   {id:'migration-mobile',path:'/?mode=migration',viewport:{width:390,height:844},mobile:true},
 ]
 const unknown=[...(opts.only??[])].filter(id=>!SCENARIOS.some(s=>s.id===id))
