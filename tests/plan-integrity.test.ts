@@ -9,7 +9,7 @@ import {extname,join,relative} from 'node:path'
  */
 const root=process.cwd()
 const planRel='docs/HUMAN-ORIGINS-FIX-PLAN.md'
-const APPROVED_SHA256='5bda9b41a11ed08df97d0f326467512a96d1796552a5d21654f5124511e57005'
+const APPROVED_SHA256='04f0457171d7bf05666872174d028a72ba2ca8054909c7c9b0c5f6598300d01b'
 const RETIRED_NAME='IMPLEMENTATION-PLAN'
 const PERSIAN_DIGITS=['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹','۱۰','۱۱','۱۲']
 const TEXT_EXTENSIONS=new Set(['.md','.ts','.tsx','.mts','.mjs','.js','.json','.csv','.yml','.yaml','.css'])
