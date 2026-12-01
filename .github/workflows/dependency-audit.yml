@@ -1,0 +1,63 @@
+name: Dependency security audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/summarize-npm-audit.mjs'
+      - '.github/workflows/dependency-audit.yml'
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/summarize-npm-audit.mjs'
+      - '.github/workflows/dependency-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # npm audit reads the lockfile and queries the registry; no install or remediation is performed.
+      - name: Audit all dependencies
+        run: |
+          npm audit --json > "$RUNNER_TEMP/npm-audit-full.json" || echo "Full audit reported vulnerabilities or a registry error; see artifact."
+
+      - name: Audit production dependencies
+        run: |
+          npm audit --omit=dev --json > "$RUNNER_TEMP/npm-audit-production.json" || echo "Production audit reported vulnerabilities or a registry error; see artifact."
+
+      - name: Summarize findings
+        env:
+          AUDIT_SUMMARY_OUT: \${{ runner.temp }}/npm-audit-summary.json
+        run: |
+          node scripts/summarize-npm-audit.mjs \
+            "$RUNNER_TEMP/npm-audit-full.json" \
+            "$RUNNER_TEMP/npm-audit-production.json"
+
+      - name: Upload dependency audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit-\${{ github.sha }}
+          path: |
+            \${{ runner.temp }}/npm-audit-full.json
+            \${{ runner.temp }}/npm-audit-production.json
+            \${{ runner.temp }}/npm-audit-summary.json
+          if-no-files-found: error
+          retention-days: 30
