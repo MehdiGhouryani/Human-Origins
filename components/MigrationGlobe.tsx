@@ -107,7 +107,9 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
     loadLand('110m').then(land=>{if(!cancelled) setLand110(land)}).catch(()=>undefined)
     return ()=>{cancelled=true}
   },[])
+  const settled=settledCamera===camera
   useEffect(()=>{
+    if(land50) return
     const connection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection
     if(!shouldLoadFineLand(camera.zoom,settled,Boolean(connection?.saveData),connection?.effectiveType??'')) return
     let cancelled=false
@@ -125,13 +127,12 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
       if(idleId!==null) idleWindow.cancelIdleCallback?.(idleId)
       if(timeoutId!==null) window.clearTimeout(timeoutId)
     }
-  },[camera.zoom,settled])
+  },[camera.zoom,settled,land50])
   // "Settled" = the camera has not changed for a moment. While it moves, the light coastline keeps frames cheap.
   useEffect(()=>{
     const timer=window.setTimeout(()=>setSettledCamera(camera),160)
     return ()=>window.clearTimeout(timer)
   },[camera])
-  const settled=settledCamera===camera
   const detail=landDetailFor(camera.zoom,settled,Boolean(land50))
   const land=detail==='50m'?land50:land110
   // The shelf layer is fetched only while it is switched on (about 66 KB gzipped); the detailed one once the person zooms in.
