@@ -16,7 +16,7 @@ const SHOTS=[
 
 for(const [name,path] of SHOTS){
   test(`visual: ${name}`,async({page})=>{
-    await page.route(/^https?:\\/\\/(?!127\\.0\\.0\\.1|localhost)/,route=>route.abort())
+    await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/,route=>route.abort())
     await page.goto(path,{waitUntil:'networkidle'})
     await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important}'})
     await page.waitForTimeout(400)
