@@ -2,6 +2,7 @@
 // Diagnostic companion to perf:baseline. CPU profiling runs separately so sampling overhead
 // does not contaminate the Long Task / Long Animation Frame observations.
 import {chromium} from '@playwright/test'
+import {TraceMap,originalPositionFor,GREATEST_LOWER_BOUND} from '@jridgewell/trace-mapping'
 import {execSync} from 'node:child_process'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {dirname} from 'node:path'
@@ -153,11 +154,19 @@ async function runTimelineOnce(browser,scenario){
   }
 }
 
-function summarizeCpuProfile(profile){
+function summarizeCpuProfile(profile,rawMaps){
   const nodes=new Map((profile.nodes||[]).map(node=>[node.id,node]))
   const byFunction=new Map()
   const byScript=new Map()
+  const bySource=new Map()
   const runtime={idleMs:0,programMs:0,garbageCollectionMs:0,nativeOtherMs:0}
+  const sourceMaps=new Map()
+  const mapErrors=[]
+  for(const entry of rawMaps){
+    if(!entry.map) continue
+    try{sourceMaps.set(entry.url,new TraceMap(entry.map,entry.url))}
+    catch(error){mapErrors.push({url:entry.url,error:String(error)})}
+  }
   const samples=profile.samples||[]
   const deltas=profile.timeDeltas||[]
   for(let i=0;i<samples.length;i++){
@@ -173,15 +182,31 @@ function summarizeCpuProfile(profile){
     if(name==='(program)'){runtime.programMs+=elapsed;continue}
     if(name==='(garbage collector)'){runtime.garbageCollectionMs+=elapsed;continue}
     if(!url){runtime.nativeOtherMs+=elapsed;continue}
-    const functionKey=url+'|'+name+'|'+(line??'')
+    const functionKey=url+'|'+name+'|'+(line??'')+'|'+(column??'')
     const fn=byFunction.get(functionKey)||{url,functionName:name,line,column,samples:0,sampledMs:0}
     fn.samples++;fn.sampledMs+=elapsed;byFunction.set(functionKey,fn)
     const file=byScript.get(url)||{url,samples:0,sampledMs:0}
     file.samples++;file.sampledMs+=elapsed;byScript.set(url,file)
+
+    const trace=sourceMaps.get(url)
+    if(trace&&line!==null&&column!==null){
+      try{
+        const mapped=originalPositionFor(trace,{line,column:Math.max(0,column-1),bias:GREATEST_LOWER_BOUND})
+        if(mapped.source&&mapped.line!==null){
+          const sourceKey=mapped.source+'|'+(mapped.name||name)+'|'+mapped.line
+          const source=bySource.get(sourceKey)||{
+            source:mapped.source,name:mapped.name||name,line:mapped.line,column:mapped.column,
+            generatedUrl:url,samples:0,sampledMs:0
+          }
+          source.samples++;source.sampledMs+=elapsed;bySource.set(sourceKey,source)
+        }
+      }catch(error){mapErrors.push({url,error:String(error)})}
+    }
   }
   const sorted=map=>[...map.values()].map(item=>({...item,sampledMs:round(item.sampledMs)}))
     .sort((a,b)=>b.sampledMs-a.sampledMs)
   const applicationSampledMs=round([...byScript.values()].reduce((sum,item)=>sum+item.sampledMs,0))
+  const loadedMaps=rawMaps.filter(entry=>entry.map)
   return {
     sampleCount:samples.length,
     sampledMs:round(deltas.reduce((sum,value)=>sum+Math.max(0,value),0)/1000),
@@ -192,23 +217,72 @@ function summarizeCpuProfile(profile){
       nativeOtherMs:round(runtime.nativeOtherMs)
     },
     applicationSampledMs,
-    topFunctions:sorted(byFunction).slice(0,25),
+    sourceMaps:{
+      discovered:rawMaps.length,
+      loaded:loadedMaps.length,
+      mappedScripts:sourceMaps.size,
+      errors:mapErrors.slice(0,20),
+      entries:rawMaps.map(entry=>({url:entry.url,sourceMapURL:entry.sourceMapURL,status:entry.status,sources:entry.map?.sources?.length??0}))
+    },
+    topOriginalSources:sorted(bySource).slice(0,35),
+    topFunctions:sorted(byFunction).slice(0,35),
     topScripts:sorted(byScript).slice(0,15)
   }
 }
 
 async function runCpuProfileOnce(browser,scenario){
   const {context,page,cdp}=await createPage(browser,scenario)
+  const parsedScripts=new Map()
   try{
+    await cdp.send('Debugger.enable')
+    cdp.on('Debugger.scriptParsed',event=>{
+      if(!event.url?.includes('/_next/static/chunks/')) return
+      parsedScripts.set(event.url,{
+        url:event.url,
+        sourceMapURL:event.sourceMapURL||'',
+        hash:event.hash||'',
+        length:event.length??null
+      })
+    })
     await cdp.send('Profiler.enable')
     await cdp.send('Profiler.setSamplingInterval',{interval:1000})
     await cdp.send('Profiler.start')
     await page.goto(opts.base+scenario.path,{waitUntil:'load',timeout:120000})
     await page.waitForTimeout(1500)
     const result=await cdp.send('Profiler.stop')
-    return summarizeCpuProfile(result.profile)
+    const rawMaps=await page.evaluate(async scripts=>{
+      const output=[]
+      for(const script of scripts){
+        if(!script.sourceMapURL){
+          output.push({...script,status:'missing-url',map:null})
+          continue
+        }
+        try{
+          const mapUrl=new URL(script.sourceMapURL,script.url).toString()
+          const response=await fetch(mapUrl,{credentials:'same-origin'})
+          if(!response.ok) throw new Error('HTTP '+response.status)
+          const map=await response.json()
+          output.push({
+            ...script,sourceMapURL:mapUrl,status:'loaded',
+            map:{
+              version:map.version,
+              file:map.file,
+              sourceRoot:map.sourceRoot,
+              sources:map.sources,
+              names:map.names,
+              mappings:map.mappings
+            }
+          })
+        }catch(error){
+          output.push({...script,status:'fetch-error',map:null,error:String(error)})
+        }
+      }
+      return output
+    },[...parsedScripts.values()])
+    return summarizeCpuProfile(result.profile,rawMaps)
   }finally{
     await cdp.send('Profiler.disable').catch(()=>undefined)
+    await cdp.send('Debugger.disable').catch(()=>undefined)
     await cdp.detach().catch(()=>undefined)
     await context.close()
   }
