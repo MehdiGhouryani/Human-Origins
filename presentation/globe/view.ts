@@ -13,6 +13,11 @@ export const DEFAULT_CAMERA:Camera={rot:[-20,-8],zoom:1}
 /** Above this zoom the 1:50m coastline replaces 1:110m. */
 export const DETAIL_ZOOM=2
 
+/** Fine geometry is deferred until the camera is zoomed and settled, and avoided on data-saving / 2G connections. */
+export function shouldLoadFineLand(zoom:number,settled:boolean,saveData=false,effectiveType=''):boolean{
+  return zoom>=DETAIL_ZOOM&&settled&&!saveData&&!/(^|-)2g$/.test(effectiveType)
+}
+
 export const clampZoom=(zoom:number)=>Math.min(ZOOM_MAX,Math.max(ZOOM_MIN,zoom))
 export const clampTilt=(lat:number)=>Math.max(-80,Math.min(80,lat))
 export const wrapLongitude=(lon:number)=>((((lon+180)%360)+360)%360)-180
