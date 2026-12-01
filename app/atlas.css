@@ -207,6 +207,8 @@ details[open] .rel-legend-preview{display:none}
    second, fixed-height scroller around them: on phones that clipped the list (H. sapiens was unreachable without an
    inner scroll) and trapped the finger in a scroll-inside-scroll. */
 .tree-panel .tree-shell.is-tree{height:auto;min-height:0;max-height:none;overflow:visible}
+/* Evidence is a long-form reading view; it must grow with its cards, not inherit the graph's height cap. */
+.tree-panel .tree-shell.is-evidence{height:auto;min-height:0;max-height:none;overflow:visible}
 
 /* Graph v2: the map is intentionally wider than the viewport on desktop, but its rails never overlap labels. */
 
