@@ -18,7 +18,9 @@ jobs:
       - run: npm ci
       # 18 audits + lint + typecheck + unit tests + next build
       - run: npm run qa:release
-      - run: npx playwright install --with-deps chromium
+      # GitHub's Ubuntu runner already includes Chromium's runtime libraries.
+      # Install the browser binary only; --with-deps repeatedly fails on transient Ubuntu apt mirror timeouts.
+      - run: npx playwright install chromium
       # Visual baselines are intentionally not a release gate until reviewed snapshots are committed.
       - run: npm run test:e2e -- --grep-invert "visual:"
         env:
