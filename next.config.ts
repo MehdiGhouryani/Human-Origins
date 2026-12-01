@@ -16,6 +16,7 @@ const devOrigins=(process.env.ALLOWED_DEV_ORIGINS??'').split(',').map(origin=>or
 
 const nextConfig:NextConfig={
   ...(process.env.NEXT_OUTPUT==='standalone'?{output:'standalone' as const}:{}),
+  ...(process.env.PERF_ENABLE_SOURCE_MAPS==='1'?{productionBrowserSourceMaps:true}:{}),
   poweredByHeader:false,
   reactStrictMode:true,
   allowedDevOrigins:['**.run.app','*.run.app','**.googleusercontent.com','**.google.com','localhost','127.0.0.1',...devOrigins],
