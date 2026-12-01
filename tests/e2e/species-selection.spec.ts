@@ -4,6 +4,27 @@ import {expect,test,type Page} from '@playwright/test'
 // seven are labelled, and their chips work like the rest.
 const profileHref=(page:Page)=>page.locator('.inspector .inspector-actions a.primary-cta').getAttribute('href')
 
+// The graph is dynamically imported and can be replaced during hydration. Read its nodes only
+// after the same eleven unique taxa remain present across consecutive animation frames.
+async function settledGraphTaxonIds(page:Page):Promise<string[]>{
+  const idsHandle=await page.waitForFunction(()=>new Promise<string[]|false>(resolve=>{
+    let previous=''
+    let stableFrames=0
+    const sample=()=>{
+      const ids=Array.from(document.querySelectorAll<HTMLElement>('.atlas-graph-node'))
+        .map(element=>element.getAttribute('data-taxon')??'')
+      const valid=ids.length===11&&ids.every(Boolean)&&new Set(ids).size===11
+      const signature=[...ids].sort().join('|')
+      stableFrames=valid&&signature===previous?stableFrames+1:valid?1:0
+      previous=valid?signature:''
+      if(stableFrames>=3) resolve(ids)
+      else requestAnimationFrame(sample)
+    }
+    sample()
+  }),null,{timeout:15000})
+  return await idsHandle.jsonValue() as string[]
+}
+
 test('all eighteen species chips select their own profile', async({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/')
@@ -37,8 +58,8 @@ test('the taxa outside the main graph are explained in the status area, and the 
   await page.goto('/')
   const status=page.locator('.taxon-nav-status')
   await expect(status).toContainText('7 taxa outside main graph')
-  const graphIds=await page.locator('.atlas-graph-node').evaluateAll(els=>els.map(el=>el.getAttribute('data-taxon')??''))
-  expect(graphIds).toHaveLength(11)
+  const graphIds=await settledGraphTaxonIds(page)
+  expect(new Set(graphIds).size).toBe(11)
   await page.locator('.taxon-chip[data-taxon="common"]').click()
   await expect(status).toContainText('Common ancestor is outside the main graph')
 })
