@@ -167,13 +167,14 @@ function summarizeCpuProfile(profile){
     const url=frame.url||''
     const name=frame.functionName||'(anonymous)'
     const line=Number.isInteger(frame.lineNumber)?frame.lineNumber+1:null
+    const column=Number.isInteger(frame.columnNumber)?frame.columnNumber+1:null
     const elapsed=Math.max(0,deltas[i]||0)/1000
     if(name==='(idle)'){runtime.idleMs+=elapsed;continue}
     if(name==='(program)'){runtime.programMs+=elapsed;continue}
     if(name==='(garbage collector)'){runtime.garbageCollectionMs+=elapsed;continue}
     if(!url){runtime.nativeOtherMs+=elapsed;continue}
     const functionKey=url+'|'+name+'|'+(line??'')
-    const fn=byFunction.get(functionKey)||{url,functionName:name,line,samples:0,sampledMs:0}
+    const fn=byFunction.get(functionKey)||{url,functionName:name,line,column,samples:0,sampledMs:0}
     fn.samples++;fn.sampledMs+=elapsed;byFunction.set(functionKey,fn)
     const file=byScript.get(url)||{url,samples:0,sampledMs:0}
     file.samples++;file.sampledMs+=elapsed;byScript.set(url,file)
