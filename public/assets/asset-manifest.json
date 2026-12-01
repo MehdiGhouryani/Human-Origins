@@ -15,7 +15,10 @@
       "kind": "hero",
       "role": "responsive hero background (mobile)",
       "bytes": 49242,
-      "sha256": "40a3559e2e1dc328781673dc4ab24b6f3febc46d1ee1bca3725fa9d56a7a6359"
+      "sha256": "40a3559e2e1dc328781673dc4ab24b6f3febc46d1ee1bca3725fa9d56a7a6359",
+      "format": "webp",
+      "width": 1080,
+      "height": 480
     },
     {
       "id": "hero-tablet",
@@ -23,7 +26,10 @@
       "kind": "hero",
       "role": "responsive hero background (tablet)",
       "bytes": 72118,
-      "sha256": "6f791c246f3d57bdf2af38cf30e862ae60fac2e5e0032ae9877f90498e2a576d"
+      "sha256": "6f791c246f3d57bdf2af38cf30e862ae60fac2e5e0032ae9877f90498e2a576d",
+      "format": "webp",
+      "width": 1536,
+      "height": 420
     },
     {
       "id": "hero-desktop",
@@ -31,7 +37,10 @@
       "kind": "hero",
       "role": "responsive hero background (desktop)",
       "bytes": 115742,
-      "sha256": "3fff4cc8c60bd58fe663de8bcd651ef6ddebe1e6a4a4ac80d039178dbe03639c"
+      "sha256": "3fff4cc8c60bd58fe663de8bcd651ef6ddebe1e6a4a4ac80d039178dbe03639c",
+      "format": "webp",
+      "width": 2560,
+      "height": 550
     },
     {
       "id": "sample-afarensis-icon",
