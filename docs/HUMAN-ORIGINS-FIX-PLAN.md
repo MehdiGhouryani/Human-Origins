@@ -426,3 +426,299 @@ Tree، Timeline، Migration و Compare نباید در header تکرار شون�
 - **۲۰۲۶-۱۱-۰۷ (فاز ۶ پذیرفته شد):** ۱۱ از ۱۱ صفحه‌ی main path با منابع راستی‌آزمایی‌شده؛ `audit:species-pages` و `qa:release` سبز؛ پذیرش مالک پس از گزارش فاز ۶ (پیام «اوکی ادامه بده»). فاز ۷ از همین تاریخ آغاز شد.
 
 - **۲۰۲۶-۱۱-۱۲ (تفویض تصمیم‌های باز و اجرای فاز نهایی در این گفتگو):** مالک تصمیم‌های باز را به دستیار سپرد. تصمیم‌ها با تحقیق از مستندات رسمی ارائه‌دهندگان و بررسی داخلی گرفته شد و در جدول «تصمیم‌های مالک» ثبت است؛ هر کدام قابل بازبینی‌اند. اجراشده: فاز ۹ (متادیتا و canonical؛ noindex برای `cmp`؛ `robots` و `sitemap` بدون پویایی و با سیاست کراولر؛ JSON-LD یک گراف برای هر گونه بدون ancestry؛ AboutPage؛ WebSite؛ X-Robots-Tag برای مسیرهای ادمین و API) و بند ۱۱.۵ (`/llms.txt`). تست‌های واحد و `qa:release` سبز. موقوف با شرط بازگشت: فاز ۸ (کش HTML و CSP تا تصمیم‌های ۶ و ۱۰)، فاز ۱۰، بندهای ۱۱.۱ و ۱۱.۴، و فاز ۱۲. فازهای ۷ و ۸ هنوز پذیرفته‌نشده‌اند.
+
+## ممیزی جامع سراسری — خط مبنای اجرایی
+
+### تاریخ، commit مبنا و روش
+
+- تاریخ ممیزی: ۲۰۲۶-۱۲-۰۱.
+- مبنای دقیق کد: شاخه main، commit برابر 138a8d2ae63c53de2900e9d14a0848835828a7c3، پیام fix(search): preserve separate publication results، ثبت‌شده در ۲۰۲۶-۱۱-۳۰.
+- نسخه: 0.33.0؛ Node موردنیاز پروژه حداقل 22.5.0.
+- روش: درخت GitHub به‌صورت recursive و بدون truncation خوانده شد؛ فایل‌های راهبردی، routeها، data model، تست‌ها، CSS، workflowها، کد CMS و لاگ اجرای CI/Performance بررسی شدند. شمارش فایل‌ها و اندازه‌ها از metadata درخت Git محاسبه شد.
+- این سند یک ممیزی خواندنی است. تغییرات این مرحله فقط در همین برنامه و SHA-256 پین‌شده‌ی آن ثبت می‌شود؛ هیچ تغییر محصولی، داده‌ی علمی، رسانه، CMS، وابستگی، workflow یا deployment در این مرحله انجام نمی‌شود.
+- درجه‌ی اطمینان: «تأییدشده» یعنی مستقیماً در کد/لاگ/درخت Git دیده شده؛ «محتمل» یعنی شواهد وجود دارد ولی مشکل runtime اثبات نشده؛ «نیازمند بررسی» یعنی بدون اجرای میزبانی، دستگاه، داده‌ی بیرونی یا محیط واقعی قابل حکم نیست.
+
+### موجودی واقعی مخزن
+
+درخت کامل Git در commit مبنا شامل ۵۵۵ فایل (blob)، ۱۰۶ پوشه (tree) و ۶۶۱ ورودی است؛ مجموع اندازه‌ی blobهای tracked برابر ۱۶٬۵۴۹٬۴۸۴ بایت است.
+
+| مسیر | تعداد فایل | اندازه‌ی tracked |
+|---|---:|---:|
+| .cms-data/ | ۱۱۴ | ۸٬۴۲۷٬۹۲۲ بایت |
+| app/ | ۵۸ | ۵۸۴٬۲۷۶ بایت |
+| components/ | ۳۸ | ۲۱۸٬۶۸۸ بایت |
+| domain/ | ۲۰ | ۱۲۱٬۲۷۵ بایت |
+| features/ | ۱۴ | ۸۴٬۳۷۴ بایت |
+| infrastructure/ | ۱۷ | ۱۳۲٬۹۶۱ بایت |
+| presentation/ | ۱۳ | ۵۶٬۷۷۲ بایت |
+| content/ | ۳۴ | ۴۴۱٬۶۰۲ بایت |
+| tests/ | ۹۱ | ۳۳۰٬۱۶۰ بایت |
+| scripts/ | ۴۷ | ۱۰۵٬۰۸۶ بایت |
+| tools/ | ۲۲ | ۷۷۴٬۲۸۵ بایت |
+| migrations/ | ۴ | ۱۶٬۳۹۷ بایت |
+| public/ | ۴۹ | ۲٬۵۲۵٬۳۴۰ بایت |
+| docs/ | ۱۱ | ۲٬۲۸۴٬۰۱۴ بایت |
+| .github/ | ۵ | ۲۳٬۴۲۲ بایت |
+| فایل‌های ریشه (بدون پوشه) | ۱۸ | ۴۲۲٬۹۱۰ بایت |
+
+از ۴۹ فایل public، تعداد ۴۲ فایل زیر public/assets قرار دارند و ۱٬۳۱۵٬۷۱۶ بایت هستند. فایل docs/reference-ui.png به‌تنهایی ۱٬۹۸۱٬۹۷۶ بایت است. هفت stylesheet در مخزن وجود دارد و مجموع آن‌ها ۷٬۰۸۵ خط است: app/globals.css برابر ۵٬۳۰۳ خط، app/atlas.css برابر ۴۵۴، app/species/species.css برابر ۸۷۵، app/species/species-page.css برابر ۲۰۰، app/migration-atlas.css برابر ۱۳۱، app/admin/admin.css برابر ۹۵ و stylesheet مربوط به CMS slot برابر ۲۷ خط.
+
+تفسیر: ۱۱۴ فایل .cms-data رسانه‌های CMS هستند، نه فایل‌های کد تکراری؛ DB واقعی SQLite در درخت tracked دیده نمی‌شود و بنابراین وضعیت منتشر/پیش‌نویس هر رسانه از این درخت قابل تعیین نیست. حذف گروهی .cms-data یا رسانه‌های علمی مجاز نیست. درخت Git نشان می‌دهد تعداد فایل‌ها زیاد است، اما به‌خودی‌خود دلیل ادغام یا حذف نیست.
+
+### ماتریس مسیرها و حالت‌های محصول
+
+| سطح | مسیر یا حالت | نقش فعلی |
+|---|---|---|
+| عمومی | / | پوسته‌ی Explorer؛ حالت پیش‌فرض Tree |
+| عمومی | /about | صفحه‌ی روش و معرفی |
+| عمومی | /species | فهرست ۱۸ تاکسون |
+| عمومی | /species/[id] | route مشترک صفحه‌ی گونه برای شناسه‌های کاتالوگ |
+| سازگاری URL | /compare | redirect به حالت Compare در Explorer؛ صفحه‌ی مستقل نیست |
+| حالت Explorer | tree، timeline، migration، evidence، compare | پنج mode در state و URL |
+| حالت روایی | journey=1 | فلگ state در Explorer، نه صفحه‌ی مستقل |
+| API عمومی | /api/search و /api/explorer/research | جست‌وجوی سروری و projectionهای پژوهشی |
+| رسانه | /cms-media/[id]/[file] | تحویل فایل رسانه‌ی CMS |
+| کشف‌پذیری | /robots.txt، /sitemap.xml، /llms.txt | robots، sitemap و فهرست متنی پیشنهادی |
+| پنل ادمین | /admin/login، /admin، /admin/copy، /admin/graph، /admin/media، /admin/media/slots، /admin/revisions | ورود و ابزارهای ویرایش/بازبینی |
+| API ادمین | /api/admin/copy، /graph، /login، /logout، /media، /media/[id]، /revisions، /sources، /validate | endpointهای مدیریت |
+
+route صفحه‌ی گونه از کاتالوگ ساخته می‌شود؛ ۱۸ صفحه‌ی مستقل App Router وجود ندارد. /compare صرفاً برای حفظ لینک‌های قدیمی نگه داشته شده است. این تفاوت باید در شمارش routeها و sitemap لحاظ شود.
+
+### ماتریس محتوا و سلامت داده
+
+در CI روی commit مبنا، validate:data با صفر خطا و صفر هشدار پایان یافته است. شمارش موجودیت‌ها:
+
+| موجودیت | تعداد |
+|---|---:|
+| taxa و taxonNames | ۱۸ و ۱۸ |
+| media | ۳۶ |
+| sources و publications | ۵۵ و ۱۱۵ |
+| institutions و collections | ۱۰ و ۰ |
+| materialEntities، specimens و occurrences | ۲۲، ۲۲ و ۲۲ |
+| evidence و claims | ۱۴ و ۱۶ |
+| interpretationSets و interpretationPositions | ۲ و ۴ |
+| relationshipHypothesisSets و Positions | ۵ و ۱۰ |
+| uncertaintyAssessments | ۱۶ |
+| sites، siteContexts و siteViews | ۲۷، ۲۷ و ۲۷ |
+| relationships و migrationCorridors | ۲۰ و ۴ |
+
+audit:media تعداد ۱۸ رکورد کاتالوگ، ۳۶ رسانه و ۳۶ منبع یکتا را تأیید کرده است. audit:species-pages یازده صفحه‌ی main path را با صفر خطا و صفر هشدار گزارش کرده است؛ پذیرش فاز ۶ نیز ۱۱ از ۱۱ است. بازشماری شناسه‌ها نشان می‌دهد ۷ رکورد بیرون از main path هستند: یک گره‌ی استنباطی/informal با شناسه‌ی common که صفحه‌ی گونه برای آن انتظار نمی‌رود، و شش تاکسون خارج از محدوده‌ی فعلی که پارک شده‌اند.
+
+ماتریس ردیفی پوشش در commit مبنا (مبنای کنترل: content/taxa.ts، content/species-pages/index.ts و پوشه‌ی content/species-pages/):
+
+| شناسه | نام ثبت‌شده در کاتالوگ | در main path | dossier محتوایی | وضعیت پوشش |
+|---|---|---:|---:|---|
+| common | Human–Chimpanzee Common Ancestor | خیر؛ گره‌ی informal | خیر؛ مورد انتظار نیست | گره‌ی استنباطی، نه species dossier |
+| sahelanthropus | Sahelanthropus tchadensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| orrin | Orrorin tugenensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| ardipithecus | Ardipithecus ramidus | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| anamensis | Australopithecus anamensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| afarensis | Australopithecus afarensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| africanus | Australopithecus africanus | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| boisei | Paranthropus boisei | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| robustus | Paranthropus robustus | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| habilis | Homo habilis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| ergaster | Homo ergaster | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| erectus | Homo erectus | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| heidelbergensis | Homo heidelbergensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| neanderthal | Homo neanderthalensis | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| sapiens | Homo sapiens | بله | بله | صفحه‌ی main path؛ audit:species-pages پاس |
+| naledi | Homo naledi | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| denisovan | Denisovans | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+| floresiensis | Homo floresiensis | خیر | خیر | بیرون از main path؛ پارک‌شده، نیازمند تصمیم/بازبینی پژوهشی |
+
+بنابراین پوشش dossier علمی برای ۱۱ از ۱۱ رکورد main path است؛ برای شش تاکسون پارک‌شده dossier وجود ندارد و این یک محدوده‌ی تعمدی/مصوب است، نه خطای validator. رکورد common نیز به‌دلیل ماهیت informal و استنباطی نباید به‌عنوان گونه‌ی فاقد صفحه شمرده شود.
+
+صفر بودن collections به‌تنهایی نقص نیست؛ تا وقتی منبع واقعی Collection موجود نشده، نباید رکورد یا شناسه‌ی ساختگی تولید شود. docs/ARCHITECTURE.md تصریح می‌کند که روش تاریخ‌گذاری برخی siteها هنوز به بازبینی منبع‌به‌منبع نیاز دارد؛ این یک کار provenance پژوهشی است و مجوز تغییر سن‌ها بدون منبع نیست.
+
+### ماتریس تست و پوشش
+
+| حوزه | شواهد فعلی | محدودیت |
+|---|---|---|
+| Release gate روی main | CI run 216 موفق؛ npm ci، qa:release، build و E2E غیرتصویری پاس | محیط production واقعی در این CI آزمایش نشده |
+| Vitest | ۶۸ فایل و ۵۱۰ تست موفق در run 216 | ۹۱ فایل tracked زیر tests شامل E2E، fixture، shim و داده‌ی perf هم هست؛ این عدد با تعداد فایل Vitest یکی نیست |
+| Playwright غیرتصویری | ۲۷۲ تست؛ ۲۶۸ پاس و ۴ skip | workflow از فیلتر --grep-invert visual: استفاده می‌کند |
+| axe | هشت مسیر در چهار viewport پروژه‌ی Playwright | graph/lineage عمداً از axe خارج است؛ این تصمیم فریز‌شده است |
+| Responsive | Desktop، Pixel 7، iPhone SE و iPad Mini در Playwright | همه‌ی پروژه‌ها Chromium هستند؛ iPhone SE به معنی Safari/WebKit نیست |
+| Visual regression | visual.spec.ts هفت سناریو دارد | workflow آن‌ها را اجرا نمی‌کند و snapshot directory در tree مبنا موجود نیست |
+| CMS | تست‌های امنیت، slot، media، revision و API موجود است | سناریوی کامل upload تا publish و مشاهده در visitor هنوز به‌عنوان debt مستند شده |
+| Cross-browser | — | Safari واقعی/iOS و Firefox در workflow فعلی اجرا نمی‌شوند |
+
+چهار skip در خلاصه‌ی Playwright ثبت شده‌اند؛ این ممیزی آن‌ها را شکست تلقی نمی‌کند و دلیل تک‌تک آن‌ها را بدون گزارش تفصیلی test-results قطعی نمی‌داند. هیچ تستی نباید برای سبز شدن CI تضعیف یا حذف شود.
+
+### خط مبنای اجرایی و حدود اعتبار شواهد
+
+| بررسی | نتیجه | محدودیت |
+|---|---|---|
+| Git tree main | ۵۵۵ blob، ۱۰۶ tree، ۱۶٬۵۴۹٬۴۸۴ بایت | commit ثابت 138a8d2؛ درخت بدون truncation |
+| qa:release روی main | موفق در CI run 216 | SITE_URL=https://example.com نمونه‌ی build است، نه دامنه‌ی production |
+| npm ci و npm test | موفق؛ ۶۸ فایل و ۵۱۰ تست | فقط محیط Linux/Node workflow |
+| E2E غیرتصویری | ۲۶۸ پاس، ۴ skip از ۲۷۲ | visual عمداً exclude شده است |
+| validate:data | errors=0، warnings=0 | صحت علمی هر claim را به‌تنهایی اثبات نمی‌کند |
+| audit:media | ۱۸ تاکسون، ۳۶ رسانه، ۳۶ منبع یکتا | وضعیت واقعی DB و حقوق فایل‌های CMS در Git نیست |
+| audit:species-pages | ۱۱ صفحه، صفر خطا و هشدار | هفت تاکسون خارج از main path پارک هستند |
+| audit:css | globals ۵٬۳۰۳ خط، atlas ۴۵۴؛ ۱۹ !important، ۴۹ media query، ۱۲۶ نام selector تکراری و ۳۹ نام کلاس با عدم ارجاع متنی | ابزار فقط همین دو stylesheet را می‌خواند؛ تکرار در breakpoint الزاماً duplication نیست و raw-text scan مجوز حذف نیست |
+| audit:bootstrap-payload | JSON اولیه ۱۴۵٬۷۱۳ بایت خام و ۲۴٬۰۱۳ gzip؛ scopeهای deferred هم گزارش شده‌اند | خروجی صریحاً JSON است، نه React Flight wire size |
+| Performance baseline پنج‌اجرایی | workflow شماره‌ی ۱۲ روی commit مبنا موفق و artifact تولید شده | baseline تازه هنوز در فایل tracked ثبت نشده است |
+| CI پاک‌سازی PR #35 | release gate و E2E موفق در run #220 | branch جدا و PR draft است؛ main را تغییر نداده |
+
+#### فرمان‌های دقیق، وضعیت خروج و شناسه‌ی شواهد
+
+در موارد زیر «خروج ۰» از موفق بودن step/job در GitHub Actions استنباط شده است؛ لاگ‌ها خطای shell یا شکست step ندارند.
+
+| workflow / شواهد | فرمان یا مرحله‌ی دقیق | نتیجه‌ی ثبت‌شده |
+|---|---|---|
+| CI main، run #216 / job release-gate | `npm ci` | step موفق؛ خروج ۰ |
+| CI main، run #216 / job release-gate | `npm run qa:release` | step موفق؛ خروج ۰؛ شامل `qa:phase3`، `check`، `test` و `build`؛ Vitest: ۶۸ فایل و ۵۱۰ تست پاس؛ Next build با پیام Compiled successfully |
+| CI main، run #216 / job release-gate | `npx playwright install --with-deps chromium` | step موفق؛ خروج ۰ |
+| CI main، run #216 / job release-gate | `npm run test:e2e -- --grep-invert "visual:"` | step موفق؛ خروج ۰؛ ۲۶۸ پاس، ۴ skip از ۲۷۲ تست |
+| Performance، run #12 / job baseline | `npm ci` و `npm run build` | هر دو step موفق؛ خروج ۰ |
+| Performance، run #12 / job baseline | `npm run audit:bootstrap-payload -- --json "$RUNNER_TEMP/bootstrap-payload.json"` | step موفق؛ فایل JSON نوشته شد؛ خروج ۰ |
+| Performance، run #12 / job baseline | `npx playwright install --with-deps chromium` | step موفق؛ خروج ۰ |
+| Performance، run #12 / job baseline | `npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out tests/perf/baseline.json` | step موفق؛ هشت سناریو و پنج run؛ فایل baseline نوشته شد؛ خروج ۰ |
+| Performance، run #12 / job baseline | `actions/upload-artifact@v4` | upload موفق؛ artifact ID برابر 15397013540 |
+
+لینک‌های شواهد: CI اصلی [run 46458258153](https://github.com/MehdiGhouryani/Human-Origins/actions/runs/46458258153)، Performance [run 46458258182](https://github.com/MehdiGhouryani/Human-Origins/actions/runs/46458258182)، CI ممیزی [run 46605393281](https://github.com/MehdiGhouryani/Human-Origins/actions/runs/46605393281).
+
+artifact عملکرد با نام `performance-baseline-138a8d2ae63c53de2900e9d14a0848835828a7c3` در ۲۰۲۶-۱۱-۳۰T16:12:19Z، به حجم ZIP برابر ۳٬۵۸۷ بایت و شامل دو فایل بارگذاری شد. SHA-256 خود ZIP: `4b7b94f52a78f148979fdb8cf855f148ac2dc2336771f2606537fc836cbb5db4`. SHA-256 فایل `tests/perf/baseline.json` استخراج‌شده: `562064efede8b0e1046f60cabeef588a1fa66e0556a1d75a745b9663ef71884c`. فایل bootstrap JSON نیز در همان artifact وجود دارد؛ SHA-256 آن `33def359c616a276b2d2cdad05a43132f0d160c8bbe05233ab6df955967b8784`. متادیتای artifact می‌گوید commit کوتاه `138a8d2` و run metadata، SHA کامل commit مبنا را مشخص می‌کند. artifact دارای retention سی‌روزه و تاریخ انقضای ۲۰۲۶-۱۲-۳۰ است؛ برای استفاده‌ی بعدی باید پیش از انقضا به نسخه‌ی tracked منتقل شود.
+
+محیط baseline: Linux x64، پردازنده AMD EPYC 9V74، Node v22.23.5؛ موبایل 390×844 با CPU×۴ و Fast 4G (150ms latency، 1.6Mbps down و 0.75Mbps up)؛ دسکتاپ 1440×900 بدون throttle. مقادیر جدول عملکرد، median پنج اجرا هستند.
+
+Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ نوامبر، با Chromium، موبایل CPU×۴ و Fast 4G و دسکتاپ بدون throttle، این میانه‌های TBT را ثبت کرده است:
+
+| سناریو موبایل | TBT | LCP | CLS | INP اندازه‌گیری‌شده |
+|---|---:|---:|---:|
+| خانه | ۲۷۷ms | ۱٬۶۹۲ms | ۰٫۰۰۰۷ | ۵۶ms |
+| صفحه‌ی گونه | ۲۴۴ms | ۱٬۵۷۶ms | ۰ | اندازه‌گیری نشده |
+| Compare | ۱۸۸ms | ۱٬۵۸۴ms | ۰٫۰۰۰۴ | ۲۰۸ms |
+| Migration | ۲۲۲ms | ۱٬۲۷۶ms | ۰٫۰۹۵۹ | ۱۵۲ms |
+| About | ۱۲۰ms | ۱٬۱۵۶ms | ۰ | اندازه‌گیری نشده |
+
+بنابراین TBT موبایل در خانه، صفحه‌ی گونه و Migration از هدف زیر ۲۰۰ms بیشتر است. CLS موبایل Migration برابر ۰٫۰۹۵۹ است و به آستانه‌ی ۰٫۱ نزدیک می‌شود؛ هرچند در این baseline از آن عبور نکرده، باید در مقایسه‌های بعدی به‌عنوان ریسک regression مستقل رصد شود. سند tracked tests/perf/baseline.json هنوز به ۲۰۲۶-۱۱-۰۸ و commit cb981db اشاره می‌کند؛ خروجی تازه‌ی ۳۰ نوامبر فقط به‌صورت artifact در run 46458258182 ساخته شده است. اندازه‌ی document در سناریوها حدود ۷ تا ۶۳KB و JS اولیه حدود ۱۴۹ تا ۲۴۷KB بوده است.
+
+گزارش audit-bootstrap-payload صریحاً اندازه‌ی JSON را می‌سنجد، نه React Flight/RSC wire bytes. عدد ۱۴۵٬۷۱۳ خام و ۲۴٬۰۱۳ gzip به‌تنهایی پذیرش Flight خانه ≤۱۶۰KB و گونه ≤۱۲۰KB را ثابت نمی‌کند؛ برای پذیرش باید request/response واقعی HTML و RSC اندازه‌گیری شود.
+
+### بک‌لاگ اقدام‌پذیر
+
+اولویت‌ها: P0 مانع انتشار یا از دست‌رفتن داده‌ی قطعی؛ P1 نقص مهم در مسیر اصلی یا بودجه‌ی مصوب؛ P2 کار مهم بعدی با پیش‌نیاز روشن؛ P3 مورد پارک‌شده یا وابسته به تصمیم. نبود P0 در این ممیزی به معنی اثبات سلامت production نیست؛ فقط P0 قابل‌مشاهده‌ای در کد و CI این بررسی تأیید نشد.
+
+#### Critical bugs
+
+- CRIT-00 — P0 — نیازمند بررسی: در این ممیزی P0 قابل‌بازتولید در main دیده نشد؛ CI اصلی سبز است. اما production host، DB واقعی و لاگ runtime در دسترس نبودند. دامنه: سلامت انتشار. پیش‌نیاز: live smoke و مشاهده‌ی runtime. ریسک: مثبت کاذب در صورت نتیجه‌گیری از CI تنها. پذیرش: smoke روی دامنه‌ی واقعی، مسیر login، صفحات عمومی، سرچ، media و backup/restore؛ تست‌های مشخص با گزارش زمان و commit. تأیید: مالک میزبان.
+
+#### Functional bugs
+
+- FUNC-01 — P2 — محتمل؛ components/GlobalSearch.tsx در برابر components/SearchResultsPanel.tsx: GlobalSearch debounce دویست میلی‌ثانیه و AbortController دارد؛ SearchResultsPanel از active flag استفاده می‌کند اما debounce/abort ندارد. دامنه: درخواست‌های منسوخ و هزینه‌ی سرور. پیش‌نیاز: تست race و ثبت تعداد درخواست‌ها. ریسک: تغییر keyboard، URL یا رفتار نتایج. پذیرش: فقط query جاری نتیجه دهد؛ درخواست منسوخ لغو یا بی‌اثر شود؛ تعداد request زیر تایپ سریع کم شود؛ search-deferred-data و تست keyboard پاس شوند. تأیید: برای تغییر ساختاری خیر؛ برای تغییر UI بله.
+- FUNC-02 — P2 — نیازمند بررسی؛ app/api/search/route.ts و app/api/explorer/research/route.ts: هر request محتوای live را می‌خواند و bootstrap سروری می‌سازد. دامنه: CPU/TTFB در جست‌وجو و projection. پیش‌نیاز: profile سرور با بار ثابت و تفکیک DB، catalog audit و projection. ریسک: cache سراسری می‌تواند CMS تازه‌منتشرشده را stale کند. پذیرش: benchmark p50/p95 و اثبات تازگی پس از publish/unpublish؛ عدم تغییر قرارداد API/provenance. تأیید: تصمیم cache به hosting فاز ۸ وابسته است.
+
+#### Content completion
+
+- CONTENT-01 — P3 — تأییدشده به‌عنوان محدوده‌ی پارک‌شده؛ content/species-pages: یازده صفحه‌ی main path پذیرفته شده‌اند؛ شش تاکسون خارج گراف در پذیرش فاز ۶ نیستند و رکورد common یک گره‌ی informal است. پیش‌نیاز: تصمیم مالک برای بازکردن محدوده. ریسک: ادعای علمی بی‌منبع. پذیرش: validator، provenance، uncertainty و بازبینی منبع برای هر صفحه؛ بدون حدس. تأیید: مالک و پژوهشگر.
+- CONTENT-02 — P2 — نیازمند بررسی؛ content/sites.ts و content/site contexts: ۲۷ site وجود دارد و docs/ARCHITECTURE.md می‌گوید روش تاریخ‌گذاری برخی سایت‌ها هنوز source-level review نشده است. پیش‌نیاز: فهرست دقیق siteContextهای فاقد منبع اولیه. ریسک: تغییر سن/روش بدون منبع. پذیرش: هر روش به منبع واقعی متصل یا صریحاً نامعلوم بماند؛ audit semantic/provenance/uncertainty سبز. تأیید: پژوهشگر.
+
+#### Data and scientific provenance
+
+- DATA-01 — P2 — تأییدشده به‌عنوان gap مستندسازی؛ تاریخچه‌ی برنامه به phase6-research/REVIEW-2026-10-13.md ارجاع می‌دهد، اما این مسیر در Git tree مبنا نیست و همان تاریخچه می‌گوید ۱۲ منبع دوباره خوانده نشدند. پیش‌نیاز: بازیابی گزارش از نسخه‌ی معتبر یا ثبت فهرست منابعی که واقعاً بررسی شده‌اند. ریسک: ادعای راستی‌آزمایی بیش از شواهد. پذیرش: محدوده‌ی چکیده در برابر متن کامل صریح و DOI/نویسنده/شناسه فقط از ناشر یا منبع رسمی. تأیید: پژوهشگر.
+- DATA-02 — P2 — تأییدشده؛ npm run check:references وجود دارد اما عضو qa:release نیست و نیازمند اینترنت/مرجع خارجی است. پذیرش انتشار: اجرای ثبت‌شده‌ی DOI/reference check و رفع mismatch فقط با publisher/PubMed/منبع رسمی؛ بدون DOI/URL حدسی. تأیید: پژوهشگر/ویرایشگر.
+- DATA-03 — P3 — محافظت‌شده؛ collections فعلاً صفر است. افزودن Collection فقط با رکورد و منبع واقعی مجاز است؛ صفر بودن تعداد به‌تنهایی نقص نیست.
+
+#### Visual clutter and hierarchy
+
+- VIS-01 — P2 — تأییدشده؛ خط مبنای run شماره‌ی ۱۲: کنترل‌های قابل‌مشاهده‌ی بالای صفحه در خانه ۲۷ موبایل و ۳۴ دسکتاپ، Compare موبایل ۲۶، Migration موبایل ۳۲ و Evidence دسکتاپ ۳۹ است. سقف‌های فاز ۱۰ به‌ترتیب خانه ≤۲۵، Compare ≤۱۸، Migration ≤۲۰ و Evidence ≤۲۵ هستند. پیش‌نیاز: فازهای ۷ تا ۹ و fingerprint/screenshot قبل و بعد. ریسک: حذف منبع، caveat یا provenance برای کاهش تراکم ممنوع است. پذیرش: رسیدن به سقف‌ها با disclosure قابل‌دسترس و حفظ همه‌ی منابع؛ sign-off مالک. تأیید: بله.
+- VIS-02 — P3 — پارک‌شده؛ هر تغییر hero، فونت، رنگ و layout نیازمند fingerprint/screenshot قبل و بعد و تأیید مالک است. هیچ بازطراحی بصری در ممیزی انجام نشود.
+
+#### UI/UX
+
+- UX-01 — P2 — نیازمند بررسی در اجرا؛ features/explorer/state.ts و components/ExplorerShell.tsx: پنج mode و Journey در URL/state تعریف شده‌اند و فازهای ۰ تا ۵ پذیرفته شده‌اند. کار جدید فقط با defect تکرارپذیر یا داده‌ی UX انجام شود. پذیرش هر تغییر: حفظ URL shareable، Back/Forward، keyboard/roving focus و انتخاب گونه در همان mode؛ تست‌های url-state/navigation/compare/species-selection سبز. تأیید: برای تغییر بصری لازم است.
+
+#### Accessibility and responsive
+
+- A11Y-01 — P2 — محدودیت تأییدشده؛ tests/e2e/a11y-responsive.spec.ts: axe مسیرهای غیرگراف را بررسی می‌کند و graph/lineage مطابق تصمیم مالک مستثنا است. چهار viewport پروژه‌های Playwright Chromium هستند؛ iPhone SE در این تنظیمات WebKit نیست. پیش‌نیاز: دستگاه یا CI مالک برای Safari iOS و Firefox. پذیرش: axe بدون serious/critical در مسیرهای غیرگراف؛ keyboard-only، reduced-motion، Safari/WebKit و Firefox بدون regression. تأیید: دستگاه/CI مالک.
+- RESP-01 — P2 — نیازمند بررسی؛ Playwright config و CI: مرورگر غیر Chromium اجرا نمی‌شود و visual suite از workflow exclude است. پذیرش: project matrix روی دستگاه/CI مالک، ثبت نتیجه، visual snapshots بازبینی و سپس gate شوند؛ snapshot برای پنهان‌کردن regression به‌روز نشود. تأیید: دستگاه/مالک.
+
+#### Performance
+
+- PERF-01 — P1 — تأییدشده؛ tests/perf/baseline.json و Performance workflow: TBT موبایل پنج‌اجرایی خانه=۲۷۷ms، species=۲۴۴ms و Migration=۲۲۲ms است؛ هدف زیر ۲۰۰ms است. پیش‌نیاز: baseline تازه‌ی tracked و profile long task هر route. ریسک: بهبود TBT نباید LCP/CLS/INP، map interaction یا keyboard را بدتر کند. پذیرش: میانه‌ی پنج اجرا با همان دستگاه/پروتکل، هر سه route زیر ۲۰۰ms؛ JS/font بدون افزایش نسبت به baseline؛ qa:release و E2E سبز. تأیید: برای تغییر صرفاً فنی خیر.
+- PERF-02 — P1 — تأییدشده؛ tests/perf/baseline.json هنوز تاریخ ۲۰۲۶-۱۱-۰۸ و commit cb981db دارد، در حالی که workflow #12 در ۳۰ نوامبر artifact پنج‌اجرایی تازه ساخته است. پیش‌نیاز: بازیابی و کنترل artifact run 46458258182 و تأیید metadata/commit. پذیرش: ذخیره‌ی خروجی واقعی در فایل tracked با SHA کامل، تاریخ، CPU، Node، viewport و throttling؛ تست schema/parse. این نخستین کار فنی واجد پیش‌نیاز پس از پذیرش ممیزی است. تأیید: خیر.
+- PERF-03 — P2 — محدودیت ابزار تأییدشده؛ scripts/audit-bootstrap-payload.mjs: خروجی JSON است، نه React Flight. پیش‌نیاز: capture واقعی request/response HTML و RSC در home و species. ریسک: اشتباه‌گرفتن raw JSON با wire payload. پذیرش: byte count واقعی HTML/RSC/JS/fonts/images و پنج اجرا با مسیر و پروتکل ثابت؛ سپس سنجش بودجه Flight. تأیید: خیر.
+- PAYLOAD-01 — P2 — محتمل؛ app/api/explorer/research/route.ts و features/explorer/useResearchData.ts: projectionهای deferred وجود دارند، ولی هر route bootstrap سروری را بازسازی می‌کند و cache حافظه‌ای client TTL یا invalidation صریح ندارد. پیش‌نیاز: Flight measurement، پروفایل سرور و آزمون publish در همان session. ریسک: cache کردن اشتباه source/provenance یا نمایش داده‌ی stale. پذیرش: request dedup، تازگی پس از publish/unpublish، حفظ گراف و تمام claim/source linkها. تأیید: هر cache عمومی به تصمیم فاز ۸ وابسته است.
+
+#### Security, privacy and CMS
+
+- SEC-01 — P2 — تأییدشده؛ infrastructure/cms/auth.ts و infrastructure/cms/rateLimit.ts: CMS یک admin مشترک دارد و role/ACL کاربری ندارد؛ limiter per-client حافظه‌ای و فقط با TRUST_PROXY=1 فعال است؛ tarpit نیز process-local است. در چند instance، state limiter مشترک نیست. پیش‌نیاز: توپولوژی deployment و host access control. ریسک: ادعای امنیت چند-instance بدون shared state. پذیرش: /admin پشت کنترل دسترسی میزبان؛ در چند instance limiter مشترک؛ تست brute-force/session expiry/password rotation/API unauthorized. تأیید: مالک hosting.
+- CMS-01 — P2 — تأییدشده در debt معماری؛ مسیر E2E کامل upload → draft → review/approve → publish → visitor ثابت نشده است. پذیرش: مسیر کامل با fixture مصنوعی، رد رسانه‌ی فاقد حقوق، revision و rollback؛ هیچ draft/تأییدنشده‌ای public نشود. تأیید: reviewer حقوق/علمی.
+- CACHE-01 — P2 — موقوف به تصمیم مالک؛ infrastructure/cms/live.ts و routeهای عمومی: getLiveContent عمداً memoize نمی‌شود و صفحات public پویا/no-store هستند تا CMS تازه بماند. فاز ۸.۲ تا ۸.۴ به hosting/CDN و tag revalidation وابسته است. پذیرش: tag invalidation برای publish/unpublish؛ admin/preview بدون cache؛ E2E تازگی؛ سنجش TTFB. تأیید: بله، مالک hosting.
+- SEC-02 — P2 — نیازمند بررسی مستندات؛ docs/ARCHITECTURE.md هنوز عبارت no rate limiting دارد، در حالی که کد فعلی tarpit و limiter اختیاری per-client دارد. پذیرش: مستندسازی دقیق single-instance/multi-instance و TRUST_PROXY، بدون ادعای فراتر از کد. تأیید: با تصمیم hosting.
+
+#### SEO and discoverability
+
+- SEO-01 — P2 — نیازمند live verification؛ تاریخچه‌ی مالک ۲۰۲۶-۱۱-۱۲ اجرای فاز ۹ را گزارش می‌کند: canonical، noindex cmp، robots/sitemap، JSON-LD Taxon بدون ancestry، AboutPage، WebSite و X-Robots-Tag برای admin/API. CI جای بررسی دامنه‌ی واقعی را نمی‌گیرد. پذیرش: تمام URLهای sitemap در host واقعی ۲۰۰ و canonical؛ cmp noindex؛ admin/API noindex؛ JSON-LD بدون ancestry و بدون Organization تأییدنشده؛ /llms.txt فقط URL معتبر. تأیید: مالک host.
+- AEO-01 — P3 — پارک‌شده؛ ۱۱.۵ /llms.txt اجرا شده، ۱۱.۱ پاسخ مستقیم و ۱۱.۴ «استناد به این صفحه» پارک هستند. وعده‌ی رتبه/ارجاع در موتورهای پاسخ ممنوع است. بازگشایی با تصمیم مالک و بازبینی منبع.
+
+#### Architecture and code quality
+
+- ARCH-01 — P2 — تأییدشده به‌عنوان قاعده‌ی حفظ؛ تفکیک domain/content/infrastructure/features/presentation/components در تست‌های architecture/boundaries کنترل می‌شود. ادغام فایل‌ها هدف مستقل نیست. پذیرش consolidation: کاهش واقعی پیچیدگی و import hops بدون god-file یا نقض server/client boundaries؛ audit architecture سبز. تأیید: فقط در تغییر data/public contract.
+- ARCH-02 — P2 — محتمل؛ APIهای search/research bootstrap کامل را برای projection محدود دوباره می‌سازند. پیش‌نیاز: profile CPU/TTFB ثابت و بررسی تازگی CMS. پذیرش: p50/p95 بهتر بدون داده‌ی stale و بدون تغییر قرارداد. تأیید: cache به hosting تصمیم‌گیری‌شده نیاز دارد.
+
+#### File cleanup and consolidation
+
+- FILES-01 — P2 — تغییرات دارایی در PR #35 از نظر `qa:release` معتبرند؛ در main، scripts/validate-assets.py هنوز نسخه‌ی تکراری است و hero-evolution.webp در manifest است، در حالی که app/page.tsx سه responsive variant را preload می‌کند. PR #35 در head `ab45e0104371f02849d0ad932e0802bdccc84b40` این موارد را با migration disposition، metadata، hash و تست پوشش داده است؛ در هر دو attempt اجرای run #223، `npm ci`، `qa:release` و نصب Chromium موفق بودند، اما E2E به‌علت شکست تست موجود graph در `species-selection.spec.ts` قرمز شد (هر attempt: 267 passed / 4 expected skips / 1 failed). کد گراف و فایل تست در PR #35 تغییر نکرده‌اند؛ این شکست را به تغییرات asset نسبت نده و گیت کامل PR را سبز تلقی نکن. پذیرش: review diff، تأیید مالک، migration hash/bytes، CI سبز یا تصمیم صریح مالک درباره‌ی گراف فریز‌شده؛ تا ادغام، main را تغییر‌یافته فرض نکن. تأیید: مالک.
+- FILES-02 — P3 — نیازمند تصمیم؛ package-lock.json و bun.lock هر دو tracked هستند، اما CI و README از npm/npm ci استفاده می‌کنند. حذف bun.lock فقط با تصمیم صریح عدم پشتیبانی Bun. هیچ حذف خودکار.
+- FILES-03 — P3 — محافظت‌شده؛ content/media-slots.generated.ts و خروجی‌های image tooling تولیدی‌اند. پیش از جابه‌جایی باید مصرف build، ترتیب generator و reproducibility اثبات شود. صرف تولیدی بودن دلیل حذف نیست.
+
+#### Tests, CI and release engineering
+
+- TEST-01 — P2 — تأییدشده؛ CI با --grep-invert visual: visual E2E را اجرا نمی‌کند و snapshot directory در درخت مبنا حاضر نیست. پذیرش: ثبت و بازبینی baseline در مسیرهای غیرگراف، commit snapshot و سپس visual gate؛ snapshot برای پوشاندن regression regenerate نشود. تأیید بصری مالک.
+- TEST-02 — P2 — تأییدشده؛ PRهای ۳۲، ۳۳ و ۳۴ draft و stacked هستند؛ PR33 بر پایه‌ی branch PR32 و PR34 بر پایه‌ی branch PR33 است. PR31 نیز draft قدیمی و diverged است. merge یا cherry-pick کورکورانه ممنوع. پذیرش: compare با main فعلی، rebase/close کنترل‌شده و تأیید مالک.
+- TEST-03 — چهار skip در runهای #216، #222 و #223 شناسایی و توضیح داده شده‌اند؛ هر چهار مورد مورد انتظارند: `tests/e2e/species-responsive.spec.ts` دو تست برای هر یک از `afarensis` و `sahelanthropus` دارد و `beforeEach` آن‌ها را فقط در پروژه‌ی `desktop` skip می‌کند تا در phone / iPhone SE / tablet اجرا شوند. شرط skip در `responsive.spec.ts` فقط browser غیر Chromium را حذف می‌کند و همه‌ی پروژه‌های فعلی Chromium هستند؛ شرط `admin-slots.spec.ts` نیز به `CMS_ADMIN_PASSWORD` وابسته است و CI آن را تنظیم می‌کند. در نتیجه چهار skip ناشی از اجرای desktop-only همین تست‌های responsive هستند، نه تست پنل مدیریت یا مرورگر. محدودیت مستقل: CI فعلی Firefox/WebKit و visual suite را اجرا نمی‌کند (TEST-01 و TEST-04).
+- TEST-04 — P2 — تأییدشده؛ check:references، Safari/Firefox، visual suite و live smoke در qa:release فعلی gate کامل نیستند. پذیرش: gateهای وابسته به اینترنت/دستگاه/دامنه در workflow یا checklist release ثبت شوند؛ هیچ نتیجه‌ی اجرا‌نشده‌ای سبز اعلام نشود. تأیید: برای محیط واقعی مالک.
+
+#### Operations and deployment
+
+- OPS-01 — P2 — تأییدشده؛ CMS به Node >=22.5، node:sqlite و disk پایدار و writable نیاز دارد؛ در محیط read-only سایت به built-in content fallback می‌کند ولی upload نیازمند DB و object store خارجی است. پذیرش: تصمیم hosting، backup زمان‌بندی‌شده‌ی DB+media به‌صورت یک volume، restore در مسیر جدا و بررسی صحت hash/session. تأیید: مالک deployment.
+- OPS-02 — P2 — نیازمند بررسی؛ CI از SITE_URL نمونه‌ی https://example.com استفاده می‌کند و دامنه‌ی واقعی، TLS، CDN، access control، backup schedule و response headers واقعی از آن اثبات نمی‌شود. پذیرش: smoke روی دامنه‌ی واقعی، Lighthouse، backup/restore و ثبت commit/release. تأیید: مالک host.
+
+### مواردی که نباید تغییر کنند
+
+۱. گراف تکاملی و داده/رندر/کنترل/label/accessibility baseline آن مطابق تصمیم مالک فریز است؛ بند ۷.۷ و همه‌ی کارهای graph فقط با تغییر صریح تصمیم باز می‌شوند.
+۲. Claim، Evidence، Source، Publication، site age، dating method، uncertainty، competing hypothesis و provenance برای ساده‌سازی UI حذف یا ادغام نشوند.
+۳. license، credit، generator، assumptions، review و publication status رسانه داده‌ی ضروری‌اند، نه تزئین.
+۴. .cms-data، backupها، DB، رسانه‌های live/draft و داده‌ی ادمین بدون manifest، migration disposition و تأیید انسانی تغییر نکنند.
+۵. شش تاکسون خارج از main path پارک‌شده بمانند؛ رکورد common یک گره‌ی استنباطی/informal است و species dossier برای آن انتظار نمی‌رود. هیچ واقعیت علمی، شناسه یا منبعی از حافظه ساخته نشود.
+۶. bun.lock، package-lock، خروجی‌های generator و مرزهای domain/content/infrastructure فقط با اثبات مصرف و تصمیم مربوط تغییر کنند.
+۷. caching عمومی، CSP، rate limiting چند-instance، CDN، RUM، analytics و deployment تا تصمیم‌های hosting/privacy مالک شروع نشوند.
+۸. تغییر hero، فونت، رنگ، تراکم و layout بصری بدون fingerprint یا screenshot قبل/بعد و sign-off مالک انجام نشود.
+
+### توالی وابستگی و نخستین کار واجد شرایط
+
+| ترتیب | کار | پیش‌نیاز | وضعیت |
+|---|---|---|---|
+| ۱ | بازبینی و تصمیم مالک درباره‌ی PR #35 | head `ab45e010…`؛ `qa:release` سبز، ولی E2E در هر دو attempt از run #223 روی `species-selection.spec.ts` شکست خورد؛ 267 passed / 4 expected skips / 1 failed | تغییرات asset تست واحد/ساخت/اعتبارسنجی را گذرانده‌اند؛ گیت E2E هنوز قرمز است؛ draft و ادغام‌نشده |
+| ۲ | تکمیل ۷.۱ با ذخیره‌ی artifact run 46458258182 در tests/perf/baseline.json | پذیرش ممیزی و کنترل commit/environment artifact | نخستین کار فنی واجد پیش‌نیاز |
+| ۳ | ۷.۲: علت‌یابی و کاهش TBT موبایل خانه، species و Migration | baseline tracked و تکرارپذیر | بعد از ۷.۱ |
+| ۴ | ۷.۳: اندازه‌گیری Flight/RSC واقعی و بررسی deferred scope/cache freshness | ۷.۱ و ۷.۲؛ حفظ graph/provenance | بخشی از کد حاضر است؛ پذیرش رسمی ثبت نشده |
+| ۵ | ۷.۴ و ۷.۵: کامل‌کردن CSS audit برای همه‌ی stylesheetها، fingerprint غیرگراف و axe | ابزار معتبر و baseline بصری | فاز ۷؛ graph خارج از دامنه |
+| ۶ | ۷.۶ فقط اگر پس از ۷.۳ سهم باقی‌مانده‌ی Evidence بیش از ۱۰KB باشد | پایان ۷.۳ | شرطی |
+| ۷ | فاز ۸ | پذیرش فاز ۷ و تصمیم‌های hosting/CDN/CSP | موقوف؛ شروع نشود |
+| ۸ | فاز ۹ | تاریخچه‌ی مالک ۲۰۲۶-۱۱-۱۲ آن را اجراشده گزارش می‌کند، اما اجرای آن پیش از پذیرش ۸ انحراف ثبت‌شده از ترتیب بوده است | وضعیت رسمی جدول بدون تصمیم مالک تغییر نکند |
+| ۹ | فاز ۱۰ | فاز ۹ و screenshot قبل/بعد | نیازمند sign-off بصری مالک |
+| ۱۰ | فاز ۱۱ | فاز ۱۰؛ ۱۱.۵ اجرا شده و ۱۱.۱/۱۱.۴ پارک هستند | طبق تصمیم مالک |
+| ۱۱ | فاز ۱۲ | پذیرش لازم فازهای ۶ تا ۱۱، visual baseline، دستگاه‌ها و release sign-off | آخرین فاز |
+
+فازهای ۰ تا ۶ پذیرفته‌اند؛ فاز ۷ پذیرفته نشده؛ فاز ۸ طبق تصمیم مالک موقوف است. فاز ۹ در یادداشت مالک ۱۲ نوامبر اجراشده گزارش شده، اما این ممیزی جدول ترتیب را خودکار بازنویسی نمی‌کند. کار بعدی نباید برای موازی‌سازی از پیش‌نیازهای فاز ۷ عبور کند.
+
+### محدودیت‌های ثبت‌شده‌ی ممیزی
+
+- هیچ production URL، credential، log یا telemetry زنده در دسترس نبود؛ cache hit، availability، session security و headerهای واقعی در host تولید بررسی نشده‌اند.
+- Safari واقعی/iOS، Firefox و VoiceOver/NVDA اجرا نشده‌اند؛ Playwright فعلی همه‌ی پروژه‌ها را با Chromium اجرا می‌کند.
+- visual suite در CI فعلی exclude است و snapshotها در tree مبنا موجود نیستند؛ sign-off بصری ادعا نمی‌شود.
+- محتوای binary رسانه‌های .cms-data، DB خارج از Git، status واقعی live/draft و حقوق هر رسانه بررسی نشده است.
+- check:references و تطبیق زنده‌ی DOI با Crossref/PubMed/publisher اجرا نشده‌اند؛ CI ساختار و referential integrity را کنترل می‌کند، نه بازخوانی متن کامل مقاله.
+- ۱۲ منبع ذکرشده در تاریخچه‌ی بازبینی فاز ۶ در همان بازبینی دوباره خوانده نشده بودند؛ مسیر گزارش یادشده در Git tree فعلی وجود ندارد. این یک gap شواهد است، نه اثبات صحت یا خطای محتوای آن منابع.
+- audit:css فقط دو stylesheet را می‌خواند و dead-class را با جست‌وجوی متن خام تشخیص می‌دهد؛ ۳۹ نام گزارش‌شده مجوز حذف نیستند و تکرار در breakpointهای جدا الزاماً duplication زائد نیست.
+- audit-bootstrap-payload اندازه‌ی JSON را می‌سنجد، نه React Flight؛ برای acceptance باید HTML/RSC واقعی capture شود.
+- baseline پنج‌اجرایی تازه در artifact CI است، نه فایل tracked؛ فایل‌های after-* از commitها/محیط‌های متفاوت هستند و برای مقایسه‌ی مستقیم بدون یکسان‌سازی میزبان مناسب نیستند.
+- چهار skip در خلاصه‌ی E2E دیده می‌شود، اما دلیل تک‌تک آن‌ها در این ممیزی طبقه‌بندی نشده است.
+- هیچ فرمانی در container محلی اجرا نشده؛ نتیجه فقط وقتی معتبر شمرده شده که در log یک run مشخص GitHub Actions ثبت شده باشد.
+
+این ممیزی خط مبنا و backlog را ثبت می‌کند؛ هیچ فازی را خودکار پذیرفته اعلام نمی‌کند و هیچ تصمیم owner-gated را تغییر نمی‌دهد.
