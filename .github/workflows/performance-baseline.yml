@@ -92,6 +92,5 @@ jobs:
             .next/build-manifest.json
             .next/app-build-manifest.json
             .next/server/app-paths-manifest.json
-            .next/static/**/*.map
           if-no-files-found: ignore
           retention-days: 30
