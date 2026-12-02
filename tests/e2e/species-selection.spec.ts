@@ -4,15 +4,18 @@ import {expect,test,type Page} from '@playwright/test'
 // seven are labelled, and their chips work like the rest.
 const profileHref=(page:Page)=>page.locator('.inspector .inspector-actions a.primary-cta').getAttribute('href')
 
-// The graph is dynamically imported and can be replaced during hydration. Read its nodes only
-// after the same eleven unique taxa remain present across consecutive animation frames.
+// The graph is dynamically imported and can be replaced during hydration. Read only the visible
+// canvas: Next.js may retain a hidden streamed fallback in the DOM after hydration. Wait until the
+// same eleven unique taxa remain present across consecutive animation frames.
 async function settledGraphTaxonIds(page:Page):Promise<string[]>{
   const idsHandle=await page.waitForFunction(()=>new Promise<string[]|false>(resolve=>{
     let previous=''
     let stableFrames=0
     const sample=()=>{
-      const ids=Array.from(document.querySelectorAll<HTMLElement>('.atlas-graph-node'))
-        .map(element=>element.getAttribute('data-taxon')??'')
+      const ids=Array.from(document.querySelectorAll<HTMLElement>('.atlas-graph-canvas'))
+        .filter(canvas=>canvas.getClientRects().length>0)
+        .flatMap(canvas=>Array.from(canvas.querySelectorAll<HTMLElement>('.atlas-graph-node'))
+          .map(element=>element.getAttribute('data-taxon')??''))
       const valid=ids.length===11&&ids.every(Boolean)&&new Set(ids).size===11
       const signature=[...ids].sort().join('|')
       stableFrames=valid&&signature===previous?stableFrames+1:valid?1:0
@@ -42,11 +45,11 @@ test('all eighteen species chips select their own profile', async({page})=>{
 test('all eleven main-path taxa on the graph select their own profile', async({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/')
-  const nodes=page.locator('.atlas-graph-node')
+  const nodes=page.locator('.atlas-graph-canvas:visible .atlas-graph-node')
   await expect(nodes).toHaveCount(11)
   const ids=await nodes.evaluateAll(els=>els.map(el=>el.getAttribute('data-taxon')??''))
   for(const id of ids){
-    const node=page.locator(`.atlas-graph-node[data-taxon="${id}"]`)
+    const node=page.locator(`.atlas-graph-canvas:visible .atlas-graph-node[data-taxon="${id}"]`)
     await node.click()
     await expect(node).toHaveAttribute('aria-pressed','true')
     await expect.poll(()=>profileHref(page)).toBe(`/species/${id}`)
