@@ -1,1 +1,761 @@
-{"schema":"perf-baseline/1","createdAt":"2026-12-02T12:15:03.492Z","commit":"d658df783fc9c328f3974a91441a987e9e90bb42","base":"http://127.0.0.1:3000","runs":5,"environment":{"platform":"linux","arch":"x64","cpu":"AMD EPYC 9V74 80-Core Processor","node":"v22.23.5"},"protocol":{"mobile":"CPU x4 (Emulation.setCPUThrottlingRate), network Fast 4G (150 ms latency, 1.6 Mbps down, 0.75 Mbps up)","desktop":"no throttling; 1440x900","metrics":"TTFB = navigation responseStart; LCP, CLS, TBT (long tasks minus 50 ms), INP approximated by the slowest click event after one tab click; bytes = wire size by resource type","controls":"interactive elements inside the first viewport; controlsNonGraph excludes elements inside lineage or graph containers"},"scenarios":{"home-mobile":{"mobile":true,"path":"/","viewport":{"width":390,"height":844},"ttfb":45,"fcp":1524,"lcp":1684,"cls":0.0007,"tbt":182,"inp":48,"dom":723,"controlsA‰½reFold":31,"controlsNonGraph":27,"requests":52,"bytes":{"document":42864,"script":238166,"stylesheet":24036,"image":226520,"font":121392,"other":2643,"total":655621},"scriptResources":[{"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},{"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},{"path":"/_next/static/chunks/0mtg1e1dkadfb.js","bytes":42667},{"path":"/_next/static/chunks/0_jev-s8dfkcr.js","bytes":20946},{"path":"/_next/static/chunks/0w94_tpjd2ef8.js","bytes":13478},{"path":"/_next/static/chunks/019ogwple5hhh.js","bytes":11027},{"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},{"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},{"path":"/_next/static/chunks/291flqllhamdd9.js","bytes":4424},{"path":"/_next/static/chunks/05x24360g8g15.js","bytes":4228},{"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},{"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},{"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587},{"path":"/_next/static/chunks/19enig58ecx62.js","bytes":1324}],"lcpRuns":[1704,1684,1680,1668,1684],"tbtRuns":[182,200,162,163,195]},"home-desktop":{"mobile":false,"path":"/","viewport":{"width":1440,"height":900},"ttfb":34,"fcp":176,"lcp":176,"cls":0.0029,"tbt":0,"inp":24,"dom":858,"controlsAboveFold":51,"controlsNonGraph":34,"requests":56,"bytes":{"document":42864,"script":238166,"stylesheet":24036,"image":293022,"lont":121392,"other":8945,"total":728425},"scriptResources":[{"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},{"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},{"path":"/_next/static/chunks/0mtg1e1dkadfb.js","bytes":42667},{"path":"/_next/static/chunks/0_jev-s8dfkcr.js","bytes":20946},{"path":"/_next/static/chunks/0w94_tpjd2ef8.js","bytes":13478},{"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},{"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},{"path":"/_next/static/chunks/291flqllhamdd9.js","bytes":4424},{"path":"/_next/static/chunks/05x24360g8g15.js","bytes":4228},{"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},{"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},{"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587},{"path":"/_next/static/chunks/19enig58ecx62.js","bytes":1324}],"-cpCdata":null,"lcpRuns":[180,168,160,176,176],"tbtRuns":[0,0,0,0,0]},"species-mobile":{"mobile":true,"path":"/species/neanderthal","viewport":{"width":390,"height":844},"ttfb":31,"fcp":1472,"lcp":1568,"cls":0,"tbt":154,"inp":null,"dom":1065,"controlsAboveFold":5,"controlsNonGraph":5,"requests":21,"bytes":{"document":60436,"script":166997,"stylesheet":30261,"image":17524,"font":121392,"other":3171,"total":399781},"scriptResources":[{"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},{"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},{"path":"/_next/static/chunks/1u_8lrdhn1uzu.js","bytes":14350},{"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},{"path":"/_next/static/chunks/2bnt7uslf1fas.js","bytes":8151},{"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},{"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},{"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},{"path":"/_next/static/chunks/11j50ikjdajc6.js","bytes":1602},{"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587}],"lcpRuns":[1540,1580,1572,1544,1568],"tbtRuns":[162,154,160,133,153]},"species-desktop":{"mobile":false,"path":"/species/neanderthal","viewport":{"width":1440,"height":900},"ttfb":33,"fcp":180,"lcp":180,"cls":0,"tbt":0,"inp":null,"dom":1065,"controlsA‰½reFold":19,"controlsNonGraph":19,"requests":19,"bytes":{"document":60436,"script":166997,"stylesheet":30261,"image":17524,"font":121392,"other":2084,"total":398696},"scriptResources":[{"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},{"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},{"path":"/_next/static/chunks/1u_8lrdhn1uzu.js","bytes":14350},{"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},{"path":"/_next/static/chunks/2bnt7uslf1fas.js","bytes":8151},{"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},{"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},{"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},{"path":"/_next/static/chunks/11j50ikjdajc6.js","bytes":1602},{"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587}],"lcpRuns":[192,180,188,180,180],"tbtRuns":[0,0,2,3,0]},"compare-mobile":{"mobile":true,"path":"/[ÙOXÛÛ\\™I˜Û\\Ø\Y[œË™X[™\[‹šY]ÜÜÈÚYŒÎLšZYÚK˜ˆŒ‹™œŒLM‹›ÜŒML‹˜ÛÈŒŒËŒLš[œŒML‹™ÛHŒÌÌK˜ÛÛ›ÛĞX›İ™Q›ÛŒ‹˜ÛÛ›ÛÓ›Û‘Ü˜\Œ‹œ™\]Y\İÈŒŒË˜]\ÈÈ™Øİ[Y[ŒÍMMœØÜš\ŒŒÌLŒL‹œİ[\ÚY]ŒÍ‹š[XYÙHLÍK™›ÛŒLŒLÎL‹›İ\ˆŒİ[ßKœØÜš\™\Ûİ\˜Ù\È–ŞÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌYYİËYÎM^[šœÈ‹˜]\ÈÍLŸKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌKNLŞ™^\YYKšœÈ‹˜]\ÈLÍ_KÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌ]ÌYLYØY˜‹šœÈ‹˜]\ÈßKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÚ™]‹\ÎšØÜ‹šœÈ‹˜]\ÈŒŒMŸKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÎMİ™™YšœÈ‹˜]\ÈŒLÍÎKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÛÙŞÎ]N˜‹šœÈ‹˜]\ÈLMKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËİ\˜›ÜXÚËLÌ™ÎZY\XØXNLšœÈ‹˜]\ÈLL_KÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌLY›[[YKšœÈ‹˜]\ÈKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌ^ÍŒÎÌMKšœÈ‹˜]\ÈŒKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÙY\ŞŒŒØ›ÎËšœÈ‹˜]\ÈŒÌL_KÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌLZLZÜZ˜Í‹šœÈ‹˜]\ÈŒMŒŸKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌ[›Û—ØİYXLšœÈ‹˜]\ÈŒMNßKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌNY[šYÍNXŞŒ‹šœÈ‹˜]\ÈŒLÌWK›Ü[œÈ–ÌML‹MÌ‹MNMŒMŒK[œÈ–ÌLKM‹MLKL_K›ZYÜ˜][Û‹[[Øš[HÈ›[Øš[HYKœ]ˆ‹ÏÛ[ÙO[ZYÜ˜][Ûˆ‹šY]ÜÜÈÚYŒÎLšZYÚK˜ˆŒK™˜ÜŒLÌ‹›ÜŒLÌ‹˜ÛÈŒŒMNKŒLš[œŒLŒ™ÛHŒÍË˜ÛÛ›ÛĞX›İ™Q›ÛŒÌ‹˜ÛÛ›ÛÓ›Û‘Ü˜\ŒÌ‹œ™\]Y\İÈŒ‹˜]\ÈÈ™Øİ[Y[ŒÍMKœØÜš\ŒLÎÌœİ[\ÚY]ŒÍ‹š[XYÙHÍMK™›ÛŒLŒLÎL‹›İ\ˆLL‹İ[NÍÍKœØÜš\™\Ûİ\˜Ù\È–ŞÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌYYİËYÎM^[šœÈ‹˜]\ÈÍLŸKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌKNLŞ™^\YYKšœÈ‹˜]\ÈLÍ_KÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌ]ÌYLYØY˜‹šœÈ‹˜]\ÈßKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌ[˜NÚœ]^İš‹šœÈ‹˜]\ÈŒLŒÍŸKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÚ™]‹\ÎšØÜ‹šœÈ‹˜]\ÈŒŒMŸKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÎMİ™™YšœÈ‹˜]\ÈŒLÍÎKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÛÙŞÎ]N˜‹šœÈ‹˜]\ÈLMKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËİ\˜›ÜXÚËLÌ™ÎZY\XØXNLšœÈ‹˜]\ÈLL_KÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌLY›[[YKšœÈ‹˜]\ÈKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌ^ÍŒÎÌMKšœÈ‹˜]\ÈŒKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌÙY\ŞŒŒØ›ÎËšœÈ‹˜]\ÈŒÌL_KÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌLZLZÜZ˜Í‹šœÈ‹˜]\ÈŒMŒŸKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌ[›Û—ØİYXLšœÈ‹˜]\ÈŒMNßKÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌLœØ^YÚšKšœÈ‹˜]\ÈŒMM_KÈœ]ˆ‹×Û™^Üİ]XËØÚ[šÜËÌNY[šYÍNXŞŒ‹šœÈ‹˜]\ÈŒLÌWK›Ü[œÈ–ÌLÌ‹LÌ‹LÌ‹LÌ‹LÍ—K[œÈ–ÌLLÍKL‹LLÍ—_K™]šY[˜ÙKY\ÚİÜÈ›[Øš[H™˜[ÙKœ]ˆ‹ÆÖöFSÖWf–FVæ6R"Â'f–Ww÷'B#§²'v–GF‚#£CCÂ&†V–v‡B#£“ÒÂ'GFf"#£#’Â&f7#£SbÂ&Æ7#£SbÂ&6Ç2#£ãCBÂ'F'B#£Â&–ç#£3"Â&FöÒ#£S‚Â&6öçG&öÇ4&÷fTföÆB#£3’Â&6öçG&öÇ4æöäw&‚#£3’Â'&WVW7G2#£CÂ&'—FW2#§²&Fö7VÖVçB#£3ƒCc‚Â'67&—B#£##s3’Â'7G–ÆW6†VWB#£#C3bÂ&–ÖvR#£S3c’Â&föçB#£#3“"Â&÷F†W"#£cc3"Â'F÷FÂ#£Ss#sgÒÂ'67&—E&W6÷W&6W2#¥·²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óVwG2Ös†CW–Âæ§2"Â&'—FW2#£sC#S'ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óÓ“7ƒfg——VRæ§2"Â&'—FW2#£CS3WÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó×FsSF¶Ff"æ§2"Â&'—FW2#£C#ccwÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óö¦Wb×3†Ff¶7"æ§2"Â&'—FW2#£#“CgÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ós“E÷G¦C&Vc‚æ§2"Â&'—FW2#£3Cs‡ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó6öcw††³—Sƒ†&"æ§2"Â&'—FW2#£“#SGÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2÷GW&&÷6²Ó3&s––G6“æ§2"Â&'—FW2#£S#“ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó#“fÇÆ†ÖFC’æ§2"Â&'—FW2#£CC#GÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óWƒ#C3cs†sRæ§2"Â&'—FW2#£C##‡ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó6VW#w£#6&Æ³ƒræ§2"Â&'—FW2#£3SÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó£S–·F¦3bæ§2"Â&'—FW2#£c'ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óæöåö7VCBæ§2"Â&'—FW2#£SƒwÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó–Væ–sS†V7ƒc"æ§2"Â&'—FW2#£3#GÕÒÂ&Æ7'Vç2#¥³cBÃSbÃC‚ÃSbÃC…ÒÂ'F'E'Vç2#¥³ÃÃÃÃ×ÒÂ&&÷WBÖÖö&–ÆR#§²&Öö&–ÆR#§G'VRÂ'F‚#¢"ö&÷WB"Â'f–Ww÷'B#§²'v–GF‚#£3“Â&†V–v‡B#£ƒCGÒÂ'GFf"#£‚Â&f7#£s"Â&Æ7#£s"Â&6Ç2#£Â'F'B#£ƒRÂ&–ç#¦çVÆÂÂ&FöÒ#£"Â&6öçG&öÇ4&÷fTföÆB#£2Â&6öçG&öÇ4æöäw&‚#£2Â'&WVW7G2#£bÂ&'—FW2#§²&Fö7VÖVçB#£cƒ#"Â'67&—B#£S#cCrÂ'7G–ÆW6†VWB#£#C3bÂ&–ÖvR#£Â&föçB#£#3“"Â&÷F†W"#£C"Â'F÷FÂ#£3S“3—ÒÂ'67&—E&W6÷W&6W2#¥·²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óVwG2Ös†CW–Âæ§2"Â&'—FW2#£sC#S'ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óÓ“7ƒfg——VRæ§2"Â&'—FW2#£CS3WÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó6öcw††³—Sƒ†&"æ§2"Â&'—FW2#£“#SGÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó&&çCwW6Æcf2æ§2"Â&'—FW2#£ƒSÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2÷GW&&÷6²Ó3&s––G6“æ§2"Â&'—FW2#£S#“ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó#“fÇÆ†ÖFC’æ§2"Â&'—FW2#£CC#GÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó6VW#w£#6&Æ³ƒræ§2"Â&'—FW2#£3SÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2ó£S–¶¦F¦3bæ§2"Â&'—FW2#£c'ÒÇ²'F‚#¢"õöæW‡B÷7FF–2ö6‡Væ·2óæöåö7VCBæ§2"Â&'—FW2#£SƒwÕÒÂ&Æ7'Vç2#¥³s"Ãc‚Ãs"Ãc‚Ãs%ÒÂ'F'E'Vç2#¥³ƒBÃƒ’Ãƒ2ÃƒRÃƒ•×××Ğ
+{
+  "schema": "perf-baseline/1",
+  "createdAt": "2026-12-01T12:28:52.015Z",
+  "commit": "f345cfb",
+  "base": "http://127.0.0.1:3000",
+  "runs": 5,
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "node": "v22.23.5"
+  },
+  "protocol": {
+    "mobile": "CPU x4 (Emulation.setCPUThrottlingRate), network Fast 4G (150 ms latency, 1.6 Mbps down, 0.75 Mbps up)",
+    "desktop": "no throttling; 1440x900",
+    "metrics": "TTFB = navigation responseStart; LCP, CLS, TBT (long tasks minus 50 ms), INP approximated by the slowest click event after one tab click; bytes = wire size by resource type",
+    "controls": "interactive elements inside the first viewport; controlsNonGraph excludes elements inside lineage or graph containers"
+  },
+  "scenarios": {
+    "home-mobile": {
+      "mobile": true,
+      "path": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ttfb": 64,
+      "fcp": 1484,
+      "lcp": 1692,
+      "cls": 0.0007,
+      "tbt": 337,
+      "inp": 56,
+      "dom": 723,
+      "controlsAboveFold": 31,
+      "controlsNonGraph": 27,
+      "requests": 52,
+      "bytes": {
+        "document": 42875,
+        "script": 237882,
+        "stylesheet": 23951,
+        "image": 226520,
+        "font": 121392,
+        "other": 7819,
+        "total": 660439
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/40jkf4ku7feve.js",
+          "bytes": 42625
+        },
+        {
+          "path": "/_next/static/chunks/17m2yfzyxjd2q.js",
+          "bytes": 20892
+        },
+        {
+          "path": "/_next/static/chunks/36ukwr0d5dth0.js",
+          "bytes": 13432
+        },
+        {
+          "path": "/_next/static/chunks/2ee2p3ikw7dpg.js",
+          "bytes": 10989
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/13ak-zv0sunrg.js",
+          "bytes": 4204
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        },
+        {
+          "path": "/_next/static/chunks/2d2rbg4mn-23p.js",
+          "bytes": 1290
+        }
+      ],
+      "lcpRuns": [
+        1800,
+        1684,
+        1720,
+        1692,
+        1680
+      ],
+      "tbtRuns": [
+        342,
+        373,
+        324,
+        337,
+        308
+      ]
+    },
+    "home-desktop": {
+      "mobile": false,
+      "path": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "ttfb": 44,
+      "fcp": 212,
+      "lcp": 212,
+      "cls": 0.0028,
+      "tbt": 0,
+      "inp": 24,
+      "dom": 858,
+      "controlsAboveFold": 51,
+      "controlsNonGraph": 34,
+      "requests": 56,
+      "bytes": {
+        "document": 42875,
+        "script": 237882,
+        "stylesheet": 23951,
+        "image": 293022,
+        "font": 121392,
+        "other": 14117,
+        "total": 733239
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/40jkf4ku7feve.js",
+          "bytes": 42625
+        },
+        {
+          "path": "/_next/static/chunks/17m2yfzyxjd2q.js",
+          "bytes": 20892
+        },
+        {
+          "path": "/_next/static/chunks/36ukwr0d5dth0.js",
+          "bytes": 13432
+        },
+        {
+          "path": "/_next/static/chunks/2ee2p3ikw7dpg.js",
+          "bytes": 10989
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/13ak-zv0sunrg.js",
+          "bytes": 4204
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        },
+        {
+          "path": "/_next/static/chunks/2d2rbg4mn-23p.js",
+          "bytes": 1290
+        }
+      ],
+      "lcpRuns": [
+        236,
+        212,
+        196,
+        224,
+        200
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "species-mobile": {
+      "mobile": true,
+      "path": "/species/neanderthal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ttfb": 44,
+      "fcp": 1524,
+      "lcp": 1576,
+      "cls": 0,
+      "tbt": 277,
+      "inp": null,
+      "dom": 1065,
+      "controlsAboveFold": 5,
+      "controlsNonGraph": 5,
+      "requests": 21,
+      "bytes": {
+        "document": 60446,
+        "script": 166880,
+        "stylesheet": 30132,
+        "image": 17524,
+        "font": 121392,
+        "other": 3166,
+        "total": 399540
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/1bn9grirbbf_0.js",
+          "bytes": 14318
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/28nkbg6vqirz2.js",
+          "bytes": 8112
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        }
+      ],
+      "lcpRuns": [
+        1576,
+        1576,
+        1564,
+        1576,
+        1588
+      ],
+      "tbtRuns": [
+        277,
+        273,
+        277,
+        283,
+        254
+      ]
+    },
+    "species-desktop": {
+      "mobile": false,
+      "path": "/species/neanderthal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "ttfb": 46,
+      "fcp": 224,
+      "lcp": 224,
+      "cls": 0,
+      "tbt": 22,
+      "inp": null,
+      "dom": 1065,
+      "controlsAboveFold": 19,
+      "controlsNonGraph": 19,
+      "requests": 19,
+      "bytes": {
+        "document": 60446,
+        "script": 166880,
+        "stylesheet": 30132,
+        "image": 17524,
+        "font": 121392,
+        "other": 1057,
+        "total": 397431
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/1bn9grirbbf_0.js",
+          "bytes": 14318
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/28nkbg6vqirz2.js",
+          "bytes": 8112
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        }
+      ],
+      "lcpRuns": [
+        228,
+        224,
+        224,
+        236,
+        224
+      ],
+      "tbtRuns": [
+        23,
+        22,
+        0,
+        0,
+        23
+      ]
+    },
+    "compare-mobile": {
+      "mobile": true,
+      "path": "/?mode=compare&cmp=sapiens,neanderthal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ttfb": 34,
+      "fcp": 1320,
+      "lcp": 1592,
+      "cls": 0.0004,
+      "tbt": 201,
+      "inp": 216,
+      "dom": 329,
+      "controlsAboveFold": 26,
+      "controlsNonGraph": 26,
+      "requests": 23,
+      "bytes": {
+        "document": 34519,
+        "script": 230884,
+        "stylesheet": 23951,
+        "image": 53489,
+        "font": 121392,
+        "other": 0,
+        "total": 464235
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/40jkf4ku7feve.js",
+          "bytes": 42625
+        },
+        {
+          "path": "/_next/static/chunks/17m2yfzyxjd2q.js",
+          "bytes": 20892
+        },
+        {
+          "path": "/_next/static/chunks/36ukwr0d5dth0.js",
+          "bytes": 13432
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/13ak-zv0sunrg.js",
+          "bytes": 4204
+        },
+        {
+          "path": "/_next/static/chunks/0x7t60aviv13r.js",
+          "bytes": 3991
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        },
+        {
+          "path": "/_next/static/chunks/2d2rbg4mn-23p.js",
+          "bytes": 1290
+        }
+      ],
+      "lcpRuns": [
+        1592,
+        1648,
+        1580,
+        1644,
+        1580
+      ],
+      "tbtRuns": [
+        199,
+        217,
+        201,
+        192,
+        202
+      ]
+    },
+    "migration-mobile": {
+      "mobile": true,
+      "path": "/?mode=migration",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ttfb": 41,
+      "fcp": 1280,
+      "lcp": 1280,
+      "cls": 0.0959,
+      "tbt": 255,
+      "inp": 160,
+      "dom": 347,
+      "controlsAboveFold": 32,
+      "controlsNonGraph": 32,
+      "requests": 26,
+      "bytes": {
+        "document": 35684,
+        "script": 253439,
+        "stylesheet": 23951,
+        "image": 67549,
+        "font": 121392,
+        "other": 119133,
+        "total": 621148
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/40jkf4ku7feve.js",
+          "bytes": 42625
+        },
+        {
+          "path": "/_next/static/chunks/3q0o6znwvh97_.js",
+          "bytes": 25121
+        },
+        {
+          "path": "/_next/static/chunks/17m2yfzyxjd2q.js",
+          "bytes": 20892
+        },
+        {
+          "path": "/_next/static/chunks/36ukwr0d5dth0.js",
+          "bytes": 13432
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/13ak-zv0sunrg.js",
+          "bytes": 4204
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        },
+        {
+          "path": "/_next/static/chunks/38d1jhh-3qi16.js",
+          "bytes": 1425
+        },
+        {
+          "path": "/_next/static/chunks/2d2rbg4mn-23p.js",
+          "bytes": 1290
+        }
+      ],
+      "lcpRuns": [
+        1276,
+        1276,
+        1280,
+        1280,
+        1300
+      ],
+      "tbtRuns": [
+        229,
+        250,
+        255,
+        264,
+        348
+      ]
+    },
+    "evidence-desktop": {
+      "mobile": false,
+      "path": "/?mode=evidence",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "ttfb": 33,
+      "fcp": 196,
+      "lcp": 196,
+      "cls": 0.0044,
+      "tbt": 0,
+      "inp": 32,
+      "dom": 519,
+      "controlsAboveFold": 39,
+      "controlsNonGraph": 39,
+      "requests": 42,
+      "bytes": {
+        "document": 38586,
+        "script": 226893,
+        "stylesheet": 23951,
+        "image": 153609,
+        "font": 121392,
+        "other": 23274,
+        "total": 587705
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/40jkf4ku7feve.js",
+          "bytes": 42625
+        },
+        {
+          "path": "/_next/static/chunks/17m2yfzyxjd2q.js",
+          "bytes": 20892
+        },
+        {
+          "path": "/_next/static/chunks/36ukwr0d5dth0.js",
+          "bytes": 13432
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/13ak-zv0sunrg.js",
+          "bytes": 4204
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        },
+        {
+          "path": "/_next/static/chunks/2d2rbg4mn-23p.js",
+          "bytes": 1290
+        }
+      ],
+      "lcpRuns": [
+        204,
+        180,
+        184,
+        196,
+        204
+      ],
+      "tbtRuns": [
+        0,
+        0,
+        6,
+        7,
+        0
+      ]
+    },
+    "about-mobile": {
+      "mobile": true,
+      "path": "/about",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ttfb": 11,
+      "fcp": 1168,
+      "lcp": 1168,
+      "cls": 0,
+      "tbt": 139,
+      "inp": null,
+      "dom": 102,
+      "controlsAboveFold": 3,
+      "controlsNonGraph": 3,
+      "requests": 16,
+      "bytes": {
+        "document": 6821,
+        "script": 152562,
+        "stylesheet": 23951,
+        "image": 0,
+        "font": 121392,
+        "other": 1042,
+        "total": 305768
+      },
+      "scriptResources": [
+        {
+          "path": "/_next/static/chunks/2j2fskt06gn9z.js",
+          "bytes": 74423
+        },
+        {
+          "path": "/_next/static/chunks/0cx4mzpkns4iu.js",
+          "bytes": 44986
+        },
+        {
+          "path": "/_next/static/chunks/0s2cptn1mmf6r.js",
+          "bytes": 9212
+        },
+        {
+          "path": "/_next/static/chunks/28nkbg6vqirz2.js",
+          "bytes": 8112
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2c3mg3r-05n1w.js",
+          "bytes": 5288
+        },
+        {
+          "path": "/_next/static/chunks/42onvq6nokjl2.js",
+          "bytes": 4411
+        },
+        {
+          "path": "/_next/static/chunks/1jb_fwgazaoni.js",
+          "bytes": 3027
+        },
+        {
+          "path": "/_next/static/chunks/2gthhz0_8n-k6.js",
+          "bytes": 1559
+        },
+        {
+          "path": "/_next/static/chunks/0ihawlpa5vqvm.js",
+          "bytes": 1544
+        }
+      ],
+      "lcpRuns": [
+        1184,
+        1168,
+        1156,
+        1160,
+        1172
+      ],
+      "tbtRuns": [
+        156,
+        139,
+        132,
+        136,
+        154
+      ]
+    }
+  }
+}
