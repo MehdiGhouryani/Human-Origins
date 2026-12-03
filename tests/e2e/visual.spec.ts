@@ -68,9 +68,9 @@ test('visual: computed-style fingerprint baseline',async({page},testInfo)=>{
       await page.evaluate(async()=>{if(document.fonts?.ready) await document.fonts.ready})
       await page.waitForTimeout(150)
       const result=await page.evaluate(({excluded,properties,pseudoProperties})=>{
-        const compactStyle=(style,keys)=>Object.fromEntries(keys.map(property=>[property,style.getPropertyValue(property)]))
-        const isExcluded=(element)=>excluded.some(selector=>Boolean(element.closest(selector)))
-        const pathOf=(element)=>{
+        const compactStyle=(style:CSSStyleDeclaration,keys:string[])=>Object.fromEntries(keys.map(property=>[property,style.getPropertyValue(property)]))
+        const isExcluded=(element:Element)=>excluded.some(selector=>Boolean(element.closest(selector)))
+        const pathOf=(element:Element)=>{
           const parts=[]
           let current:Element|null=element
           while(current&&current!==document.body){
@@ -85,10 +85,10 @@ test('visual: computed-style fingerprint baseline',async({page},testInfo)=>{
           }
           return 'body>'+parts.join('>')
         }
-        const candidates=[...document.querySelectorAll('body *')].filter(element=>
+        const candidates=[...document.querySelectorAll('body *')].filter((element:Element)=>
           !isExcluded(element)&&(element.id||element.classList?.length||element.matches('a,button,input,select,textarea,summary,svg,details,h1,h2,h3,main,header,footer,nav,section,article')),
         )
-        const nodes=candidates.map(element=>{
+        const nodes=candidates.map((element:Element)=>{
           const style=getComputedStyle(element)
           return {
             path:pathOf(element),
