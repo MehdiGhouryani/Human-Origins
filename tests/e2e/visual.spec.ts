@@ -24,6 +24,7 @@ for(const [name,path] of SHOTS){
   })
 }
 
+
 import {createHash} from 'node:crypto'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {dirname,join} from 'node:path'
@@ -78,7 +79,7 @@ test('visual: computed-style fingerprint baseline',async({page},testInfo)=>{
             if(current.classList?.length) part+='.'+[...current.classList].sort().join('.')
             const parent=current.parentElement
             const index=parent?Array.prototype.indexOf.call(parent.children,current):0
-            part+=\`:nth(\${index})\`
+            part+=':nth('+index+')'
             parts.unshift(part)
             current=parent
           }
@@ -102,12 +103,12 @@ test('visual: computed-style fingerprint baseline',async({page},testInfo)=>{
         return {title:document.title,nodeCount:nodes.length,nodes}
       },{excluded:FINGERPRINT_EXCLUDED,properties:FINGERPRINT_PROPERTIES,pseudoProperties:FINGERPRINT_PSEUDO_PROPERTIES})
       const serialized=JSON.stringify(result.nodes)
-      scenarios[\`\${route.id}:\${viewport.id}\`]={
+      scenarios[route.id+':'+viewport.id]={
         route:route.path,viewport,nodes:result.nodeCount,title:result.title,
         sha256:createHash('sha256').update(serialized).digest('hex'),
         fingerprint:result.nodes,
       }
-      console.log(\`[css-fingerprint] \${route.id} \${viewport.id}: \${result.nodeCount} nodes\`)
+      console.log('[css-fingerprint] '+route.id+' '+viewport.id+': '+result.nodeCount+' nodes')
     }
   }
   const report={
