@@ -100,7 +100,7 @@
     },
     "home-timeline:small-desktop": {
       "nodes": 232,
-      "sha256": "71b5dae6165818b8b234c3a7f9cb18a9f81972a347800e1ac9a8f3be900647"
+      "sha256": "71b5dae6165818b8e29756e86f0a9fbe89f81972a347800e1ac9a8f3be900647"
     },
     "home-timeline:tablet": {
       "nodes": 232,
@@ -132,7 +132,7 @@
     },
     "species-neanderthal:small-desktop": {
       "nodes": 508,
-      "sha256": "169ae1a80318b7e03662f24c065af7fc8628fae86b3a565468c5693e5e5689f"
+      "sha256": "169ae1a80318b7e03662f24c065af7fc8628fa9e86b3a565468c5693e5e5689f"
     },
     "species-neanderthal:tablet": {
       "nodes": 508,
