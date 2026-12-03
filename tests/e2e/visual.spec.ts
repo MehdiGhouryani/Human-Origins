@@ -77,7 +77,7 @@ test('visual: computed-style fingerprint baseline',async({page},testInfo)=>{
             let part=current.tagName.toLowerCase()
             if(current.id) part+='#'+current.id
             if(current.classList?.length) part+='.'+[...current.classList].sort().join('.')
-            const parent=current.parentElement
+            const parent:Element|null=current.parentElement
             const index=parent?Array.prototype.indexOf.call(parent.children,current):0
             part+=':nth('+index+')'
             parts.unshift(part)
