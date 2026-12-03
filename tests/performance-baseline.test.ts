@@ -34,7 +34,7 @@ describe('tests/perf/baseline.json',()=>{
     expect(report.commit).toMatch(/^[a-f0-9]{40}$/)
     expect(Number.isNaN(Date.parse(report.createdAt))).toBe(false)
     expect(report.runs).toBe(5)
-    expect(report.environment.node).toMatch(/^v\\d+\\.\\d+\\.\\d+$/)
+    expect(report.environment.node).toMatch(/^v\d+\.\d+\.\d+$/)
     expect(report.environment.cpu.length).toBeGreaterThan(0)
   })
 
