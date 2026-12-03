@@ -114,7 +114,7 @@ async function runOnce(browser, scenario) {
   return {...data, requests: sizes.length, bytes, scriptResources}
 }
 
-const commit = (() => { try { return execSync('git rev-parse --short HEAD').toString().trim() } catch { return 'unknown' } })()
+const commit = (() => { try { return execSync('git rev-parse HEAD').toString().trim() } catch { return 'unknown' } })()
 const browser = await chromium.launch({executablePath: process.env.PW_CHROMIUM_PATH || undefined, headless: true})
 const scenarios = {}
 try {
