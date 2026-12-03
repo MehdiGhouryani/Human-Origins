@@ -31,10 +31,36 @@ const SCENARIOS = [
 
 // Collected inside the page before any script runs.
 const INIT = `(() => {
-  const m = (window.__perf = {lcp: null, cls: 0, tbt: 0, events: []});
+  const m = (window.__perf = {lcp: null, cls: 0, clsEntries: [], tbt: 0, events: []});
   try {
     new PerformanceObserver((l) => { const e = l.getEntries().at(-1); m.lcp = Math.round(e.startTime); }).observe({type: 'largest-contentful-paint', buffered: true});
-    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) m.cls += e.value; }).observe({type: 'layout-shift', buffered: true});
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) {
+        if (e.hadRecentInput) continue;
+        m.cls += e.value;
+        if (m.clsEntries.length >= 12 || e.value < 0.001) continue;
+        m.clsEntries.push({
+          value: Number(e.value.toFixed(5)),
+          startTime: Math.round(e.startTime),
+          sources: (e.sources || []).slice(0, 5).map((source) => {
+            const node = source.node;
+            return {
+              node: node?.nodeName?.toLowerCase() || null,
+              id: node?.id || null,
+              className: typeof node?.className === 'string' ? node.className.slice(0, 160) : null,
+              previousRect: source.previousRect ? {
+                x: Math.round(source.previousRect.x), y: Math.round(source.previousRect.y),
+                width: Math.round(source.previousRect.width), height: Math.round(source.previousRect.height),
+              } : null,
+              currentRect: source.currentRect ? {
+                x: Math.round(source.currentRect.x), y: Math.round(source.currentRect.y),
+                width: Math.round(source.currentRect.width), height: Math.round(source.currentRect.height),
+              } : null,
+            };
+          }),
+        });
+      }
+    }).observe({type: 'layout-shift', buffered: true});
     new PerformanceObserver((l) => { for (const e of l.getEntries()) m.tbt += Math.max(0, e.duration - 50); }).observe({type: 'longtask', buffered: true});
     new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.name === 'click') m.events.push(e.duration); }).observe({type: 'event', buffered: true, durationThreshold: 16});
   } catch (err) { m.error = String(err); }
@@ -82,6 +108,7 @@ async function runOnce(browser, scenario) {
       fcp: fcp ? Math.round(fcp.startTime) : null,
       lcp: m.lcp ?? null,
       cls: typeof m.cls === 'number' ? Number(m.cls.toFixed(4)) : null,
+      clsEntries: Array.isArray(m.clsEntries) ? m.clsEntries : [],
       tbt: typeof m.tbt === 'number' ? Math.round(m.tbt) : null,
       dom: document.getElementsByTagName('*').length,
       controlsAboveFold: visible.length,
@@ -138,6 +165,8 @@ try {
       })).sort((a,b)=>b.bytes-a.bytes),
       lcpRuns: runs.map((r) => r.lcp),
       tbtRuns: runs.map((r) => r.tbt),
+      clsEntries: runs.flatMap((r, index) => (r.clsEntries || []).map((entry) => ({...entry, run: index + 1})))
+        .sort((a, b) => b.value - a.value).slice(0, 12),
     }
     const s = scenarios[scenario.id]
     console.log(`${scenario.id.padEnd(18)} LCP ${s.lcp}ms  CLS ${s.cls}  TBT ${s.tbt}ms  INP ${s.inp}ms  TTFB ${s.ttfb}ms  doc ${Math.round(s.bytes.document / 1024)}KB  js ${Math.round(s.bytes.script / 1024)}KB  img ${Math.round(s.bytes.image / 1024)}KB  font ${Math.round(s.bytes.font / 1024)}KB  controls ${s.controlsNonGraph}`)
