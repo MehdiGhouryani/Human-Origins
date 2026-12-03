@@ -8,6 +8,8 @@ type Scenario={
   tbtRuns:number[]
   lcp:number
   lcpRuns:number[]
+  cls:number
+  clsEntries?:Array<{value:number;sources?:Array<{className:string|null}>}>
   bytes:{total:number}
 }
 type Report={
@@ -32,7 +34,7 @@ describe('tests/perf/baseline.json',()=>{
     expect(report.commit).toMatch(/^[a-f0-9]{40}$/)
     expect(Number.isNaN(Date.parse(report.createdAt))).toBe(false)
     expect(report.runs).toBe(5)
-    expect(report.environment.node).toMatch(/^v\d+\.\d+\.\d+$/)
+    expect(report.environment.node).toMatch(/^v\\d+\\.\\d+\\.\\d+$/)
     expect(report.environment.cpu.length).toBeGreaterThan(0)
   })
 
@@ -55,7 +57,24 @@ describe('tests/perf/baseline.json',()=>{
       expect(scenario.lcpRuns, name).toHaveLength(report.runs)
       expect(scenario.tbt, name).toBe(median(scenario.tbtRuns))
       expect(scenario.lcp, name).toBe(median(scenario.lcpRuns))
+      expect(scenario.cls, name).toBeGreaterThanOrEqual(0)
       expect(scenario.bytes.total, name).toBeGreaterThan(0)
+    }
+  })
+
+  it('keeps the migration map within the layout-shift budget',()=>{
+    const migration=report.scenarios['migration-mobile']
+    expect(migration.cls).toBeLessThan(0.01)
+    expect(
+      (migration.clsEntries??[]).some(entry=>
+        entry.value>=0.01&&entry.sources?.some(source=>source.className==='atlas-bottom'),
+      ),
+    ).toBe(false)
+  })
+
+  it('keeps all recorded mobile TBT medians below the phase 7 budget',()=>{
+    for(const name of ['about-mobile','compare-mobile','home-mobile','migration-mobile','species-mobile']){
+      expect(report.scenarios[name].tbt, name).toBeLessThan(200)
     }
   })
 })
