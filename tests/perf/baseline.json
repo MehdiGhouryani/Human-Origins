@@ -1,7 +1,7 @@
 {
   "schema": "perf-baseline/1",
   "createdAt": "2026-12-01T12:28:52.015Z",
-  "commit": "f345cfb",
+  "commit": "f345cfb36b6e643385feb7f2db8c3f6a89f22940",
   "base": "http://127.0.0.1:3000",
   "runs": 5,
   "environment": {
