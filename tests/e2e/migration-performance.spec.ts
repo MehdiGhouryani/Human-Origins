@@ -42,7 +42,7 @@ test.describe('migration map detail loading',()=>{
     await page.waitForTimeout(300)
     expect(fineLandRequests,'the 50m coastline is not visible at the initial scene zoom').toBe(0)
 
-    const zoomIn=page.getByRole('button',{name:'Zoom in'})
+    const zoomIn=page.getByRole('button',{name:'Zoom in',exact:true})
     await zoomIn.click()
     await zoomIn.click()
     await expect.poll(()=>fineLandRequests,{timeout:5000}).toBe(1)
