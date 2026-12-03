@@ -1,0 +1,142 @@
+{
+  "schema": "css-computed-fingerprint-baseline/1",
+  "createdAt": "2026-12-03T21:23:09.475Z",
+  "sourceCommit": "08808f84780f1864df9a9099cdb938085a30fbcc",
+  "artifactSha256": "12490b98cd202e422fbf315db9cc8f9fe1e7d15018be582fe47bda088755422c",
+  "browser": "Chromium",
+  "routes": [
+    "home-tree",
+    "home-timeline",
+    "home-migration",
+    "home-evidence",
+    "home-compare",
+    "about",
+    "species-neanderthal"
+  ],
+  "viewports": [
+    "phone",
+    "tablet",
+    "small-desktop",
+    "desktop"
+  ],
+  "excluded": [
+    "[class*=\"lineage\"]",
+    "[class*=\"graph\"]"
+  ],
+  "scenarioCount": 28,
+  "styledNodeCount": 6572,
+  "scenarios": {
+    "about:desktop": {
+      "nodes": 37,
+      "sha256": "332edb3a2aaa7f1cdd8625c958e8798f49e8d4fb5521cbe3e8840f515d99292b"
+    },
+    "about:phone": {
+      "nodes": 37,
+      "sha256": "b8339c0f45d4fa1be8970705df578e6f0a53c772f8b985d1ae5734c39540d038"
+    },
+    "about:small-desktop": {
+      "nodes": 37,
+      "sha256": "30467cc799b65cb85af70220badeae45607d550a6ff105676f120ce884201bce"
+    },
+    "about:tablet": {
+      "nodes": 37,
+      "sha256": "0acf8d0676bcf14bddb7a82804deb2bf17a87046f3402330dd40f4290553c0e0"
+    },
+    "home-compare:desktop": {
+      "nodes": 173,
+      "sha256": "4bcac6e3c4a18bbd0f77620c8fea221ced7d824699efe5a22b6e591e49c6eada"
+    },
+    "home-compare:phone": {
+      "nodes": 173,
+      "sha256": "06c292a4b9dcea2f46de5e7ffebe0ceb457c2ae2f1251fe6e645b92fa03bfe14"
+    },
+    "home-compare:small-desktop": {
+      "nodes": 173,
+      "sha256": "657f79e98fbddf36c38ec34fef2870f1544b897a1c8340a60fead08a02635c47"
+    },
+    "home-compare:tablet": {
+      "nodes": 173,
+      "sha256": "675eea429ef964365302e9e870c5db39b89a9df5d07f682c440fbac7c0a8140f"
+    },
+    "home-evidence:desktop": {
+      "nodes": 246,
+      "sha256": "cde64eb63925abd6585f92c46048bfb8c2df764be4e830e701bd73b32d45c1bf"
+    },
+    "home-evidence:phone": {
+      "nodes": 246,
+      "sha256": "40d3f940764723afdd3fb32e92cd882f0b3868228952e83aaa62a91fa0862a87"
+    },
+    "home-evidence:small-desktop": {
+      "nodes": 246,
+      "sha256": "4ff10409e96e0639244a6c419253b7965acb3cd5507158f692aa73f02c88cbfe"
+    },
+    "home-evidence:tablet": {
+      "nodes": 246,
+      "sha256": "749206e3efea1c02a0fd39f32eef2667147128293eb3bb1af758f33f84a94e52"
+    },
+    "home-migration:desktop": {
+      "nodes": 167,
+      "sha256": "97316efaee893e1eef23652c096ea37c571ef53d07fb076daa718298e066781f"
+    },
+    "home-migration:phone": {
+      "nodes": 153,
+      "sha256": "2ee10a2a5b3d8dfe111501b28a67e563c42707a505421ce505e502ebf3315fec"
+    },
+    "home-migration:small-desktop": {
+      "nodes": 157,
+      "sha256": "bd0f77b2073344555334628c8dc997a2589f6672407e002c61cb7d2676a13957"
+    },
+    "home-migration:tablet": {
+      "nodes": 167,
+      "sha256": "df28c5c3c9ab1efdd5628b3f6bdd93a704ea5485fedcf7ea5fdf93ebe51ff204"
+    },
+    "home-timeline:desktop": {
+      "nodes": 232,
+      "sha256": "823de6ff744d4a5024165a0c66443db67e69fcf365278ebaab9fc64ace7512d5"
+    },
+    "home-timeline:phone": {
+      "nodes": 232,
+      "sha256": "b3f684b615ca4313b165377e8ce2a69d91da648c6803d8d98a9373536e1b7eed"
+    },
+    "home-timeline:small-desktop": {
+      "nodes": 232,
+      "sha256": "71b5dae6165818b8b234c3a7f9cb18a9f81972a347800e1ac9a8f3be900647"
+    },
+    "home-timeline:tablet": {
+      "nodes": 232,
+      "sha256": "d4ab4cfce5a4368c1ea71fa1cad2943c4fdea0c91da242f521ec19bed6f184d9"
+    },
+    "home-tree:desktop": {
+      "nodes": 286,
+      "sha256": "1af9982f38d34b4c2a4ffb2fbab25e6cd8dbd88d918eed31d621a2112c9eea65"
+    },
+    "home-tree:phone": {
+      "nodes": 286,
+      "sha256": "dfbecfc590501fc89d6b7231874ffb90ba8b3d36cd5f623b931786e35ccff77e"
+    },
+    "home-tree:small-desktop": {
+      "nodes": 286,
+      "sha256": "823f2a88f1d836374399ea0e8203e64dd7fc722bd44558fdb86efa7179c7dd37"
+    },
+    "home-tree:tablet": {
+      "nodes": 286,
+      "sha256": "f940403bd7a7c12c272d8e1a5c720ceee0a9ce3db9311e32fb9e2c6b3e9bb935"
+    },
+    "species-neanderthal:desktop": {
+      "nodes": 508,
+      "sha256": "df8e3ad6dd61747a7810def213c885b5903dd4792f7cafa897ec9e505c5a9fe0"
+    },
+    "species-neanderthal:phone": {
+      "nodes": 508,
+      "sha256": "3d7f89b66d37a77729d48f65c9671481451f8ed61ba4d3849d1851a95421544b"
+    },
+    "species-neanderthal:small-desktop": {
+      "nodes": 508,
+      "sha256": "169ae1a80318b7e03662f24c065af7fc8628fae86b3a565468c5693e5e5689f"
+    },
+    "species-neanderthal:tablet": {
+      "nodes": 508,
+      "sha256": "8e465b80bd5be8af61372821f2b1dae836fa6942535990a54171323463bfa2cc"
+    }
+  }
+}
