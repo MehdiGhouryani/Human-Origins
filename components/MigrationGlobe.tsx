@@ -1,5 +1,5 @@
 'use client'
-import {useCallback,useEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react'
+import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react'
 import {geoPath,type GeoPermissibleObjects} from 'd3-geo'
 import {Info,Layers3,List,Map as FlatMapIcon,Globe2,Minus,Plus,RotateCcw,ChevronUp} from 'lucide-react'
 import {getExplorerEvidenceSites,getExplorerSourceById,getExplorerSpeciesById} from '../features/explorer/selectors'
@@ -80,12 +80,18 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
   const setTemporalMode=(mode:TemporalMode)=>{setInternalTemporalMode(mode);onTemporalModeChange?.(mode)}
 
   // ---- size and layout
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const node=stageRef.current
-    if(!node||typeof ResizeObserver==='undefined') return
+    if(!node) return
+    const updateSize=(width:number,height:number)=>{
+      setSize(previous=>Math.abs(previous.width-width)<.5&&Math.abs(previous.height-height)<.5?previous:{width,height})
+    }
+    // Read the compact breakpoint before paint so phones never render the expanded desktop card first.
+    updateSize(node.clientWidth,node.clientHeight)
+    if(typeof ResizeObserver==='undefined') return
     const observer=new ResizeObserver(([entry])=>{
       const {width,height}=entry.contentRect
-      setSize(previous=>Math.abs(previous.width-width)<.5&&Math.abs(previous.height-height)<.5?previous:{width,height})
+      updateSize(width,height)
     })
     observer.observe(node)
     return ()=>observer.disconnect()
