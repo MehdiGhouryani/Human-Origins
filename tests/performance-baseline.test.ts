@@ -32,7 +32,7 @@ describe('tests/perf/baseline.json',()=>{
     expect(report.commit).toMatch(/^[a-f0-9]{40}$/)
     expect(Number.isNaN(Date.parse(report.createdAt))).toBe(false)
     expect(report.runs).toBe(5)
-    expect(report.environment.node).toMatch(/^v\\d+\\.\\d+\\.\\d+$/)
+    expect(report.environment.node).toMatch(/^v\d+\.\d+\.\d+$/)
     expect(report.environment.cpu.length).toBeGreaterThan(0)
   })
 
@@ -50,7 +50,7 @@ describe('tests/perf/baseline.json',()=>{
     expect(Object.keys(report.scenarios).sort()).toEqual(expected)
 
     for(const [name,scenario] of Object.entries(report.scenarios)){
-      expect(scenario.path, name).toMatch(/^\\//)
+      expect(scenario.path.startsWith('/'), name).toBe(true)
       expect(scenario.tbtRuns, name).toHaveLength(report.runs)
       expect(scenario.lcpRuns, name).toHaveLength(report.runs)
       expect(scenario.tbt, name).toBe(median(scenario.tbtRuns))
