@@ -12,7 +12,7 @@ export default defineConfig({
     ...(process.env.PW_CHROMIUM_PATH?{launchOptions:{executablePath:process.env.PW_CHROMIUM_PATH}}:{})},
   projects:[
     {name:'desktop',use:{...devices['Desktop Chrome'],viewport:{width:1440,height:900}}},
-    {name:'phone',use:{...devices['Pixel 7']},testMatch:/(responsive|visual)\.spec\.ts/},
+    {name:'phone',use:{...devices['Pixel 7']},testMatch:/(responsive|visual|migration-performance)\.spec\.ts/},
     {name:'iphone-se',use:{...devices['iPhone SE'],browserName:'chromium'},testMatch:/(responsive|visual)\.spec\.ts/},
     {name:'tablet',use:{...devices['iPad Mini'],browserName:'chromium'},testMatch:/(responsive|visual)\.spec\.ts/},
   ],

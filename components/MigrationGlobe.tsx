@@ -429,7 +429,10 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
       </div>}
 
       <div className="atlas-bottom" data-no-drag>
-        {compact&&!cardOpen?<button type="button" onClick={()=>setCardPreference(true)} className="atlas-card-collapsed" aria-expanded="false"><span>{cardTitle}</span><ChevronUp size={16} aria-hidden="true"/></button>
+        {size.width===0?<>
+          <button type="button" onClick={()=>setCardPreference(true)} className="atlas-card-collapsed atlas-card-collapsed-pending" aria-expanded="false"><span>{cardTitle}</span><ChevronUp size={16} aria-hidden="true"/></button>
+          <div className="atlas-card-wrap atlas-card-wrap-pending">{card}</div>
+        </>:compact&&!cardOpen?<button type="button" onClick={()=>setCardPreference(true)} className="atlas-card-collapsed" aria-expanded="false"><span>{cardTitle}</span><ChevronUp size={16} aria-hidden="true"/></button>
           :<div className="atlas-card-wrap">{compact&&<button type="button" onClick={()=>setCardPreference(false)} className="atlas-card-fold" aria-label="Collapse details">Hide</button>}{card}</div>}
         <AtlasDock fraction={fraction} sceneIndex={sceneIndex} playing={playing} speed={speed} readout={readout} onPlay={togglePlay} onSeek={seek} onScene={jumpToScene} onSpeed={()=>setSpeedIndex(index=>(index+1)%SPEEDS.length)}/>
       </div>
