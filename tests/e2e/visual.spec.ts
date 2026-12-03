@@ -60,7 +60,7 @@ const FINGERPRINT_PSEUDO_PROPERTIES=['content','display','position','color','bac
 test('visual: computed-style fingerprint baseline',async({page},testInfo)=>{
   if(testInfo.project.name!=='desktop') test.skip()
   await page.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/,route=>route.abort())
-  const scenarios={}
+  const scenarios:Record<string,{route:string;viewport:{id:string;width:number;height:number};nodes:number;title:string;sha256:string;fingerprint:unknown[]} >={}
   for(const route of FINGERPRINT_ROUTES){
     for(const viewport of FINGERPRINT_VIEWPORTS){
       await page.setViewportSize({width:viewport.width,height:viewport.height})
@@ -72,7 +72,7 @@ test('visual: computed-style fingerprint baseline',async({page},testInfo)=>{
         const isExcluded=(element)=>excluded.some(selector=>Boolean(element.closest(selector)))
         const pathOf=(element)=>{
           const parts=[]
-          let current=element
+          let current:Element|null=element
           while(current&&current!==document.body){
             let part=current.tagName.toLowerCase()
             if(current.id) part+='#'+current.id
