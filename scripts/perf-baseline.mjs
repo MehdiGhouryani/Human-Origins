@@ -100,7 +100,7 @@ async function runOnce(browser, scenario) {
     const sel = 'button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
     const visible = [...document.querySelectorAll(sel)].filter((e) => {
       const r = e.getBoundingClientRect()
-      return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0
+      return r.width > 0 && r.height > 0 && r.left < innerWidth && r.right > 0 && r.top < innerHeight && r.bottom > 0
     })
     const inGraph = visible.filter((e) => e.closest('[class*="lineage"],[class*="graph"]')).length
     return {

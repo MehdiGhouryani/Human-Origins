@@ -64,7 +64,7 @@ test.describe('migration map detail loading',()=>{
       const selector='button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
       return [...document.querySelectorAll<HTMLElement>(selector)].filter(element=>{
         const box=element.getBoundingClientRect()
-        return box.width>0&&box.height>0&&box.top<innerHeight&&box.bottom>0
+        return box.width>0&&box.height>0&&box.left<innerWidth&&box.right>0&&box.top<innerHeight&&box.bottom>0
       }).length
     })
     expect(visibleControls,'mobile Migration controls above the fold').toBeLessThanOrEqual(20)
