@@ -1,3 +1,4 @@
+import './tokens.css'
 import './globals.css'
 import './atlas.css'
 import './migration-atlas.css'
@@ -7,7 +8,7 @@ import localFont from 'next/font/local'
 import {getSiteUrl} from '../infrastructure/site/url'
 
 // Self-hosted (SIL OFL, see app/fonts/LICENSE-*). next/font serves them from /_next/static, which the CSP font-src 'self' allows.
-// Only the weights the stylesheets use are shipped; --font-display / --font-ui in globals.css read these variables.
+// Only the weights the stylesheets use are shipped; --font-display / --font-ui in tokens.css read these variables.
 const display=localFont({
   src:[
     {path:'./fonts/cormorant-garamond-latin-400-normal.woff2',weight:'400',style:'normal'},
