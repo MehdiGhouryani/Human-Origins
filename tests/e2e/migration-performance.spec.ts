@@ -58,6 +58,7 @@ test.describe('migration map detail loading',()=>{
     await expect(page.getByRole('button',{name:'Layers',exact:true})).toBeHidden()
     await expect(page.locator('.atlas-pips')).toBeHidden()
     await expect(page.getByRole('slider',{name:'Story timeline'})).toBeVisible()
+    await expect(controls).toHaveAttribute('aria-expanded','false')
     const visibleControls=await page.evaluate(()=>{
       const selector='button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
       return [...document.querySelectorAll<HTMLElement>(selector)].filter(element=>{
@@ -76,16 +77,24 @@ test.describe('migration map detail loading',()=>{
     await expect(layers).toBeVisible()
     await expect(layers.getByRole('radiogroup',{name:'Map projection'})).toBeVisible()
     await expect(layers.getByLabel('Homo sapiens corridors (schematic)')).toBeVisible()
+    await expect(controls).toHaveAttribute('aria-expanded','false')
+    await expect(controls).toBeFocused()
     await layers.getByRole('button',{name:'Close Layers'}).click()
 
+    await controls.click()
     await page.getByRole('button',{name:'Sites list',exact:true}).click()
     const sites=page.getByRole('dialog',{name:/Sites on the map/})
     await expect(sites).toBeVisible()
+    await expect(controls).toHaveAttribute('aria-expanded','false')
+    await expect(controls).toBeFocused()
     await sites.getByRole('button',{name:/Close Sites on the map/}).click()
 
+    await controls.click()
     await page.getByRole('button',{name:'About this map',exact:true}).click()
     const about=page.getByRole('dialog',{name:'About this map'})
     await expect(about).toBeVisible()
+    await expect(controls).toHaveAttribute('aria-expanded','false')
+    await expect(controls).toBeFocused()
     await expect(about.getByText('Coastlines are present-day.')).toBeVisible()
   })
 

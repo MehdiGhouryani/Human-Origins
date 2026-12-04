@@ -63,6 +63,8 @@ function usePrefersReducedMotion(){
 
 export default function MigrationGlobe({bootstrap,researchData,time,selected,speciesOptions,onSelectSpecies,onTimeChange,focusSite,onFocused,temporalMode:propTemporalMode,onTemporalModeChange}:Props){
   const stageRef=useRef<HTMLDivElement>(null)
+  const controlsToggleRef=useRef<HTMLButtonElement>(null)
+  const [controlsOpen,setControlsOpen]=useState(false)
   const [size,setSize]=useState<Size>({width:0,height:0})
   const [projectionKind,setProjectionKind]=useState<ProjectionKind>('globe')
   const [ka,setKa]=useState(()=>maToKa(time))
@@ -334,7 +336,13 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
   }
 
   // ---- panels
-  const togglePanel=(id:PanelId)=>setPanel(current=>current===id?null:id)
+  const togglePanel=(id:PanelId)=>{
+    if(controlsOpen){
+      setControlsOpen(false)
+      controlsToggleRef.current?.focus()
+    }
+    setPanel(current=>current===id?null:id)
+  }
   useEffect(()=>{
     if(!panel) return
     const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape') setPanel(null)}
@@ -414,9 +422,9 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
         <div className="atlas-scene-chip"><span className="atlas-kicker">SCENE {sceneIndex+1} / {SCENE_COUNT}</span><strong>{scene.title}</strong></div>
         {!compact&&<label className="atlas-species"><span>Species</span>
           <select value={selected} onChange={event=>onSelectSpecies(event.target.value)} aria-label="Highlight species">{speciesOptions.map(option=><option key={option.id} value={option.id}>{option.label}</option>)}</select></label>}
-        <details className="atlas-controls-group" data-no-drag>
-          <summary className="atlas-controls-toggle" aria-label="Map controls" title="Map controls"><SlidersHorizontal size={18} aria-hidden="true"/><ChevronUp size={14} aria-hidden="true"/></summary>
-          <div className="atlas-controls-content">
+        <div className="atlas-controls-group" data-open={controlsOpen} data-no-drag>
+          <button ref={controlsToggleRef} type="button" className="atlas-controls-toggle" aria-label="Map controls" title="Map controls" aria-controls="atlas-map-controls" aria-expanded={controlsOpen} onClick={()=>setControlsOpen(open=>!open)}><SlidersHorizontal size={18} aria-hidden="true"/><ChevronUp size={14} aria-hidden="true"/></button>
+          <div id="atlas-map-controls" className="atlas-controls-content">
             <div className="atlas-tools" role="toolbar" aria-label="Map panels">
               <button type="button" onClick={()=>togglePanel('layers')} className={`atlas-icon-btn${panel==='layers'?' on':''}`} aria-label="Layers" aria-expanded={panel==='layers'}><Layers3 size={18} aria-hidden="true"/></button>
               <button type="button" onClick={()=>togglePanel('sites')} className={`atlas-icon-btn${panel==='sites'?' on':''}`} aria-label="Sites list" aria-expanded={panel==='sites'}><List size={18} aria-hidden="true"/></button>
@@ -429,7 +437,7 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
               <button type="button" onClick={()=>setProjectionKind(kind=>kind==='globe'?'flat':'globe')} className="atlas-icon-btn" aria-label={projectionKind==='globe'?'Switch to flat map':'Switch to globe'}>{projectionKind==='globe'?<FlatMapIcon size={17} aria-hidden="true"/>:<Globe2 size={17} aria-hidden="true"/>}</button>
             </div>
           </div>
-        </details>
+        </div>
       </div>
 
       {panel&&<div className="atlas-panel-slot" data-no-drag>
