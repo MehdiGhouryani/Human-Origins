@@ -74,9 +74,13 @@ jobs:
           npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out "$RUNNER_TEMP/turbopack-baseline.json"
           npm run perf:profile -- --base http://127.0.0.1:3000 --runs 1 --only home-mobile,species-mobile,compare-mobile,migration-mobile --out "$RUNNER_TEMP/turbopack-profile.json"
           mkdir -p "$RUNNER_TEMP/turbopack-manifests"
-          cp .next/build-manifest.json "$RUNNER_TEMP/turbopack-manifests/"
-          cp .next/app-build-manifest.json "$RUNNER_TEMP/turbopack-manifests/"
-          cp .next/server/app-paths-manifest.json "$RUNNER_TEMP/turbopack-manifests/"
+          for manifest in .next/build-manifest.json .next/app-build-manifest.json .next/server/app-paths-manifest.json; do
+            if [[ -f "$manifest" ]]; then
+              cp --parents "$manifest" "$RUNNER_TEMP/turbopack-manifests/"
+            else
+              echo "Optional manifest not emitted by this build: $manifest"
+            fi
+          done
 
       - name: Stop Turbopack server
         if: always()
@@ -119,9 +123,13 @@ jobs:
           npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out "$RUNNER_TEMP/webpack-baseline.json"
           npm run perf:profile -- --base http://127.0.0.1:3000 --runs 1 --only home-mobile,species-mobile,compare-mobile,migration-mobile --out "$RUNNER_TEMP/webpack-profile.json"
           mkdir -p "$RUNNER_TEMP/webpack-manifests"
-          cp .next/build-manifest.json "$RUNNER_TEMP/webpack-manifests/"
-          cp .next/app-build-manifest.json "$RUNNER_TEMP/webpack-manifests/"
-          cp .next/server/app-paths-manifest.json "$RUNNER_TEMP/webpack-manifests/"
+          for manifest in .next/build-manifest.json .next/app-build-manifest.json .next/server/app-paths-manifest.json; do
+            if [[ -f "$manifest" ]]; then
+              cp --parents "$manifest" "$RUNNER_TEMP/webpack-manifests/"
+            else
+              echo "Optional manifest not emitted by this build: $manifest"
+            fi
+          done
 
       - name: Compare measurements from the same runner
         shell: bash
