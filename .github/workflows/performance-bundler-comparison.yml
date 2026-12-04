@@ -11,9 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  # Keep the comparison queue separate: workflow_run events on failed/cancelled
-  # baselines must never evict a queued baseline from its shared performance queue.
-  group: human-origins-bundler-comparison-${{ github.ref }}
+  # Successful comparisons share the baseline queue. Failed/cancelled workflow_run
+  # events get a unique group, so their skipped jobs cannot evict a queued baseline.
+  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && format('human-origins-performance-skip-{0}', github.run_id) || format('human-origins-performance-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
