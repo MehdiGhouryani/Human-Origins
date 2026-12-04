@@ -43,11 +43,12 @@ const retiredClassParts=[
   ['trail','-explanation'],['unbounded-exclusion','-note'],['window','-explanation'],
 ]
 const retiredClasses=retiredClassParts.map(parts=>parts.join(''))
-const cssText=cssFiles.map(file=>file.lines.join('\\n')).join('\\n').replace(/\\/\\*[\\s\\S]*?\\*\\//g,' ')
+const cssText=cssFiles.map(file=>file.lines.join('\n')).join('\n').replace(/\/\*[\s\S]*?\*\//g,' ')
 
   it.each(retiredClasses)('removes retired non-graph class %s from app stylesheets',className=>{
-    const escaped=className.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')
-    expect(cssText).not.toMatch(new RegExp(`\\\\.${escaped}(?![\\\\w-])`))
+    const escaped=className.replace(/[.*+?^${}()|[\\]\\]/g,'\\    const escaped=className.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')
+    expect(cssText).not.toMatch(new RegExp(`\\\\.${escaped}(?![\\\\w-])`))')
+    expect(cssText).not.toMatch(new RegExp(`\\.${escaped}(?![\\w-])`))
   })
 
 })
