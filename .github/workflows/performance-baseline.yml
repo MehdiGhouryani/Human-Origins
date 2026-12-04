@@ -1,5 +1,9 @@
 name: Performance baseline
 
+concurrency:
+  group: human-origins-performance-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
   pull_request:

@@ -27,8 +27,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: performance-bundler-comparison-${{ github.ref }}
-  cancel-in-progress: true
+  group: human-origins-performance-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   compare:
