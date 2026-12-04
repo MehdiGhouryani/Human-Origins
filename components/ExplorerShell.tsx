@@ -15,11 +15,11 @@ import {useExplorerResearchData} from '../features/explorer/useResearchData'
 import type {ExplorerState} from '../features/explorer/state'
 
 const EvolutionGraph=dynamic(()=>import('./EvolutionGraph'),{loading:()=><div className="atlas-graph-loading" aria-hidden="true"/>})
-import TaxonNavigator from './TaxonNavigator'
-import TimeMilestones from './TimeMilestones'
+const TaxonNavigator=dynamic(()=>import('./TaxonNavigator'))
+const TimeMilestones=dynamic(()=>import('./TimeMilestones'))
 const SearchResultsPanel=dynamic(()=>import('./SearchResultsPanel'))
-import FamilyView from './FamilyView'
-import RelationshipLegend from './RelationshipLegend'
+const FamilyView=dynamic(()=>import('./FamilyView'))
+const RelationshipLegend=dynamic(()=>import('./RelationshipLegend'))
 const RelationshipTable=dynamic(()=>import('./RelationshipTable'))
 const Inspector=dynamic(()=>import('./Inspector'))
 const CompareMatrix=dynamic(()=>import('./CompareMatrix'))
