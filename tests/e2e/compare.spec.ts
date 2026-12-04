@@ -17,6 +17,27 @@ test('the comparison intro is concise and retains all scientific dimensions',asy
   await expect(intro).toHaveText('Compare up to 3 hominin taxa across cranial capacity, tool culture, locomotion, temporal overlap, and physical evidence.')
 })
 
+test('compare picker groups taxa using the existing catalogue groups',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/?mode=compare&cmp=sapiens,neanderthal,erectus')
+
+  const groups=page.locator('.compare-chip-group')
+  await expect(groups).toHaveCount(7)
+  await expect(groups.locator('.compare-chip-group-label > span')).toHaveText([
+    'Early hominins',
+    'Australopithecines',
+    'Paranthropus',
+    'Homo',
+    'Denisovans',
+    'Neanderthals',
+    'Modern humans',
+  ])
+  await expect(page.getByRole('group',{name:'Modern humans taxa'}).locator('.compare-chip.active .compare-chip-name')).toHaveText('H. sapiens')
+  await expect(page.getByRole('group',{name:'Neanderthals taxa'}).locator('.compare-chip.active .compare-chip-name')).toHaveText('Neanderthals')
+  await expect(page.getByRole('group',{name:'Homo taxa'}).locator('.compare-chip.active .compare-chip-name')).toHaveText('H. erectus')
+  await expect(page.locator('.compare-chip')).toHaveCount(17)
+})
+
 test('the comparison is shareable: a link selects the named taxa', async({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/?mode=compare&cmp=erectus,habilis')

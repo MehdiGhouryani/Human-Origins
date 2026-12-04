@@ -56,16 +56,34 @@ const ma=(value:number)=>value>=1?`${Math.round(value*10)/10} Ma`:`${Math.round(
  */
 export default function CompareMatrix({bootstrap,selectedIds,onChange}:{bootstrap:ExplorerBootstrap;selectedIds:readonly string[];onChange:(ids:string[])=>void}){
   const speciesList=useMemo(()=>bootstrap.species.filter(s=>!s.inferred),[bootstrap])
+  const groupedSpecies=useMemo(()=>{
+    const groups=new Map<string,ExplorerSpecies[]>()
+    for(const species of speciesList){
+      const members=groups.get(species.group)??[]
+      members.push(species)
+      groups.set(species.group,members)
+    }
+    const groupOrder=Object.keys(groupColors)
+    return [...groups.entries()].sort(([a],[b])=>{
+      const aOrder=groupOrder.indexOf(a),bOrder=groupOrder.indexOf(b)
+      if(aOrder<0&&bOrder<0) return a.localeCompare(b)
+      if(aOrder<0) return 1
+      if(bOrder<0) return -1
+      return aOrder-bOrder
+    })
+  },[speciesList])
   const selectedSpecies=useMemo(()=>selectedIds.map(id=>speciesList.find(s=>s.id===id)).filter((s):s is ExplorerSpecies=>Boolean(s)),[selectedIds,speciesList])
   const atLimit=selectedSpecies.length>=COMPARE_LIMIT
   const overlaps=useMemo(()=>pairOverlaps(selectedSpecies),[selectedSpecies])
   const pickerRef=useRef<HTMLDivElement>(null)
-  // On a phone the picker is one scrolling row: show the chosen taxa first instead of the greyed ones that follow them.
+  // On a phone the selected taxon's existing data group is brought into view, including its heading.
   useEffect(()=>{
     const row=pickerRef.current
     const chip=row?.querySelector<HTMLElement>('.compare-chip.active')
+    const group=chip?.closest<HTMLElement>('.compare-chip-group')
     if(!row||!chip||row.scrollWidth<=row.clientWidth) return
-    row.scrollLeft=Math.max(0,chip.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft-8)
+    const target=group??chip
+    row.scrollLeft=Math.max(0,target.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft-8)
   },[])
 
   const toggleSpecies=(id:string)=>{
@@ -88,23 +106,30 @@ export default function CompareMatrix({bootstrap,selectedIds,onChange}:{bootstra
     <div className="compare-selector-bar">
       <span className="selector-title">Select taxa to compare (max {COMPARE_LIMIT}):</span>
       <div className="compare-picker-chips" ref={pickerRef}>
-        {speciesList.map(s=>{
-          const isSelected=selectedIds.includes(s.id)
-          const blocked=!isSelected&&atLimit
-          const color=groupColors[s.group as keyof typeof groupColors]??'#28a9ff'
-          return <button
-            key={s.id}
-            type="button"
-            className={`compare-chip ${isSelected?'active':''} ${blocked?'is-limit':''}`}
-            aria-pressed={isSelected}
-            aria-disabled={blocked||undefined}
-            onClick={()=>toggleSpecies(s.id)}
-            style={{borderColor:isSelected?color:undefined}}
-          >
-            <span className="compare-chip-dot" style={{backgroundColor:color}}/>
-            <span className="compare-chip-name">{s.short}</span>
-            {isSelected&&<Check size={12} className="compare-chip-check"/>}
-          </button>
+        {groupedSpecies.map(([group,species])=>{
+          const color=groupColors[group as keyof typeof groupColors]??'#28a9ff'
+          return <div key={group} className="compare-chip-group" role="group" aria-label={`${group} taxa`}>
+            <div className="compare-chip-group-label"><span>{group}</span><small>{species.length}</small></div>
+            <div className="compare-chip-group-options">
+              {species.map(s=>{
+                const isSelected=selectedIds.includes(s.id)
+                const blocked=!isSelected&&atLimit
+                return <button
+                  key={s.id}
+                  type="button"
+                  className={`compare-chip ${isSelected?'active':''} ${blocked?'is-limit':''}`}
+                  aria-pressed={isSelected}
+                  aria-disabled={blocked||undefined}
+                  onClick={()=>toggleSpecies(s.id)}
+                  style={{borderColor:isSelected?color:undefined}}
+                >
+                  <span className="compare-chip-dot" style={{backgroundColor:color}}/>
+                  <span className="compare-chip-name">{s.short}</span>
+                  {isSelected&&<Check size={12} className="compare-chip-check"/>}
+                </button>
+              })}
+            </div>
+          </div>
         })}
       </div>
       <p className="compare-limit" role="status">{atLimit?`${COMPARE_LIMIT} taxa are selected. Remove one to add another.`:''}</p>

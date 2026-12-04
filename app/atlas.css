@@ -408,8 +408,10 @@ details[open] .rel-legend-preview{display:none}
 @media (max-width:639px){
   .compare-header p{display:none}
   .compare-header h1{font-size:26px}
-  .compare-picker-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-  .compare-picker-chips .compare-chip{flex:0 0 auto;scroll-snap-align:start}
+  .compare-picker-chips{flex-wrap:nowrap;overflow-x:auto;align-items:flex-start;gap:14px;padding-bottom:8px;scroll-snap-type:x proximity}
+  .compare-chip-group{flex:0 0 auto;scroll-snap-align:start}
+  .compare-chip-group-options{flex-wrap:nowrap}
+  .compare-picker-chips .compare-chip{flex:0 0 auto}
 }
 
 /* Responsive review R1 (touch widths): the taxon navigation buttons reach 44px. */
