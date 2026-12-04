@@ -41,6 +41,17 @@ test.describe('Evidence source progressive disclosure',()=>{
     const visibleControls=await page.evaluate(()=>{
       const selector='button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
       return [...document.querySelectorAll<HTMLElement>(selector)].filter(element=>{
+        if(element.getClientRects().length===0) return false
+        let ancestor:HTMLElement|null=element
+        while(ancestor){
+          const style=getComputedStyle(ancestor)
+          if(ancestor.hidden||style.display==='none'||style.visibility==='hidden'||style.visibility==='collapse') return false
+          if(ancestor instanceof HTMLDetailsElement&&!ancestor.open){
+            const summary=[...ancestor.children].find(child=>child.tagName==='SUMMARY')
+            if(!summary?.contains(element)) return false
+          }
+          ancestor=ancestor.parentElement
+        }
         const box=element.getBoundingClientRect()
         return box.width>0&&box.height>0&&box.left<innerWidth&&box.right>0&&box.top<innerHeight&&box.bottom>0
       }).length

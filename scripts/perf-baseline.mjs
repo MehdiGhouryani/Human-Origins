@@ -99,6 +99,17 @@ async function runOnce(browser, scenario) {
     const m = window.__perf || {}
     const sel = 'button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
     const visible = [...document.querySelectorAll(sel)].filter((e) => {
+      if (e.getClientRects().length === 0) return false
+      let ancestor = e
+      while (ancestor) {
+        const style = getComputedStyle(ancestor)
+        if (ancestor.hidden || style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse') return false
+        if (ancestor instanceof HTMLDetailsElement && !ancestor.open) {
+          const summary = [...ancestor.children].find(child => child.tagName === 'SUMMARY')
+          if (!summary?.contains(e)) return false
+        }
+        ancestor = ancestor.parentElement
+      }
       const r = e.getBoundingClientRect()
       return r.width > 0 && r.height > 0 && r.left < innerWidth && r.right > 0 && r.top < innerHeight && r.bottom > 0
     })
