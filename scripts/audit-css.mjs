@@ -25,7 +25,7 @@ const collectStylesheets=directory=>readdirSync(directory,{withFileTypes:true})
   })
 const STYLESHEETS=collectStylesheets(join(root,'app')).sort()
 const SOURCE_DIRS=['app','components','features','domain','presentation','infrastructure','content','tests','scripts','tools','migrations']
-const GRAPH_HINT=/^(graph|lineage|atlas-graph|rel-|family-|taxon-node|tree-)/
+const GRAPH_HINT=/^(graph|lineage|atlas-graph|rel-|family-|taxon-node|tree-|group-label$)/
 
 const walk=dir=>{
   const out=[]

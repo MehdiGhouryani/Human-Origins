@@ -25,10 +25,6 @@
   white-space: nowrap;
 }
 
-.globe-wrap svg {
-  touch-action: pan-y;
-}
-
 html,
 body {
   overflow-x: hidden;
@@ -48,8 +44,7 @@ body {
     padding: 8px 10px;
     font-size: 12px;
   }
-  .bookmark,
-  .globe-controls button {
+  .bookmark {
     min-width: 36px;
     min-height: 36px;
   }
@@ -93,17 +88,6 @@ body {
 .brand {
   color: inherit;
   text-decoration: none;
-}
-
-/* Bug: `.globe-wrap svg` also matched the lucide icons inside the globe UI and blew them up to full width. */
-
-.globe-wrap svg:not(.globe-map) {
-  width: auto;
-  height: auto;
-  min-height: 0;
-  cursor: inherit;
-  touch-action: auto;
-  display: inline-block;
 }
 
 /* Bug: first/last time-bar ticks were centred on the edges and overflowed the panel. */
@@ -161,9 +145,6 @@ body {
 }
 
 @media (hover:none) {
-  .route-card.active {
-    transform: none;
-  }
   .evidence-marker:hover {
     transform: none;
   }
@@ -300,92 +281,6 @@ body {
   }
   .evidence-strip {
     padding: 14px max(16px,env(safe-area-inset-left));
-  }
-  .globe-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px;
-    min-height: 0;
-  }
-  .globe-wrap>* {
-    position: static !important;
-    inset: auto !important;
-    width: auto;
-    max-width: none;
-    transform: none;
-  }
-  .globe-wrap .cinematic-bar {
-    order: 1;
-    flex-wrap: wrap;
-    margin: 0;
-  }
-  .globe-wrap .map-toolbar {
-    order: 2;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-    flex-wrap: nowrap;
-  }
-  .globe-wrap .map-toolbar::-webkit-scrollbar {
-    display: none;
-  }
-  .globe-wrap .map-toolbar button {
-    white-space: nowrap;
-    flex: 0 0 auto;
-    min-height: 32px;
-  }
-  .globe-wrap .map-filter-label {
-    min-width: max-content;
-  }
-  .globe-wrap .timelapse-badge {
-    order: 3;
-    align-self: flex-start;
-  }
-  .globe-wrap .globe-caption {
-    order: 3;
-  }
-  .globe-wrap>svg.globe-map {
-    order: 4;
-    min-height: 0;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 840/540;
-  }
-  .globe-wrap .globe-controls {
-    order: 5;
-    align-self: flex-end;
-    margin-top: -50px;
-    margin-right: 4px;
-    position: relative !important;
-    z-index: 2;
-  }
-  .globe-wrap .route-cards {
-    order: 6;
-    padding-bottom: 4px;
-    scroll-snap-type: x mandatory;
-  }
-  .globe-wrap .route-card {
-    scroll-snap-align: start;
-  }
-  .globe-wrap .route-detail {
-    order: 7;
-    display: block;
-    width: auto;
-  }
-  .globe-wrap .site-detail {
-    order: 7;
-    width: auto;
-  }
-  .globe-wrap .story-note {
-    order: 8;
-  }
-  .globe-wrap .map-info {
-    display: none;
-  }
-  .globe-wrap .globe-controls button {
-    width: 36px;
-    height: 36px;
   }
   .dossier-crumbs {
     flex-wrap: wrap;
@@ -525,8 +420,7 @@ body {
   .mode-tabs::-webkit-scrollbar {
     display: none;
   }
-  .mode-tabs button,
-  .mode-tab-link {
+  .mode-tabs button {
     flex: 0 0 auto;
     white-space: nowrap;
     padding: 7px 12px;
@@ -652,27 +546,6 @@ body {
     height: 44px;
     font-size: 14px;
   }
-  .globe-wrap {
-    padding: 8px;
-    border-radius: 12px;
-  }
-  .globe-wrap .cinematic-bar {
-    padding: 8px;
-    gap: 8px;
-  }
-  .globe-wrap .cinematic-bar .story-copy {
-    flex-basis: 100%;
-    order: 3;
-  }
-  .globe-wrap .story-progress {
-    flex: 1;
-  }
-  .globe-wrap .route-card {
-    min-width: min(72vw,230px);
-  }
-  .globe-wrap .globe-caption strong {
-    display: none;
-  }
   .evidence-strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -759,7 +632,7 @@ body {
     overflow: visible;
   }
 
-  /* Legibility floor: nothing that carries information renders below 11px on phones / tablets. */
+                                                                                                  
   .eyebrow,
   .view-kicker,
   .pill,
@@ -769,21 +642,16 @@ body {
   .claim-status,
   .journey-status,
   .journey-index,
-  .story-counter,
-  .story-note,
-  .map-filter-label,
-  .timelapse-badge,
   .site-source-missing,
   .ticks,
   .timeline-scale small,
   .evidence-strip small {
     font-size: 11px;
   }
-  .globe-wrap .map-toolbar button,
   .world {
     font-size: 12px;
   }
-  /* Same floor for the many 10px labels set by older layers (prefixed with .site to outrank them). */
+                                                                                                      
   .site .claim-status,
   .site .time-readout small,
   .site .species-visual figcaption span,
@@ -792,11 +660,6 @@ body {
   .site .media-provenance a,
   .site .evidence-chips span,
   .site .inspector-context b,
-  .site .story-copy span,
-  .site .timelapse-badge b,
-  .site .globe-caption,
-  .site .globe-caption strong,
-  .site .globe-caption div,
   .site .evidence-claim-top small,
   .site .evidence-claim-sources span,
   .site .evidence-integrity b,
@@ -812,41 +675,6 @@ body {
   .site .facts dd {
     font-size: 11px;
   }
-}
-
-/* Tree labels: the drawing is rendered at 960–980px for a 1120-unit viewBox on ≤1024px screens,
-   so SVG font sizes are scaled by ~0.86. Compensate so dates/ticks stay ≥11px on screen. */
-
-/* Globe: evidence markers keep a constant on-screen size (scaled in MigrationGlobe) — the invisible
-   hit circle gives them a ≥24px tap area. */
-.evidence-marker .marker-hit {
-  pointer-events: all;
-}
-
-.globe-wrap>svg.globe-map.compact {
-  aspect-ratio: 1;
-  max-width: 520px;
-  align-self: center;
-}
-
-.mode-tab-link {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  color: #9da8a6;
-  font-size: 13px;
-  padding: 8px 18px;
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  transition: all .2s ease;
-}
-
-.mode-tab-link:hover {
-  background: rgba(241,210,154,0.12);
-  border-color: #f1d29a;
-  color: #f1d29a;
 }
 
 @media (max-width:620px) {

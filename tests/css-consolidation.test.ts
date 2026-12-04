@@ -30,4 +30,24 @@ describe('CSS base-rule consolidation',()=>{
   ])('keeps one top-level base rule for %s',selector=>{
     expect(topLevelRuleCount(selector)).toBe(1)
   })
+
+const retiredClassParts=[
+  ['cinematic','-bar'],['detail-close','-btn'],['detail-kind','-pill'],
+  ['globe','-caption'],['globe','-controls'],['globe-empty','-state'],['globe','-stage'],['globe','-wrap'],
+  ['map-filter','-label'],['map','-info'],['map-info','-icon'],['map','-toolbar'],['marker','-hit'],
+  ['migration-context','-bar'],['migration-details','-area'],['mode-tab','-link'],['mode-toggle','-btn'],
+  ['route','-card'],['route','-cards'],['route-cards','-label'],['route-cards','-section'],['route','-detail'],
+  ['route-detail','-top'],['route-progress','-tag'],['site','-detail'],['site-detail','-top'],
+  ['site-kind','-badge'],['site-temporal','-badge'],['story','-copy'],['story','-counter'],['story','-note'],
+  ['story','-progress'],['temporal-mode','-header'],['temporal-mode','-switcher'],['timelapse','-badge'],
+  ['trail','-explanation'],['unbounded-exclusion','-note'],['window','-explanation'],
+]
+const retiredClasses=retiredClassParts.map(parts=>parts.join(''))
+const cssText=cssFiles.map(file=>file.lines.join('\\n')).join('\\n').replace(/\\/\\*[\\s\\S]*?\\*\\//g,' ')
+
+  it.each(retiredClasses)('removes retired non-graph class %s from app stylesheets',className=>{
+    const escaped=className.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')
+    expect(cssText).not.toMatch(new RegExp(`\\\\.${escaped}(?![\\\\w-])`))
+  })
+
 })
