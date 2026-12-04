@@ -1,0 +1,166 @@
+/* V15 — institutional 3D specimen layer */
+
+.specimen-archive-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 18px;
+  min-height: 240px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 68% 20%,rgba(190,147,77,.10),transparent 35%),linear-gradient(145deg,#081719,#061113 68%,#0c1b1d);
+}
+
+.archive-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(111,137,135,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(111,137,135,.05) 1px,transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(180deg,rgba(0,0,0,.95),transparent 88%);
+  pointer-events: none;
+}
+
+.archive-icon {
+  position: relative;
+  width: 49px;
+  height: 49px;
+  border: 1px solid #4b5d5c;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #d6b56d;
+  background: rgba(16,32,34,.74);
+  box-shadow: 0 14px 34px rgba(0,0,0,.22);
+}
+
+.specimen-archive-panel>strong {
+  position: relative;
+  font: 600 22px/1.05 var(--font-display);
+  color: #eee8dc;
+  margin-top: 14px;
+}
+
+.specimen-archive-panel>span {
+  position: relative;
+  display: block;
+  max-width: 280px;
+  color: #82908d;
+  font: 11px/1.45 var(--font-display);
+  margin-top: 6px;
+}
+
+.specimen-archive-panel>small {
+  position: relative;
+  color: #a79d81;
+  font-size:11px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  margin-top: 11px;
+}
+
+.archive-actions {
+  position: relative;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.viewer-btn,
+.record-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 16px;
+  padding: 7px 10px;
+  text-decoration: none;
+  font-size:11px;
+  letter-spacing: .04em;
+  transition: .2s;
+}
+
+.viewer-btn {
+  background: #d5b66f;
+  color: #071214;
+  border: 1px solid #d5b66f;
+}
+
+.viewer-btn:hover {
+  background: #ecd28f;
+}
+/* Phase 7.5: the dossier link reset (.dossier a, color: inherit !important) would otherwise give the button the light
+   body text on gold (1.6:1). This keeps the button's own dark text. */
+.dossier .viewer-btn {
+  color: #071214 !important;
+}
+
+.record-btn {
+  background: rgba(255,255,255,.02);
+  color: #d2d9d6;
+  border: 1px solid #34494b;
+}
+
+.record-btn:hover {
+  border-color: #8b6c3e;
+  color: #e4d3a5;
+}
+
+.metadata-badge {
+  display: inline-flex;
+  margin: 5px 0 9px;
+  padding: 4px 7px;
+  border: 1px solid #304446;
+  border-radius: 12px;
+  color: #8f9d99;
+  background: #0a181a;
+  font-size:11px;
+  letter-spacing: .05em;
+}
+
+.specimen-source-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 1px;
+}
+
+.specimen-source-row a,
+.specimen-source-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  color: #dfc27d;
+  text-decoration: none;
+  padding: 0;
+  font-size:11px;
+  cursor: pointer;
+}
+
+.specimen-source-row button {
+  color: #8da7a1;
+}
+
+.specimen-source-row a:hover,
+.specimen-source-row button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width:700px) {
+  .specimen-archive-panel {
+    min-height: 220px;
+  }
+  .archive-actions {
+    width: 100%;
+  }
+  .viewer-btn,
+  .record-btn {
+    flex: 1;
+    justify-content: center;
+    min-width: 140px;
+  }
+}
+

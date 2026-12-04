@@ -1,0 +1,214 @@
+/* V14 — specimen-level evidence layer */
+
+.specimen-gallery {
+  margin-top: 16px;
+  border-top: 1px solid #223436;
+  padding-top: 13px;
+}
+
+.specimen-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.specimen-head>div>span {
+  font-size:11px;
+  letter-spacing: .16em;
+  color: #7f8c89;
+}
+
+.specimen-head h3 {
+  font: 20px var(--font-display);
+  margin: 4px 0 0;
+  color: #eee8dc;
+}
+
+.specimen-head>b {
+  font-size:11px;
+  color: #d8bd80;
+  font-weight: 500;
+}
+
+.specimen-feature {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 12px;
+  margin-top: 11px;
+}
+
+.specimen-image {
+  position: relative;
+  min-height: 190px;
+  border: 1px solid #263c3e;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #071416;
+}
+
+.specimen-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+}
+
+.specimen-image small {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 7px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: rgba(3,10,11,.72);
+  color: #c9cec8;
+  font-size:11px;
+  line-height: 1.3;
+}
+
+.specimen-detail {
+  padding: 4px 1px;
+}
+
+.specimen-kind {
+  display: inline-block;
+  font-size:11px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: #d8b86e;
+  border: 1px solid #4a3f2c;
+  border-radius: 10px;
+  padding: 4px 7px;
+}
+
+.specimen-detail h4 {
+  font: 22px var(--font-display);
+  color: #eee8dc;
+  margin: 8px 0 3px;
+}
+
+.specimen-site {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #879692;
+  font-size:11px;
+  margin: 0 0 10px;
+}
+
+.specimen-detail>p:not(.specimen-site) {
+  font: 11px/1.45 var(--font-display);
+  color: #a4b0ad;
+  margin: 0;
+}
+
+.specimen-meta {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.specimen-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #82918d;
+  font-size:11px;
+}
+
+.specimen-detail>a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #dfc27d;
+  text-decoration: none;
+  font-size:11px;
+}
+
+.specimen-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.specimen-list button {
+  position: relative;
+  text-align: left;
+  border: 1px solid #1d3235;
+  background: #081719;
+  color: #d9dfdc;
+  border-radius: 8px;
+  padding: 8px 52px 8px 9px;
+  cursor: pointer;
+}
+
+.specimen-list button.active {
+  border-color: #8b6c3c;
+  background: #0b1b1d;
+}
+
+.specimen-list button span {
+  display: block;
+  font: 13px var(--font-display);
+}
+
+.specimen-list button small {
+  display: block;
+  color: #778783;
+  font-size:11px;
+  margin-top: 2px;
+}
+
+.specimen-list button i {
+  position: absolute;
+  right: 8px;
+  top: 9px;
+  font-style: normal;
+  font-size:11px;
+  color: #9c8d6c;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.specimen-note {
+  font-size:11px !important;
+  line-height: 1.4 !important;
+  color: #8fa19d !important;
+  margin: 10px 0 0 !important;
+}
+
+.specimen-empty {
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px dashed #263a3c;
+  border-radius: 10px;
+  color: #74817e;
+}
+
+.specimen-empty strong {
+  display: block;
+  color: #c8cfcb;
+  font-size:11px;
+  margin: 7px 0;
+}
+
+.specimen-empty p {
+  font-size:11px;
+  line-height: 1.5;
+  margin: 0;
+  color: #697875;
+}
+
+@media (max-width:700px) {
+  .specimen-feature {
+    grid-template-columns: 1fr;
+  }
+  .specimen-image {
+    min-height: 180px;
+  }
+  .specimen-image img {
+    min-height: 180px;
+  }
+}
+
