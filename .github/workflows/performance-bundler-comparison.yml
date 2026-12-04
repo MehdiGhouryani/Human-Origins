@@ -11,7 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: human-origins-performance-${{ github.ref }}
+  # Keep the comparison queue separate: workflow_run events on failed/cancelled
+  # baselines must never evict a queued baseline from its shared performance queue.
+  group: human-origins-bundler-comparison-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
