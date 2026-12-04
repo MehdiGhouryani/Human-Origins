@@ -41,6 +41,21 @@ for(const width of NARROW){
   })
 }
 
+test('mobile defers mounting the inspector until a species is selected',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/')
+  await expect(page.locator('.inspector')).toHaveCount(0)
+
+  const chip=page.locator('.taxon-chip[data-taxon="sapiens"]')
+  await chip.click()
+  await expect(page.locator('.inspector')).toBeVisible()
+  await expect(page.getByRole('heading',{level:2,name:'Homo sapiens'})).toBeFocused()
+
+  await page.locator('.inspector-close-btn').click()
+  await expect(page.locator('.inspector')).toHaveCount(0)
+  await expect(chip).toBeFocused()
+})
+
 test('the profile keeps its place while the species changes (no remount, no blank)', async({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/')

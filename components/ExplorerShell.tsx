@@ -1,6 +1,6 @@
 'use client'
 
-import {useCallback,useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from 'react'
+import {useCallback,useEffect,useMemo,useRef,useState,useSyncExternalStore,type KeyboardEvent as ReactKeyboardEvent} from 'react'
 import dynamic from 'next/dynamic'
 import {ChevronRight,Clock3,Globe2,GitBranch,GitCompare,Pause,Play} from 'lucide-react'
 import {getExplorerSourceById,getExplorerClaimsForTaxon} from '../features/explorer/selectors'
@@ -26,8 +26,18 @@ const CompareMatrix=dynamic(()=>import('./CompareMatrix'))
 const MigrationGlobe=dynamic(()=>import('./MigrationGlobe'))
 const SpeciesJourney=dynamic(()=>import('./SpeciesJourney'))
 
+const INSPECTOR_WIDE_QUERY='(min-width: 1024px)'
+function subscribeInspectorViewport(onChange:()=>void){
+  const media=window.matchMedia(INSPECTOR_WIDE_QUERY)
+  media.addEventListener('change',onChange)
+  return ()=>media.removeEventListener('change',onChange)
+}
+const getInspectorViewport=()=>window.matchMedia(INSPECTOR_WIDE_QUERY).matches
+const getServerInspectorViewport=()=>false
+
 export default function ExplorerShell({bootstrap,initialState}:{bootstrap:ExplorerBootstrap;initialState?:Partial<ExplorerState>}){
   const {bootstrap:immutableBootstrap,state,setState,current,age,explorerSpecies,setMode,setSelected,setCompare}=useExplorerController(bootstrap,initialState)
+  const inspectorWide=useSyncExternalStore(subscribeInspectorViewport,getInspectorViewport,getServerInspectorViewport)
   // On narrow screens the profile is a bottom sheet; on wide screens it is always shown and this flag is unused.
   const [sheetOpen,setSheetOpen]=useState(false)
   const [relationshipTableOpen,setRelationshipTableOpen]=useState(false)
@@ -141,7 +151,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
         </>}
       </section>
 
-      <Inspector bootstrap={immutableBootstrap} species={current} bookmarked={bookmarks.has(current.id)} onToggleBookmark={()=>bookmarks.toggle(current.id)} open={sheetOpen} onClose={closeSheet} onRevealSite={(id)=>setState(prev=>({...prev,focusSite:id,mode:'migration',journey:false}))}/>
+      {(inspectorWide||sheetOpen)&&<Inspector bootstrap={immutableBootstrap} species={current} bookmarked={bookmarks.has(current.id)} onToggleBookmark={()=>bookmarks.toggle(current.id)} open={sheetOpen} onClose={closeSheet} onRevealSite={(id)=>setState(prev=>({...prev,focusSite:id,mode:'migration',journey:false}))}/>} 
     </main>}
 
     <footer id="about" className="evidence-strip"><div><b>◉</b><strong>Fossil Record</strong></div><div><b>〽</b><strong>Genetic Evidence</strong></div><div><b>◈</b><strong>Archaeology</strong></div><div><b>▤</b><strong>Geology & Dating</strong></div><em>Evidence · interpretation · provenance</em></footer>
