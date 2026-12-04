@@ -61,4 +61,8 @@ describe('CSS base-rule consolidation',()=>{
   it.each(retiredClasses)('removes retired non-graph class %s from app stylesheets',className=>{
     expect(cssText).not.toMatch(new RegExp(`\\.${className}(?![\\w-])`))
   })
+
+  it('retains the graph-frozen group label selector',()=>{
+    expect(cssText).toMatch(/\.group-label(?![\w-])/)
+  })
 })
