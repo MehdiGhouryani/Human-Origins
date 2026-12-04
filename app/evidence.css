@@ -89,3 +89,30 @@
   }
 }
 
+/* Evidence mode keeps the primary time slider visible and tucks secondary jump buttons away. */
+
+.evidence-time-landmarks {
+  margin: var(--sp-2) 0 var(--sp-3);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--border);
+}
+.evidence-time-landmarks > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 2px 0;
+  color: var(--text-soft);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+  user-select: none;
+}
+.evidence-time-landmarks > summary:hover {
+  color: var(--accent);
+}
+.evidence-time-landmarks > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.evidence-time-landmarks[open] > summary {
+  color: var(--text-strong);
+}

@@ -149,7 +149,9 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
           <div className="scrubber"><div className="ticks" aria-hidden="true">{TIME_AXIS_ANCHORS_MA.map(anchor=><span key={anchor} style={{left:`${ageMaToSlider(anchor)}%`}}>{formatAxisAnchor(anchor)}</span>)}</div><input aria-label="Time travel" aria-valuetext={formatAgeMa(age)} type="range" min="0" max="100" step="0.1" value={state.time} onChange={e=>setState(prev=>({...prev,time:+e.target.value}))}/></div>
           {(state.journey||state.mode!=='migration')&&<button type="button" className="world" onClick={()=>setMode('migration')}><Globe2 size={15}/> View World at This Time</button>}
         </div>
-        <TimeMilestones species={explorerSpecies} selected={current} onJump={jumpToAge}/>
+        {state.mode==='evidence'
+          ?<details className="evidence-time-landmarks"><summary>Time landmarks</summary><TimeMilestones species={explorerSpecies} selected={current} onJump={jumpToAge}/></details>
+          :<TimeMilestones species={explorerSpecies} selected={current} onJump={jumpToAge}/>
         </>}
       </section>
 

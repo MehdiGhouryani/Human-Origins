@@ -25,4 +25,30 @@ test.describe('Evidence source progressive disclosure',()=>{
     await expect(additionalSource).toHaveAttribute('target','_blank')
     await expect(additionalSource).toHaveAttribute('rel','noreferrer')
   })
+  test('Evidence keeps the primary time slider and discloses secondary time landmarks',async({page})=>{
+    if(test.info().project.name!=='desktop') test.skip()
+    await page.setViewportSize({width:1440,height:900})
+    await page.goto('/?mode=evidence',{waitUntil:'networkidle'})
+
+    await expect(page.getByRole('slider',{name:'Time travel'})).toBeVisible()
+    const landmarks=page.locator('.evidence-time-landmarks')
+    await expect(landmarks).toBeVisible()
+    await expect(landmarks.locator('summary')).toHaveText('Time landmarks')
+    const jumps=landmarks.locator('.time-milestone')
+    await expect(jumps).not.toHaveCount(0)
+    await expect(jumps.first()).toBeHidden()
+
+    const visibleControls=await page.evaluate(()=>{
+      const selector='button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
+      return [...document.querySelectorAll<HTMLElement>(selector)].filter(element=>{
+        const box=element.getBoundingClientRect()
+        return box.width>0&&box.height>0&&box.left<innerWidth&&box.right>0&&box.top<innerHeight&&box.bottom>0
+      }).length
+    })
+    expect(visibleControls,'Evidence controls above the fold').toBeLessThanOrEqual(25)
+
+    await landmarks.locator('summary').click()
+    await expect(jumps.first()).toBeVisible()
+  })
+
 })
