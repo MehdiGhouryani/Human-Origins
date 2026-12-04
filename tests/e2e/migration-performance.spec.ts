@@ -52,6 +52,17 @@ test.describe('migration map detail loading',()=>{
     await page.setViewportSize({width:390,height:844})
     await page.goto('/?mode=migration',{waitUntil:'networkidle'})
 
+    const controls=page.getByRole('button',{name:'Map controls',exact:true})
+    await expect(controls).toBeVisible()
+    await expect(page.getByRole('button',{name:'Zoom in',exact:true})).toBeHidden()
+    await expect(page.getByRole('button',{name:'Layers',exact:true})).toBeHidden()
+    await expect(page.locator('.atlas-pips')).toBeHidden()
+    await expect(page.getByRole('slider',{name:'Story timeline'})).toBeVisible()
+
+    await controls.click()
+    await expect(page.getByRole('button',{name:'Zoom in',exact:true})).toBeVisible()
+    await expect(page.getByRole('button',{name:'Reset view',exact:true})).toBeVisible()
+    await expect(page.getByRole('button',{name:'Layers',exact:true})).toBeVisible()
     await page.getByRole('button',{name:'Layers',exact:true}).click()
     const layers=page.getByRole('dialog',{name:'Layers'})
     await expect(layers).toBeVisible()

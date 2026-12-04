@@ -1,7 +1,7 @@
 'use client'
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react'
 import {geoPath,type GeoPermissibleObjects} from 'd3-geo'
-import {Info,Layers3,List,Map as FlatMapIcon,Globe2,Minus,Plus,RotateCcw,ChevronUp} from 'lucide-react'
+import {Info,Layers3,List,Map as FlatMapIcon,Globe2,Minus,Plus,RotateCcw,ChevronUp,SlidersHorizontal} from 'lucide-react'
 import {getExplorerEvidenceSites,getExplorerSourceById,getExplorerSpeciesById} from '../features/explorer/selectors'
 import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
 import type {ExplorerResearchData} from '../features/explorer/research-data'
@@ -414,18 +414,22 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
         <div className="atlas-scene-chip"><span className="atlas-kicker">SCENE {sceneIndex+1} / {SCENE_COUNT}</span><strong>{scene.title}</strong></div>
         {!compact&&<label className="atlas-species"><span>Species</span>
           <select value={selected} onChange={event=>onSelectSpecies(event.target.value)} aria-label="Highlight species">{speciesOptions.map(option=><option key={option.id} value={option.id}>{option.label}</option>)}</select></label>}
-        <div className="atlas-tools" role="toolbar" aria-label="Map panels">
-          <button type="button" onClick={()=>togglePanel('layers')} className={`atlas-icon-btn${panel==='layers'?' on':''}`} aria-label="Layers" aria-expanded={panel==='layers'}><Layers3 size={18} aria-hidden="true"/></button>
-          <button type="button" onClick={()=>togglePanel('sites')} className={`atlas-icon-btn${panel==='sites'?' on':''}`} aria-label="Sites list" aria-expanded={panel==='sites'}><List size={18} aria-hidden="true"/></button>
-          <button type="button" onClick={()=>togglePanel('about')} className={`atlas-icon-btn${panel==='about'?' on':''}`} aria-label="About this map" aria-expanded={panel==='about'}><Info size={18} aria-hidden="true"/></button>
-        </div>
-      </div>
-
-      <div className="atlas-zoom" data-no-drag role="group" aria-label="Map view">
-        <button type="button" onClick={()=>zoomBy(1.5)} className="atlas-icon-btn" aria-label="Zoom in"><Plus size={18} aria-hidden="true"/></button>
-        <button type="button" onClick={()=>zoomBy(1/1.5)} className="atlas-icon-btn" aria-label="Zoom out"><Minus size={18} aria-hidden="true"/></button>
-        <button type="button" onClick={resetView} className="atlas-icon-btn" aria-label="Reset view"><RotateCcw size={17} aria-hidden="true"/></button>
-        <button type="button" onClick={()=>setProjectionKind(kind=>kind==='globe'?'flat':'globe')} className="atlas-icon-btn" aria-label={projectionKind==='globe'?'Switch to flat map':'Switch to globe'}>{projectionKind==='globe'?<FlatMapIcon size={17} aria-hidden="true"/>:<Globe2 size={17} aria-hidden="true"/>}</button>
+        <details className="atlas-controls-group" data-no-drag>
+          <summary className="atlas-controls-toggle" aria-label="Map controls" title="Map controls"><SlidersHorizontal size={18} aria-hidden="true"/><ChevronUp size={14} aria-hidden="true"/></summary>
+          <div className="atlas-controls-content">
+            <div className="atlas-tools" role="toolbar" aria-label="Map panels">
+              <button type="button" onClick={()=>togglePanel('layers')} className={`atlas-icon-btn${panel==='layers'?' on':''}`} aria-label="Layers" aria-expanded={panel==='layers'}><Layers3 size={18} aria-hidden="true"/></button>
+              <button type="button" onClick={()=>togglePanel('sites')} className={`atlas-icon-btn${panel==='sites'?' on':''}`} aria-label="Sites list" aria-expanded={panel==='sites'}><List size={18} aria-hidden="true"/></button>
+              <button type="button" onClick={()=>togglePanel('about')} className={`atlas-icon-btn${panel==='about'?' on':''}`} aria-label="About this map" aria-expanded={panel==='about'}><Info size={18} aria-hidden="true"/></button>
+            </div>
+            <div className="atlas-zoom" data-no-drag role="group" aria-label="Map view">
+              <button type="button" onClick={()=>zoomBy(1.5)} className="atlas-icon-btn" aria-label="Zoom in"><Plus size={18} aria-hidden="true"/></button>
+              <button type="button" onClick={()=>zoomBy(1/1.5)} className="atlas-icon-btn" aria-label="Zoom out"><Minus size={18} aria-hidden="true"/></button>
+              <button type="button" onClick={resetView} className="atlas-icon-btn" aria-label="Reset view"><RotateCcw size={17} aria-hidden="true"/></button>
+              <button type="button" onClick={()=>setProjectionKind(kind=>kind==='globe'?'flat':'globe')} className="atlas-icon-btn" aria-label={projectionKind==='globe'?'Switch to flat map':'Switch to globe'}>{projectionKind==='globe'?<FlatMapIcon size={17} aria-hidden="true"/>:<Globe2 size={17} aria-hidden="true"/>}</button>
+            </div>
+          </div>
+        </details>
       </div>
 
       {panel&&<div className="atlas-panel-slot" data-no-drag>

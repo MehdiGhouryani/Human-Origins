@@ -32,7 +32,11 @@ body:has(.migration-view.atlas) .hero{display:none}
 .atlas-species{display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;height:44px;border-radius:14px;color:var(--muted);font:600 11px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
 .atlas-species select{background:transparent;color:var(--ink);border:0;font:600 14px/1 var(--font-ui);padding:8px 4px;max-width:190px;cursor:pointer;text-transform:none;letter-spacing:0}
 .atlas-species select option{background:#071214;color:var(--ink)}
-.atlas-tools{margin-left:auto;display:flex;gap:4px;padding:3px;border-radius:14px}
+.atlas-controls-group{display:flex;flex:none;margin-left:auto}
+.atlas-controls-toggle{display:none;list-style:none}
+.atlas-controls-toggle::-webkit-details-marker{display:none}
+.atlas-controls-content{display:contents}
+.atlas-tools{display:flex;gap:4px;padding:3px;border-radius:14px}
 .atlas-tools .atlas-icon-btn{border:0;background:transparent}
 .atlas-zoom{position:absolute;right:12px;top:50%;transform:translateY(-44%);display:flex;flex-direction:column;gap:2px;padding:3px;border-radius:14px;z-index:4}
 .atlas-zoom .atlas-icon-btn{border:0;background:transparent}
@@ -119,8 +123,15 @@ body:has(.migration-view.atlas) .hero{display:none}
   .atlas-stage .atlas-species{display:none}
   .atlas-stage .atlas-scene-chip{max-width:none;flex:1;min-width:0;min-height:42px;padding:7px 12px}
   .atlas-stage .atlas-scene-chip strong{font-size:16px}
-  .atlas-stage .atlas-zoom{right:8px;top:calc(62px + (100% - 62px - 150px)/2);transform:translateY(-50%)}
-  .atlas-stage .atlas-zoom .atlas-icon-btn{width:38px;height:38px}
+  .atlas-stage .atlas-controls-group{position:relative;margin-left:auto;z-index:7}
+  .atlas-stage .atlas-controls-toggle{display:flex;align-items:center;justify-content:center;gap:4px;width:42px;height:42px;padding:0;border:1px solid var(--glass-line);border-radius:12px;background:var(--glass);color:var(--ink);cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .atlas-stage .atlas-controls-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .atlas-stage .atlas-controls-group[open] .atlas-controls-toggle{color:var(--gold);border-color:rgba(232,189,112,.5)}
+  .atlas-stage .atlas-controls-content{position:absolute;top:calc(100% + 7px);right:0;display:grid;gap:6px;min-width:156px;padding:7px;border:1px solid var(--glass-line);border-radius:14px;background:rgba(5,13,15,.96);box-shadow:0 12px 32px rgba(0,0,0,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .atlas-stage .atlas-controls-content .atlas-tools{margin:0;justify-content:center;background:transparent;border:0;padding:0}
+  .atlas-stage .atlas-controls-content .atlas-zoom{position:static;top:auto;right:auto;transform:none;display:grid;grid-template-columns:repeat(4,38px);gap:2px;padding:0;background:transparent;border:0;box-shadow:none}
+  .atlas-stage .atlas-controls-content .atlas-zoom .atlas-icon-btn{width:38px;height:38px}
+  .atlas-stage .atlas-pips{display:none}
   .atlas-stage .atlas-bottom{left:8px;right:8px;bottom:8px}
   .atlas-stage .atlas-card-wrap{width:100%}
   .atlas-stage .atlas-card{max-height:min(34vh,230px)}
