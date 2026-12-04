@@ -27,7 +27,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: performance-bundler-comparison-\${{ github.ref }}
+  group: performance-bundler-comparison-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -213,14 +213,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bundler-comparison-\${{ github.sha }}
+          name: bundler-comparison-${{ github.sha }}
           path: |
-            \${{ runner.temp }}/turbopack-baseline.json
-            \${{ runner.temp }}/turbopack-profile.json
-            \${{ runner.temp }}/turbopack-manifests/
-            \${{ runner.temp }}/webpack-baseline.json
-            \${{ runner.temp }}/webpack-profile.json
-            \${{ runner.temp }}/webpack-manifests/
-            \${{ runner.temp }}/bundler-comparison.json
+            ${{ runner.temp }}/turbopack-baseline.json
+            ${{ runner.temp }}/turbopack-profile.json
+            ${{ runner.temp }}/turbopack-manifests/
+            ${{ runner.temp }}/webpack-baseline.json
+            ${{ runner.temp }}/webpack-profile.json
+            ${{ runner.temp }}/webpack-manifests/
+            ${{ runner.temp }}/bundler-comparison.json
           if-no-files-found: warn
           retention-days: 30
