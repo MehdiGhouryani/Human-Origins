@@ -5,7 +5,7 @@ import {useExplorerResearchData} from '../features/explorer/useResearchData'
 import Link from 'next/link'
 import {evidenceClassLabel} from '../domain/media-slots'
 import {Bookmark,ChevronRight,ExternalLink,Image as ImageIcon,X,ArrowRight,MapPin,GitBranch} from 'lucide-react'
-import {motion} from 'motion/react'
+import {MotionConfig,motion} from 'motion/react'
 import MediaImage from './MediaImage'
 import type {ExplorerSpecies as Species} from '../features/explorer/types'
 const EvidenceGraph=dynamic(()=>import('./EvidenceGraph'))
@@ -83,16 +83,16 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
   const hasAuthoredDisclaimer=Boolean(m?.note&&/not a fossil photograph/i.test(m.note))
 
   // The record has no portrait: the profile still offers the way to the species page.
-  if(!m) return <aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
+  if(!m) return <MotionConfig reducedMotion="user"><aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
     <div className="inspector-body">
       {closeButton}
       <h2 id="inspector-heading" tabIndex={-1}>{species.name}</h2>
       <p>{species.description}</p>
       <Link className="cta primary-cta" href={profileHref}><span><ArrowRight size={14}/> Explore full species profile</span><ChevronRight size={15}/></Link>
     </div>
-  </aside>
+  </aside></MotionConfig>
 
-  return <aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
+  return <MotionConfig reducedMotion="user"><aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
     <div className="inspector-top-actions">
       {closeButton}
       <button type="button" className="bookmark" aria-label={bookmarked?`Remove bookmark for ${species.name}`:`Bookmark ${species.name}`} aria-pressed={bookmarked} onClick={toggle}><Bookmark size={15} fill={bookmarked?'currentColor':'none'}/></button>
@@ -145,5 +145,5 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
         {coexisting.length>0&&<div className="inspector-context"><div><b>Overlaps in time with</b><span>{coexisting.map(item=>item.short).join(' · ')}</span></div></div>}
       </div>
     </motion.div>
-  </aside>
+  </aside></MotionConfig>
 }

@@ -2,7 +2,6 @@
 
 import {useCallback,useEffect,useMemo,useRef,useState,type KeyboardEvent as ReactKeyboardEvent} from 'react'
 import dynamic from 'next/dynamic'
-import {MotionConfig} from 'motion/react'
 import {ChevronRight,Clock3,Globe2,GitBranch,GitCompare,Pause,Play} from 'lucide-react'
 import {getExplorerSourceById,getExplorerClaimsForTaxon} from '../features/explorer/selectors'
 import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
@@ -22,7 +21,7 @@ const SearchResultsPanel=dynamic(()=>import('./SearchResultsPanel'))
 import FamilyView from './FamilyView'
 import RelationshipLegend from './RelationshipLegend'
 const RelationshipTable=dynamic(()=>import('./RelationshipTable'))
-import Inspector from './Inspector'
+const Inspector=dynamic(()=>import('./Inspector'))
 const CompareMatrix=dynamic(()=>import('./CompareMatrix'))
 const MigrationGlobe=dynamic(()=>import('./MigrationGlobe'))
 const SpeciesJourney=dynamic(()=>import('./SpeciesJourney'))
@@ -106,7 +105,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
     {modeTabs.map((tab,index)=><button key={tab.id} ref={registerTab(index)} type="button" role="tab" id={`mode-tab-${tab.id}`} aria-selected={tab.selected} aria-controls="explorer-stage" tabIndex={tab.selected||(!anyTabSelected&&index===0)?0:-1} className={tab.selected?'selected':''} onClick={tabClick(index)} onKeyDown={tabKey(index)}><tab.icon size={14}/> {tab.label}</button>)}
   </div>
 
-  return <MotionConfig reducedMotion="user"><>
+  return <>
 
 
     {!state.journey&&state.mode==='compare'?<div className="compare-stage">{modeTabBar}<div id="explorer-stage"><CompareMatrix bootstrap={immutableBootstrap} selectedIds={state.compare} onChange={setCompare}/></div></div>:<main className={`workspace with-inspector${sheetOpen?' sheet-open':''}`}>
@@ -143,5 +142,5 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
 
     <footer id="about" className="evidence-strip"><div><b>◉</b><strong>Fossil Record</strong></div><div><b>〽</b><strong>Genetic Evidence</strong></div><div><b>◈</b><strong>Archaeology</strong></div><div><b>▤</b><strong>Geology & Dating</strong></div><em>Evidence · interpretation · provenance</em></footer>
 
-  </></MotionConfig>
+  </>
 }
