@@ -45,6 +45,8 @@ export function useExplorerController(bootstrap:ExplorerBootstrap,initialState:P
   const lastSearchRef=useRef<string|null>(null)
   // Species of the last history entry created here: a species change adds an entry, a time change does not.
   const lastPushedIdRef=useRef(state.selectedId)
+  // A capture-phase link flush must cancel the timeout it is replacing, or that stale callback can undo the navigation.
+  const pendingWriteRef=useRef<number|null>(null)
 
   // Every change made on the page goes through `commit`, so the URL is known to need writing.
   const commit=useCallback((update:Update)=>{dirtyRef.current=true;setState(update)},[])
@@ -64,6 +66,11 @@ export function useExplorerController(bootstrap:ExplorerBootstrap,initialState:P
   },[urlSearch])
 
   const writeUrl=useCallback(()=>{
+    // Any manual flush (especially the capture-phase link handler) supersedes a scheduled write.
+    if(pendingWriteRef.current!==null){
+      window.clearTimeout(pendingWriteRef.current)
+      pendingWriteRef.current=null
+    }
     // A navigation (a link, Back or Forward) that happened after our last write wins over a pending write: the pending
     // write carries the state from before that navigation, and writing it would undo the navigation (race found in use).
     const actual=window.location.search.replace(/^\?/,'')
@@ -92,8 +99,15 @@ export function useExplorerController(bootstrap:ExplorerBootstrap,initialState:P
   useEffect(()=>{
     if(state.playing||!dirtyRef.current) return
     if(state.selectedId!==lastPushedIdRef.current){writeUrl();return}
-    const id=window.setTimeout(writeUrl,120)
-    return ()=>window.clearTimeout(id)
+    const id=window.setTimeout(()=>{
+      if(pendingWriteRef.current===id) pendingWriteRef.current=null
+      writeUrl()
+    },120)
+    pendingWriteRef.current=id
+    return ()=>{
+      window.clearTimeout(id)
+      if(pendingWriteRef.current===id) pendingWriteRef.current=null
+    }
   },[state.selectedId,state.mode,state.focusSite,state.journey,state.time,state.query,compareKey,state.playing,state.temporalMode,writeUrl])
 
   // A link click starts a navigation. Anything still pending is written first, so the navigation never races a late
