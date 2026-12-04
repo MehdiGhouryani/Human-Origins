@@ -58,6 +58,14 @@ test.describe('migration map detail loading',()=>{
     await expect(page.getByRole('button',{name:'Layers',exact:true})).toBeHidden()
     await expect(page.locator('.atlas-pips')).toBeHidden()
     await expect(page.getByRole('slider',{name:'Story timeline'})).toBeVisible()
+    const visibleControls=await page.evaluate(()=>{
+      const selector='button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
+      return [...document.querySelectorAll<HTMLElement>(selector)].filter(element=>{
+        const box=element.getBoundingClientRect()
+        return box.width>0&&box.height>0&&box.top<innerHeight&&box.bottom>0
+      }).length
+    })
+    expect(visibleControls,'mobile Migration controls above the fold').toBeLessThanOrEqual(20)
 
     await controls.click()
     await expect(page.getByRole('button',{name:'Zoom in',exact:true})).toBeVisible()
