@@ -11,7 +11,21 @@ const collectCss=(directory:string):string[]=>readdirSync(directory,{withFileTyp
     return entry.isFile()&&entry.name.endsWith('.css')?[full]:[]
   })
 const cssFiles=collectCss(join(root,'app')).map(path=>({path:relative(root,path).split(sep).join('/'),text:readFileSync(path,'utf8')}))
-const topLevelRuleCount=(selector:string)=>cssFiles.reduce((count,file)=>count+file.text.split('\n').filter(line=>line===`${selector} {`).length,0)
+const topLevelRuleCount=(selector:string)=>cssFiles.reduce((count,file)=>{
+  let atRuleDepth=0
+  const stack:boolean[]=[]
+  for(const rawLine of file.text.split('\n')){
+    const line=rawLine.trim()
+    if(line.endsWith('{')){
+      const isAtRule=line.startsWith('@')
+      if(!isAtRule&&atRuleDepth===0&&line===`${selector} {`) count++
+      stack.push(isAtRule)
+      if(isAtRule) atRuleDepth++
+    }else if(line==='}')
+      if(stack.pop()) atRuleDepth--
+  }
+  return count
+},0)
 const cssText=cssFiles.map(file=>file.text).join('\n').replace(/\/\*[\s\S]*?\*\//g,' ')
 
 describe('CSS base-rule consolidation',()=>{
