@@ -1,7 +1,7 @@
 'use client'
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react'
 import {geoPath,type GeoPermissibleObjects} from 'd3-geo'
-import {Info,Layers3,List,Map as FlatMapIcon,Globe2,Minus,Plus,RotateCcw,ChevronUp,SlidersHorizontal} from 'lucide-react'
+import {Info,Layers3,List,Map as FlatMapIcon,Globe2,Minus,Plus,RotateCcw,ChevronUp,ChevronDown,SlidersHorizontal} from 'lucide-react'
 import {getExplorerEvidenceSites,getExplorerSourceById,getExplorerSpeciesById} from '../features/explorer/selectors'
 import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
 import type {ExplorerResearchData} from '../features/explorer/research-data'
@@ -423,7 +423,7 @@ export default function MigrationGlobe({bootstrap,researchData,time,selected,spe
         {!compact&&<label className="atlas-species"><span>Species</span>
           <select value={selected} onChange={event=>onSelectSpecies(event.target.value)} aria-label="Highlight species">{speciesOptions.map(option=><option key={option.id} value={option.id}>{option.label}</option>)}</select></label>}
         <div className="atlas-controls-group" data-open={controlsOpen} data-no-drag>
-          <button ref={controlsToggleRef} type="button" className="atlas-controls-toggle" aria-label="Map controls" title="Map controls" aria-controls="atlas-map-controls" aria-expanded={controlsOpen} onClick={()=>setControlsOpen(open=>!open)}><SlidersHorizontal size={18} aria-hidden="true"/><ChevronUp size={14} aria-hidden="true"/></button>
+          <button ref={controlsToggleRef} type="button" className="atlas-controls-toggle" aria-label="Map controls" title="Map controls" aria-controls="atlas-map-controls" aria-expanded={controlsOpen} onClick={()=>setControlsOpen(open=>!open)}><SlidersHorizontal size={18} aria-hidden="true"/>{controlsOpen?<ChevronUp size={14} aria-hidden="true"/>:<ChevronDown size={14} aria-hidden="true"/>}</button>
           <div id="atlas-map-controls" className="atlas-controls-content">
             <div className="atlas-tools" role="toolbar" aria-label="Map panels">
               <button type="button" onClick={()=>togglePanel('layers')} className={`atlas-icon-btn${panel==='layers'?' on':''}`} aria-label="Layers" aria-expanded={panel==='layers'}><Layers3 size={18} aria-hidden="true"/></button>
