@@ -17,7 +17,13 @@ import {ZOOM_MAX,cameraFor,landDetailFor,makeProjection,onVisibleHemisphere,shou
 import GlobeCanvas from './migration/GlobeCanvas'
 import AtlasDock from './migration/AtlasDock'
 import {RouteCard,SceneCard,SiteCard} from './migration/AtlasCard'
-import {AboutPanel,LayersPanel,SitesPanel,type SiteListItem} from './migration/AtlasPanels'
+import dynamic from 'next/dynamic'
+import type {SiteListItem} from './migration/AtlasPanels'
+
+const PanelLoading=()=> <div className="atlas-panel" role="status" aria-live="polite">Loading map controls…</div>
+const LayersPanel=dynamic(()=>import('./migration/AtlasPanels').then(module=>module.LayersPanel),{loading:PanelLoading})
+const SitesPanel=dynamic(()=>import('./migration/AtlasPanels').then(module=>module.SitesPanel),{loading:PanelLoading})
+const AboutPanel=dynamic(()=>import('./migration/AtlasPanels').then(module=>module.AboutPanel),{loading:PanelLoading})
 import {KIND_META,KIND_ORDER,shapePath} from './migration/kinds'
 import {useCamera} from './migration/useCamera'
 

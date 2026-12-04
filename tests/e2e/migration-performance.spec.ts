@@ -47,4 +47,27 @@ test.describe('migration map detail loading',()=>{
     await zoomIn.click()
     await expect.poll(()=>fineLandRequests,{timeout:5000}).toBe(1)
   })
+  test('loads map panels on demand and keeps their controls usable',async({page})=>{
+    if(test.info().project.name!=='phone') test.skip()
+    await page.setViewportSize({width:390,height:844})
+    await page.goto('/?mode=migration',{waitUntil:'networkidle'})
+
+    await page.getByRole('button',{name:'Layers',exact:true}).click()
+    const layers=page.getByRole('dialog',{name:'Layers'})
+    await expect(layers).toBeVisible()
+    await expect(layers.getByRole('radiogroup',{name:'Map projection'})).toBeVisible()
+    await expect(layers.getByLabel('Homo sapiens corridors (schematic)')).toBeVisible()
+    await layers.getByRole('button',{name:'Close Layers'}).click()
+
+    await page.getByRole('button',{name:'Sites list',exact:true}).click()
+    const sites=page.getByRole('dialog',{name:/Sites on the map/})
+    await expect(sites).toBeVisible()
+    await sites.getByRole('button',{name:/Close Sites on the map/}).click()
+
+    await page.getByRole('button',{name:'About this map',exact:true}).click()
+    const about=page.getByRole('dialog',{name:'About this map'})
+    await expect(about).toBeVisible()
+    await expect(about.getByText('Coastlines are present-day.')).toBeVisible()
+  })
+
 })
