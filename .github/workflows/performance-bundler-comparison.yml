@@ -1,0 +1,226 @@
+name: Performance bundler comparison
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/performance-bundler-comparison.yml'
+      - '.github/workflows/performance-baseline.yml'
+      - 'app/**'
+      - 'components/**'
+      - 'content/**'
+      - 'domain/**'
+      - 'features/**'
+      - 'infrastructure/**'
+      - 'presentation/**'
+      - 'public/**'
+      - 'scripts/perf-baseline.mjs'
+      - 'scripts/perf-profile.mjs'
+      - '.nvmrc'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'playwright.config.ts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-bundler-comparison-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SITE_URL: https://example.com
+      PERF_ENABLE_SOURCE_MAPS: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install chromium
+
+      - name: Build production app with Turbopack
+        run: npm run build -- --turbopack
+
+      - name: Start Turbopack build
+        shell: bash
+        run: |
+          set -euo pipefail
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 > "$RUNNER_TEMP/next-turbopack.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/next-turbopack.pid"
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:3000/about > /dev/null; then
+              echo "Turbopack production server is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/next-turbopack.log"
+          echo "Turbopack production server did not become ready." >&2
+          exit 1
+
+      - name: Measure Turbopack build
+        run: |
+          npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out "$RUNNER_TEMP/turbopack-baseline.json"
+          npm run perf:profile -- --base http://127.0.0.1:3000 --runs 1 --only home-mobile,species-mobile,compare-mobile,migration-mobile --out "$RUNNER_TEMP/turbopack-profile.json"
+          mkdir -p "$RUNNER_TEMP/turbopack-manifests"
+          cp .next/build-manifest.json "$RUNNER_TEMP/turbopack-manifests/"
+          cp .next/app-build-manifest.json "$RUNNER_TEMP/turbopack-manifests/"
+          cp .next/server/app-paths-manifest.json "$RUNNER_TEMP/turbopack-manifests/"
+
+      - name: Stop Turbopack server
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/next-turbopack.pid" ]]; then
+            pid="$(cat "$RUNNER_TEMP/next-turbopack.pid")"
+            kill "$pid" 2>/dev/null || true
+            for attempt in {1..10}; do
+              kill -0 "$pid" 2>/dev/null || break
+              sleep 1
+            done
+          fi
+
+      - name: Remove previous build output
+        run: rm -rf .next
+
+      - name: Build production app with Webpack
+        run: npm run build -- --webpack
+
+      - name: Start Webpack build
+        shell: bash
+        run: |
+          set -euo pipefail
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 > "$RUNNER_TEMP/next-webpack.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/next-webpack.pid"
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:3000/about > /dev/null; then
+              echo "Webpack production server is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/next-webpack.log"
+          echo "Webpack production server did not become ready." >&2
+          exit 1
+
+      - name: Measure Webpack build
+        run: |
+          npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out "$RUNNER_TEMP/webpack-baseline.json"
+          npm run perf:profile -- --base http://127.0.0.1:3000 --runs 1 --only home-mobile,species-mobile,compare-mobile,migration-mobile --out "$RUNNER_TEMP/webpack-profile.json"
+          mkdir -p "$RUNNER_TEMP/webpack-manifests"
+          cp .next/build-manifest.json "$RUNNER_TEMP/webpack-manifests/"
+          cp .next/app-build-manifest.json "$RUNNER_TEMP/webpack-manifests/"
+          cp .next/server/app-paths-manifest.json "$RUNNER_TEMP/webpack-manifests/"
+
+      - name: Compare measurements from the same runner
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const turboPath = path.join(process.env.RUNNER_TEMP, 'turbopack-baseline.json')
+          const webpackPath = path.join(process.env.RUNNER_TEMP, 'webpack-baseline.json')
+          const turbo = JSON.parse(fs.readFileSync(turboPath, 'utf8'))
+          const webpack = JSON.parse(fs.readFileSync(webpackPath, 'utf8'))
+          if (turbo.schema !== 'perf-baseline/1' || webpack.schema !== 'perf-baseline/1') {
+            throw new Error('Unexpected performance baseline schema.')
+          }
+          if (turbo.commit !== webpack.commit || turbo.commit !== process.env.GITHUB_SHA) {
+            throw new Error('The two measurements must describe the same source commit.')
+          }
+          if (turbo.runs !== 5 || webpack.runs !== 5) {
+            throw new Error('Both bundlers must use the five-run median protocol.')
+          }
+          if (turbo.environment.cpu !== webpack.environment.cpu ||
+              turbo.environment.node !== webpack.environment.node ||
+              turbo.environment.platform !== webpack.environment.platform ||
+              turbo.environment.arch !== webpack.environment.arch) {
+            throw new Error('The two measurements were not collected in the same runner environment.')
+          }
+          const names = Object.keys(turbo.scenarios).sort()
+          if (JSON.stringify(names) !== JSON.stringify(Object.keys(webpack.scenarios).sort())) {
+            throw new Error('Scenario sets differ between bundlers.')
+          }
+          const percent = (before, after) => before > 0
+            ? Number(((after - before) / before * 100).toFixed(1))
+            : null
+          const scenarios = names.map(name => {
+            const a = turbo.scenarios[name]
+            const b = webpack.scenarios[name]
+            return {
+              scenario: name,
+              turbopack: { tbt: a.tbt, lcp: a.lcp, cls: a.cls, jsBytes: a.bytes.script, totalBytes: a.bytes.total },
+              webpack: { tbt: b.tbt, lcp: b.lcp, cls: b.cls, jsBytes: b.bytes.script, totalBytes: b.bytes.total },
+              delta: {
+                tbtMs: b.tbt - a.tbt,
+                tbtPercent: percent(a.tbt, b.tbt),
+                lcpMs: b.lcp - a.lcp,
+                lcpPercent: percent(a.lcp, b.lcp),
+                jsBytes: b.bytes.script - a.bytes.script,
+                totalBytes: b.bytes.total - a.bytes.total,
+              },
+            }
+          })
+          const report = {
+            schema: 'bundler-performance-comparison/1',
+            createdAt: new Date().toISOString(),
+            commit: turbo.commit,
+            environment: turbo.environment,
+            runsPerScenario: 5,
+            methodology: 'Turbopack and Webpack were built and measured sequentially on the same GitHub Actions runner, with the same Node version, Chromium binary, CPU/network emulation, and five-run median protocol. Negative deltas favour Webpack.',
+            scenarios,
+          }
+          const output = path.join(process.env.RUNNER_TEMP, 'bundler-comparison.json')
+          fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n')
+          for (const row of scenarios) {
+            console.log(
+              row.scenario.padEnd(18) +
+              ' TBT ' + row.turbopack.tbt + ' → ' + row.webpack.tbt + ' ms (' +
+              (row.delta.tbtMs >= 0 ? '+' : '') + row.delta.tbtMs + ' ms); LCP ' +
+              row.turbopack.lcp + ' → ' + row.webpack.lcp + ' ms; JS ' +
+              Math.round(row.turbopack.jsBytes / 1024) + ' → ' +
+              Math.round(row.webpack.jsBytes / 1024) + ' KB'
+            )
+          }
+          console.log('Comparison written to ' + output)
+          NODE
+
+      - name: Stop Webpack server
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/next-webpack.pid" ]]; then
+            pid="$(cat "$RUNNER_TEMP/next-webpack.pid")"
+            kill "$pid" 2>/dev/null || true
+            for attempt in {1..10}; do
+              kill -0 "$pid" 2>/dev/null || break
+              sleep 1
+            done
+          fi
+
+      - name: Upload comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundler-comparison-\${{ github.sha }}
+          path: |
+            \${{ runner.temp }}/turbopack-baseline.json
+            \${{ runner.temp }}/turbopack-profile.json
+            \${{ runner.temp }}/turbopack-manifests/
+            \${{ runner.temp }}/webpack-baseline.json
+            \${{ runner.temp }}/webpack-profile.json
+            \${{ runner.temp }}/webpack-manifests/
+            \${{ runner.temp }}/bundler-comparison.json
+          if-no-files-found: warn
+          retention-days: 30
