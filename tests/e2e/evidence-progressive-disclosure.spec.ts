@@ -33,7 +33,7 @@ test.describe('Evidence source progressive disclosure',()=>{
     await expect(page.getByRole('slider',{name:'Time travel'})).toBeVisible()
     const landmarks=page.locator('.evidence-time-landmarks')
     await expect(landmarks).toBeVisible()
-    await expect(landmarks.locator('summary')).toHaveText('Time landmarks')
+    await expect(landmarks.locator(':scope > summary')).toHaveText('Time landmarks')
     const jumps=landmarks.locator('.time-milestone')
     await expect(jumps).not.toHaveCount(0)
     await expect(jumps.first()).toBeHidden()
