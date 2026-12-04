@@ -906,6 +906,31 @@
   color: #9f8351;
 }
 
+.evidence-more-sources {
+  min-width: 0;
+  margin-top: 2px;
+}
+.evidence-more-sources summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 2px;
+  color: #e2c17e;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  text-underline-offset: 3px;
+}
+.evidence-more-sources summary:focus-visible {
+  outline: 2px solid #f0c879;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.evidence-more-sources-list {
+  display: grid;
+  gap: 4px;
+  padding-top: 4px;
+}
+
 .evidence-library-cards .evidence-claim-card {
   display: block;
 }
