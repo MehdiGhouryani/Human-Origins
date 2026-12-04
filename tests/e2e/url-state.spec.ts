@@ -20,6 +20,8 @@ test.describe('the URL is the source of explorer state',()=>{
     await page.locator('nav[aria-label="Modes"]').getByRole('link',{name:'Journey',exact:true}).click()
     await expect(page.locator('.journey-view')).toBeVisible()
     await expect(page).toHaveURL(/journey=1/)
+    await page.waitForTimeout(160)
+    await expect(page).toHaveURL(/journey=1/)
   })
 
   test('Map range and Return to tree change the view with the URL, without a reload', async({page})=>{
