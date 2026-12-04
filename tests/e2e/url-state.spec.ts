@@ -88,7 +88,11 @@ test.describe('the URL is the source of explorer state',()=>{
     const story=page.getByLabel('Story timeline')
     const species=page.getByLabel('Highlight species')
     const openLayers=async()=>{
-      if(!await page.getByRole('radio',{name:'Around this time'}).isVisible()) await page.getByRole('button',{name:'Layers'}).click()
+      if(!await page.getByRole('radio',{name:'Around this time'}).isVisible()){
+        const layers=page.getByRole('button',{name:'Layers',exact:true})
+        if(!await layers.isVisible()) await page.getByRole('button',{name:'Map controls',exact:true}).click()
+        await layers.click()
+      }
     }
 
     // 1. Start at /?species=sapiens&mode=migration&time=96.4 (scene 4)
