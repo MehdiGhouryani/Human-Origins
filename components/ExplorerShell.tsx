@@ -19,7 +19,7 @@ const TaxonNavigator=dynamic(()=>import('./TaxonNavigator'))
 const TimeMilestones=dynamic(()=>import('./TimeMilestones'))
 const SearchResultsPanel=dynamic(()=>import('./SearchResultsPanel'))
 const FamilyView=dynamic(()=>import('./FamilyView'))
-const RelationshipLegend=dynamic(()=>import('./RelationshipLegend'))
+import RelationshipLegend from './RelationshipLegend'
 const RelationshipTable=dynamic(()=>import('./RelationshipTable'))
 const Inspector=dynamic(()=>import('./Inspector'))
 const CompareMatrix=dynamic(()=>import('./CompareMatrix'))
