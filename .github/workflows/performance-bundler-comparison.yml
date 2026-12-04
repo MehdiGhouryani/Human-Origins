@@ -1,26 +1,10 @@
 name: Performance bundler comparison
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Performance baseline"]
+    types: [completed]
     branches: [main]
-    paths:
-      - '.github/workflows/performance-bundler-comparison.yml'
-      - '.github/workflows/performance-baseline.yml'
-      - 'app/**'
-      - 'components/**'
-      - 'content/**'
-      - 'domain/**'
-      - 'features/**'
-      - 'infrastructure/**'
-      - 'presentation/**'
-      - 'public/**'
-      - 'scripts/perf-baseline.mjs'
-      - 'scripts/perf-profile.mjs'
-      - '.nvmrc'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'next.config.ts'
-      - 'playwright.config.ts'
   workflow_dispatch:
 
 permissions:
@@ -38,8 +22,12 @@ jobs:
       SITE_URL: https://example.com
       PERF_ENABLE_SOURCE_MAPS: '1'
       NEXT_TELEMETRY_DISABLED: '1'
+      PERF_EXPECTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -144,7 +132,7 @@ jobs:
           if (turbo.schema !== 'perf-baseline/1' || webpack.schema !== 'perf-baseline/1') {
             throw new Error('Unexpected performance baseline schema.')
           }
-          if (turbo.commit !== webpack.commit || turbo.commit !== process.env.GITHUB_SHA) {
+          if (turbo.commit !== webpack.commit || turbo.commit !== process.env.PERF_EXPECTED_SHA) {
             throw new Error('The two measurements must describe the same source commit.')
           }
           if (turbo.runs !== 5 || webpack.runs !== 5) {
@@ -221,7 +209,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bundler-comparison-${{ github.sha }}
+          name: bundler-comparison-${{ github.event.workflow_run.head_sha || github.sha }}
           path: |
             ${{ runner.temp }}/turbopack-baseline.json
             ${{ runner.temp }}/turbopack-profile.json
