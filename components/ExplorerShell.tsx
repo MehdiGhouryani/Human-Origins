@@ -40,6 +40,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
   const inspectorWide=useSyncExternalStore(subscribeInspectorViewport,getInspectorViewport,getServerInspectorViewport)
   // On narrow screens the profile is a bottom sheet; on wide screens it is always shown and this flag is unused.
   const [sheetOpen,setSheetOpen]=useState(false)
+  const [inspectorMounted,setInspectorMounted]=useState(false)
   const [relationshipTableOpen,setRelationshipTableOpen]=useState(false)
   const openerRef=useRef<HTMLElement|null>(null)
   const [pinnedRelationId,setPinnedRelationId]=useState<string|null>(null)
@@ -57,6 +58,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
   const handleSelectSpecies=useCallback((id:string)=>{
     if(!sheetOpen && document.activeElement instanceof HTMLElement) openerRef.current=document.activeElement
     setSelected(id)
+    setInspectorMounted(true)
     setSheetOpen(true)
   },[setSelected,sheetOpen])
   // A taxon found by search is selected in place: the reader stays on this page and the query is cleared.
@@ -151,7 +153,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
         </>}
       </section>
 
-      {(inspectorWide||sheetOpen)&&<Inspector bootstrap={immutableBootstrap} species={current} bookmarked={bookmarks.has(current.id)} onToggleBookmark={()=>bookmarks.toggle(current.id)} open={sheetOpen} onClose={closeSheet} onRevealSite={(id)=>setState(prev=>({...prev,focusSite:id,mode:'migration',journey:false}))}/>} 
+      {(inspectorWide||inspectorMounted)&&<Inspector bootstrap={immutableBootstrap} species={current} bookmarked={bookmarks.has(current.id)} onToggleBookmark={()=>bookmarks.toggle(current.id)} open={sheetOpen} onClose={closeSheet} onRevealSite={(id)=>setState(prev=>({...prev,focusSite:id,mode:'migration',journey:false}))}/>} 
     </main>}
 
     <footer id="about" className="evidence-strip"><div><b>◉</b><strong>Fossil Record</strong></div><div><b>〽</b><strong>Genetic Evidence</strong></div><div><b>◈</b><strong>Archaeology</strong></div><div><b>▤</b><strong>Geology & Dating</strong></div><em>Evidence · interpretation · provenance</em></footer>

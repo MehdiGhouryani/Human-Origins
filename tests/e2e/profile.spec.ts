@@ -50,10 +50,19 @@ test('mobile defers mounting the inspector until a species is selected',async({p
   await chip.click()
   await expect(page.locator('.inspector')).toBeVisible()
   await expect(page.getByRole('heading',{level:2,name:'Homo sapiens'})).toBeFocused()
+  await page.getByRole('tab',{name:'Lifestyle',exact:true}).click()
+  await expect(page.getByRole('tab',{name:'Lifestyle',exact:true})).toHaveAttribute('aria-selected','true')
 
   await page.locator('.inspector-close-btn').click()
-  await expect(page.locator('.inspector')).toHaveCount(0)
+  await expect(page.locator('.inspector')).toBeHidden()
+  await expect(page.locator('.inspector')).toHaveCount(1)
   await expect(chip).toBeFocused()
+
+  await chip.click()
+  await expect(page.locator('.inspector')).toBeVisible()
+  await expect(page.getByRole('tab',{name:'Lifestyle',exact:true})).toHaveAttribute('aria-selected','true')
+  await page.locator('.inspector-close-btn').click()
+  await expect(page.locator('.inspector')).toBeHidden()
 })
 
 test('the profile keeps its place while the species changes (no remount, no blank)', async({page})=>{
