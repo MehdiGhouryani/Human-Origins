@@ -68,6 +68,7 @@ test('mobile defers mounting the inspector until a species is selected',async({p
 test('the profile keeps its place while the species changes (no remount, no blank)', async({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/')
+  await expect(page.locator('.inspector')).toBeVisible()
   await page.evaluate(()=>{document.querySelector('.inspector')!.setAttribute('data-marker','kept')})
   await page.locator('.taxon-chip[data-taxon="erectus"]').click()
   await expect(page.getByRole('heading',{level:2,name:'Homo erectus'})).toBeVisible()
