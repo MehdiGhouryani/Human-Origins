@@ -1,13 +1,13 @@
 {
   "schema": "perf-baseline/1",
-  "createdAt": "2026-12-03T21:05:57.560Z",
-  "commit": "0c91e29b259d409e8fe73b2787dfa045fd3c5acd",
+  "createdAt": "2026-12-04T13:01:54.597Z",
+  "commit": "064f6f2df8625fac9feb2bf7f07c4d580e0ead14",
   "base": "http://127.0.0.1:3000",
   "runs": 5,
   "environment": {
     "platform": "linux",
     "arch": "x64",
-    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
     "node": "v22.23.5"
   },
   "protocol": {
@@ -24,38 +24,38 @@
         "width": 390,
         "height": 844
       },
-      "ttfb": 38,
-      "fcp": 1516,
-      "lcp": 1668,
+      "ttfb": 49,
+      "fcp": 1420,
+      "lcp": 1676,
       "cls": 0.0007,
-      "tbt": 122,
+      "tbt": 130,
       "inp": 40,
-      "dom": 723,
+      "dom": 733,
       "controlsAboveFold": 31,
       "controlsNonGraph": 27,
-      "requests": 52,
+      "requests": 56,
       "bytes": {
-        "document": 42869,
-        "script": 238166,
-        "stylesheet": 24066,
+        "document": 42880,
+        "script": 258032,
+        "stylesheet": 21569,
         "image": 226520,
         "font": 121392,
         "other": 2643,
-        "total": 655656
+        "total": 673036
       },
       "lcpRuns": [
-        1688,
+        1712,
         1668,
-        1664,
-        1664,
-        1672
+        1672,
+        1680,
+        1676
       ],
       "tbtRuns": [
-        152,
-        105,
-        140,
-        122,
-        111
+        148,
+        127,
+        130,
+        171,
+        128
       ],
       "clsEntries": []
     },
@@ -66,31 +66,31 @@
         "width": 1440,
         "height": 900
       },
-      "ttfb": 28,
-      "fcp": 148,
-      "lcp": 148,
-      "cls": 0.0029,
+      "ttfb": 35,
+      "fcp": 180,
+      "lcp": 180,
+      "cls": 0.0028,
       "tbt": 0,
       "inp": 24,
-      "dom": 858,
+      "dom": 868,
       "controlsAboveFold": 51,
       "controlsNonGraph": 34,
-      "requests": 54,
+      "requests": 60,
       "bytes": {
-        "document": 42869,
-        "script": 238166,
-        "stylesheet": 24066,
+        "document": 42880,
+        "script": 258032,
+        "stylesheet": 21569,
         "image": 293022,
         "font": 121392,
-        "other": 6828,
-        "total": 726343
+        "other": 8945,
+        "total": 745840
       },
       "lcpRuns": [
-        168,
-        132,
-        148,
-        148,
-        164
+        192,
+        180,
+        180,
+        172,
+        168
       ],
       "tbtRuns": [
         0,
@@ -102,27 +102,48 @@
       "clsEntries": [
         {
           "value": 0.00294,
-          "startTime": 282,
           "sources": [
             {
-              "node": "div",
-              "id": null,
-              "className": "model-note",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 34,
-                "y": 857,
-                "width": 950,
-                "height": 43
-              }
+              "className": "model-note"
             }
           ],
           "run": 1
+        },
+        {
+          "value": 0.00282,
+          "sources": [
+            {
+              "className": "model-note"
+            }
+          ],
+          "run": 2
+        },
+        {
+          "value": 0.00282,
+          "sources": [
+            {
+              "className": "model-note"
+            }
+          ],
+          "run": 3
+        },
+        {
+          "value": 0.00282,
+          "sources": [
+            {
+              "className": "model-note"
+            }
+          ],
+          "run": 4
+        },
+        {
+          "value": 0.00282,
+          "sources": [
+            {
+              "className": "model-note"
+            }
+          ],
+          "run": 5
         }
       ]
     },
@@ -134,37 +155,37 @@
         "height": 844
       },
       "ttfb": 37,
-      "fcp": 1448,
-      "lcp": 1560,
+      "fcp": 1504,
+      "lcp": 1528,
       "cls": 0,
-      "tbt": 110,
+      "tbt": 164,
       "inp": null,
       "dom": 1065,
       "controlsAboveFold": 5,
       "controlsNonGraph": 5,
       "requests": 21,
       "bytes": {
-        "document": 60442,
+        "document": 60441,
         "script": 166997,
-        "stylesheet": 30291,
+        "stylesheet": 27794,
         "image": 17524,
         "font": 121392,
-        "other": 3171,
-        "total": 399817
+        "other": 3177,
+        "total": 397325
       },
       "lcpRuns": [
-        1560,
-        1544,
+        1528,
         1536,
-        1564,
-        1564
+        1524,
+        1528,
+        1532
       ],
       "tbtRuns": [
-        90,
-        110,
-        117,
-        82,
-        117
+        174,
+        163,
+        164,
+        167,
+        159
       ],
       "clsEntries": []
     },
@@ -175,38 +196,38 @@
         "width": 1440,
         "height": 900
       },
-      "ttfb": 33,
-      "fcp": 160,
-      "lcp": 160,
+      "ttfb": 37,
+      "fcp": 196,
+      "lcp": 196,
       "cls": 0,
-      "tbt": 0,
+      "tbt": 3,
       "inp": null,
       "dom": 1065,
       "controlsAboveFold": 19,
       "controlsNonGraph": 19,
-      "requests": 19,
+      "requests": 20,
       "bytes": {
-        "document": 60442,
+        "document": 60441,
         "script": 166997,
-        "stylesheet": 30291,
+        "stylesheet": 27794,
         "image": 17524,
         "font": 121392,
-        "other": 2093,
-        "total": 398739
+        "other": 2112,
+        "total": 396260
       },
       "lcpRuns": [
-        152,
-        156,
-        160,
-        176,
-        160
+        216,
+        184,
+        204,
+        196,
+        176
       ],
       "tbtRuns": [
+        3,
         0,
         0,
-        2,
-        0,
-        0
+        4,
+        3
       ],
       "clsEntries": []
     },
@@ -218,37 +239,37 @@
         "height": 844
       },
       "ttfb": 27,
-      "fcp": 1244,
-      "lcp": 1648,
+      "fcp": 1188,
+      "lcp": 1644,
       "cls": 0.0007,
-      "tbt": 81,
-      "inp": 144,
-      "dom": 331,
+      "tbt": 91,
+      "inp": 24,
+      "dom": 329,
       "controlsAboveFold": 26,
       "controlsNonGraph": 26,
-      "requests": 23,
+      "requests": 21,
       "bytes": {
-        "document": 34559,
-        "script": 231212,
-        "stylesheet": 24066,
+        "document": 34484,
+        "script": 180848,
+        "stylesheet": 21569,
         "image": 53489,
         "font": 121392,
         "other": 0,
-        "total": 464718
+        "total": 411782
       },
       "lcpRuns": [
-        1652,
-        1612,
-        1648,
-        1640,
-        1652
+        1644,
+        1644,
+        1644,
+        1572,
+        1572
       ],
       "tbtRuns": [
+        91,
+        101,
+        96,
         81,
-        81,
-        86,
-        77,
-        88
+        84
       ],
       "clsEntries": []
     },
@@ -259,38 +280,38 @@
         "width": 390,
         "height": 844
       },
-      "ttfb": 29,
-      "fcp": 1268,
-      "lcp": 1268,
+      "ttfb": 31,
+      "fcp": 1220,
+      "lcp": 1220,
       "cls": 0.0001,
-      "tbt": 111,
-      "inp": 96,
-      "dom": 347,
+      "tbt": 152,
+      "inp": 24,
+      "dom": 351,
       "controlsAboveFold": 32,
       "controlsNonGraph": 32,
-      "requests": 26,
+      "requests": 27,
       "bytes": {
-        "document": 35740,
-        "script": 253896,
-        "stylesheet": 24066,
+        "document": 35706,
+        "script": 254332,
+        "stylesheet": 21569,
         "image": 67549,
         "font": 121392,
         "other": 85252,
-        "total": 587895
+        "total": 585800
       },
       "lcpRuns": [
-        1192,
-        1264,
-        1268,
-        1268,
-        1268
+        1128,
+        1232,
+        1220,
+        1224,
+        1132
       ],
       "tbtRuns": [
-        121,
-        107,
-        97,
-        111,
-        113
+        169,
+        129,
+        155,
+        146,
+        152
       ],
       "clsEntries": []
     },
@@ -301,31 +322,31 @@
         "width": 1440,
         "height": 900
       },
-      "ttfb": 26,
-      "fcp": 140,
-      "lcp": 140,
+      "ttfb": 25,
+      "fcp": 152,
+      "lcp": 152,
       "cls": 0.0044,
       "tbt": 0,
       "inp": 24,
-      "dom": 518,
+      "dom": 526,
       "controlsAboveFold": 39,
       "controlsNonGraph": 39,
-      "requests": 41,
+      "requests": 44,
       "bytes": {
-        "document": 38471,
-        "script": 227139,
-        "stylesheet": 24066,
+        "document": 38474,
+        "script": 238081,
+        "stylesheet": 21569,
         "image": 153609,
         "font": 121392,
-        "other": 6630,
-        "total": 571307
+        "other": 6629,
+        "total": 579754
       },
       "lcpRuns": [
         160,
-        128,
-        144,
-        136,
-        140
+        152,
+        152,
+        152,
+        148
       ],
       "tbtRuns": [
         0,
@@ -337,44 +358,48 @@
       "clsEntries": [
         {
           "value": 0.00439,
-          "startTime": 218,
           "sources": [
             {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 59,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 59,
-                "y": 864,
-                "width": 453,
-                "height": 36
-              }
-            },
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 520,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 520,
-                "y": 864,
-                "width": 453,
-                "height": 36
-              }
+              "className": "evidence-claim-card"
             }
           ],
           "run": 1
+        },
+        {
+          "value": 0.00439,
+          "sources": [
+            {
+              "className": "evidence-claim-card"
+            }
+          ],
+          "run": 2
+        },
+        {
+          "value": 0.00439,
+          "sources": [
+            {
+              "className": "evidence-claim-card"
+            }
+          ],
+          "run": 3
+        },
+        {
+          "value": 0.00439,
+          "sources": [
+            {
+              "className": "evidence-claim-card"
+            }
+          ],
+          "run": 4
+        },
+        {
+          "value": 0.00439,
+          "sources": [
+            {
+              "className": "evidence-claim-card"
+            }
+          ],
+          "run": 5
         }
       ]
     },
@@ -385,38 +410,38 @@
         "width": 390,
         "height": 844
       },
-      "ttfb": 7,
-      "fcp": 1164,
-      "lcp": 1164,
+      "ttfb": 8,
+      "fcp": 1112,
+      "lcp": 1112,
       "cls": 0,
-      "tbt": 63,
+      "tbt": 81,
       "inp": null,
       "dom": 102,
       "controlsAboveFold": 3,
       "controlsNonGraph": 3,
       "requests": 16,
       "bytes": {
-        "document": 6823,
+        "document": 6822,
         "script": 152647,
-        "stylesheet": 24066,
+        "stylesheet": 21569,
         "image": 0,
         "font": 121392,
-        "other": 1044,
-        "total": 305972
+        "other": 1045,
+        "total": 303475
       },
       "lcpRuns": [
-        1168,
-        1164,
-        1160,
-        1156,
-        1172
+        1112,
+        1112,
+        1116,
+        1112,
+        1120
       ],
       "tbtRuns": [
-        60,
-        63,
-        60,
-        63,
-        64
+        91,
+        82,
+        77,
+        81,
+        75
       ],
       "clsEntries": []
     }
