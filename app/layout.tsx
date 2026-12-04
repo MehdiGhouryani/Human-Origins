@@ -1,4 +1,7 @@
 import './tokens.css'
+import './layout.css'
+import './header.css'
+import './hero.css'
 import './globals.css'
 import './compare.css'
 import './atlas.css'

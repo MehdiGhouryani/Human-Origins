@@ -1,0 +1,55 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  height: 236px;
+  border-bottom: 1px solid #15272a;
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/hero-desktop.webp');
+  background-size: cover;
+  background-position: center center;
+  filter: saturate(.88) contrast(1.02);
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(3,10,11,.95) 0%,rgba(3,10,11,.70) 28%,rgba(3,10,11,.08) 58%,rgba(3,10,11,.25) 100%),linear-gradient(0deg,rgba(3,10,11,.75),transparent 44%);
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: absolute;
+  left: 36px;
+  top: 24px;
+  max-width: 400px;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing: 2px;
+  color: #ddd5c5;
+}
+
+.hero h1 {
+  font: 600 42px/0.95 var(--font-display);
+  margin: 8px 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  font: italic 20px/1.2 var(--font-display);
+  margin: 0 0 6px;
+  color: #ddd7cc;
+}
+
+.intro {
+  font: 13px/1.4 var(--font-display);
+  color: #ddd9d0;
+  margin: 0;
+  max-width: 380px;
+}
