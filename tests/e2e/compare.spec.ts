@@ -10,6 +10,13 @@ test('the old compare route lands on the comparison with the featured trio', asy
   await expect(page.locator('.topbar')).toBeVisible()          // the site header is present (BUG-23)
 })
 
+test('the comparison intro is concise and retains all scientific dimensions',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/?mode=compare&cmp=sapiens,neanderthal')
+  const intro=page.locator('.compare-header p')
+  await expect(intro).toHaveText('Compare up to 3 hominin taxa across cranial capacity, tool culture, locomotion, temporal overlap, and physical evidence.')
+})
+
 test('the comparison is shareable: a link selects the named taxa', async({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/?mode=compare&cmp=erectus,habilis')

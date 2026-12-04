@@ -82,7 +82,7 @@ export default function CompareMatrix({bootstrap,selectedIds,onChange}:{bootstra
     <div className="compare-header">
       <div className="compare-kicker"><GitCompare size={14}/> COMPARATIVE PALEOANTHROPOLOGY</div>
       <h1>Comparative Anatomy &amp; Chronology Matrix</h1>
-      <p>Select up to {COMPARE_LIMIT} hominin taxa to compare cranial capacity, tool culture, locomotion, temporal overlap, and physical evidence side-by-side.</p>
+      <p>Compare up to {COMPARE_LIMIT} hominin taxa across cranial capacity, tool culture, locomotion, temporal overlap, and physical evidence.</p>
     </div>
 
     <div className="compare-selector-bar">
