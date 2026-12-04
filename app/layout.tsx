@@ -1,5 +1,6 @@
 import './tokens.css'
 import './globals.css'
+import './compare.css'
 import './atlas.css'
 import './migration-atlas.css'
 import type {Metadata,Viewport} from 'next'
