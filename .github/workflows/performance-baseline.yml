@@ -1,5 +1,6 @@
 name: Performance baseline
 
+# Serialize baseline measurements only. The bundler workflow uses a separate group.
 concurrency:
   group: human-origins-performance-${{ github.ref }}
   cancel-in-progress: false
