@@ -151,7 +151,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
         </div>
         {state.mode==='evidence'
           ?<details className="evidence-time-landmarks"><summary>Time landmarks</summary><TimeMilestones species={explorerSpecies} selected={current} onJump={jumpToAge}/></details>
-          :<TimeMilestones species={explorerSpecies} selected={current} onJump={jumpToAge}/>
+          :<TimeMilestones species={explorerSpecies} selected={current} onJump={jumpToAge}/>}
         </>}
       </section>
 
