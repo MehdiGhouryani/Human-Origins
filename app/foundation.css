@@ -36,18 +36,7 @@
   margin-bottom: 10px;
 }
 
-.timebar {
-  background: linear-gradient(180deg,#09191b,#071416);
-}
 
-.world {
-  border-color: #415658;
-}
-
-.world:hover {
-  border-color: #d0ae67;
-  color: #f1d29a;
-}
 
 .inspector {
   background: linear-gradient(180deg,#071315 0%,#071719 100%);
@@ -131,10 +120,6 @@
   border-color: #2a4143;
 }
 
-.inspector h2 {
-  font-size: 36px;
-  margin-top: 16px;
-}
 
 .species-date {
   font-size: 15px;
@@ -219,18 +204,8 @@
   font-size:11px;
 }
 
-.inspector p {
-  font-size: 14px;
-  line-height: 1.48;
-}
 
-.facts div {
-  padding: 8px 0;
-}
 
-.facts strong {
-  font-size:11px;
-}
 
 .model-note {
   padding-top: 8px;
@@ -415,10 +390,6 @@
   border-radius: 8px;
 }
 
-.cta {
-  cursor: pointer;
-  text-decoration: none;
-}
 
 .site-source-missing {
   display: block;

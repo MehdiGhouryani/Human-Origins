@@ -89,6 +89,7 @@
 
 .source-intel-card {
   display: grid;
+  grid-template-columns: 28px minmax(0,1fr) auto;
   gap: 8px;
   align-items: start;
   border: 1px solid #1f3436;
@@ -910,10 +911,6 @@
 
 .evidence-library-cards .evidence-claim-card {
   display: block;
-}
-
-.source-intel-card {
-  grid-template-columns: 28px minmax(0,1fr) auto;
 }
 
 .source-intel-main {

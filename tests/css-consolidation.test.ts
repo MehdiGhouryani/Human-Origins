@@ -1,0 +1,33 @@
+import {describe,expect,it} from 'vitest'
+import {readdirSync,readFileSync} from 'node:fs'
+import {join,relative,sep} from 'node:path'
+
+const root=process.cwd()
+const collectCss=(directory:string):string[]=>readdirSync(directory,{withFileTypes:true})
+  .sort((a,b)=>a.name.localeCompare(b.name))
+  .flatMap(entry=>{
+    const full=join(directory,entry.name)
+    if(entry.isDirectory()) return collectCss(full)
+    return entry.isFile()&&entry.name.endsWith('.css')?[full]:[]
+  })
+const cssFiles=collectCss(join(root,'app')).map(path=>({path:relative(root,path).split(sep).join('/'),lines:readFileSync(path,'utf8').split('\n')}))
+const topLevelRuleCount=(selector:string)=>cssFiles.reduce((count,file)=>count+file.lines.filter(line=>line===`${selector} {`).length,0)
+
+describe('CSS base-rule consolidation',()=>{
+  it.each([
+    '.timebar',
+    '.world',
+    '.world:hover',
+    '.inspector h2',
+    '.inspector p',
+    '.facts div',
+    '.facts strong',
+    '.cta',
+    '.source-intel-card',
+    '.evidence-head',
+    '.evidence-head strong',
+    '.evidence-head span',
+  ])('keeps one top-level base rule for %s',selector=>{
+    expect(topLevelRuleCount(selector)).toBe(1)
+  })
+})

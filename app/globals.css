@@ -10,20 +10,6 @@
   background: #0d2022;
 }
 
-.evidence-head {
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.evidence-head strong {
-  font: 16px var(--font-display);
-  color: #eee8dc;
-}
-
-.evidence-head span {
-  font-size:11px;
-}
-
 .source-card:hover {
   background: #0d1d1f;
 }
@@ -1243,12 +1229,20 @@
 
 .evidence-head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  margin-bottom: 8px;
   color: #a9b3b0;
   font-size:11px;
 }
 
+.evidence-head strong {
+  font: 16px var(--font-display);
+  color: #eee8dc;
+}
+
 .evidence-head span {
+  font-size:11px;
   color: #d9c28f;
 }
 
