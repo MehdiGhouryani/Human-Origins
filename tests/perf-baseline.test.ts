@@ -42,7 +42,7 @@ describe('tracked performance baseline',()=>{
     expect(baseline.environment.platform).toBeTruthy()
     expect(baseline.environment.arch).toBeTruthy()
     expect(baseline.environment.cpu).toBeTruthy()
-    expect(baseline.environment.node).toMatch(/^v\\d+\\./)
+    expect(baseline.environment.node).toMatch(/^v\d+\./)
     expect(baseline.protocol.mobile).toContain('CPU x4')
     expect(baseline.protocol.mobile).toContain('Fast 4G')
     expect(baseline.protocol.desktop).toContain('1440x900')
