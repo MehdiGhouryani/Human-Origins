@@ -1,0 +1,78 @@
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {describe,expect,it} from 'vitest'
+
+type Scenario={
+  mobile:boolean
+  path:string
+  viewport:{width:number;height:number}
+  ttfb:number
+  fcp:number
+  lcp:number
+  cls:number
+  tbt:number
+  inp:number|null
+  dom:number
+  controlsAboveFold:number
+  controlsNonGraph:number
+  requests:number
+  bytes:Record<'document'|'script'|'stylesheet'|'image'|'font'|'other'|'total',number>
+  lcpRuns:number[]
+  tbtRuns:number[]
+}
+type Baseline={
+  schema:string
+  createdAt:string
+  commit:string
+  base:string
+  runs:number
+  environment:{platform:string;arch:string;cpu:string;node:string}
+  protocol:{mobile:string;desktop:string;metrics:string;controls:string}
+  scenarios:Record<string,Scenario>
+}
+
+const baseline=JSON.parse(readFileSync(join(process.cwd(),'tests/perf/baseline.json'),'utf8')) as Baseline
+
+describe('tracked performance baseline',()=>{
+  it('records a versioned five-run measurement tied to a full commit and environment',()=>{
+    expect(baseline.schema).toBe('perf-baseline/1')
+    expect(Number.isFinite(Date.parse(baseline.createdAt))).toBe(true)
+    expect(baseline.commit).toMatch(/^[a-f0-9]{40}$/)
+    expect(baseline.runs).toBe(5)
+    expect(baseline.environment.platform).toBeTruthy()
+    expect(baseline.environment.arch).toBeTruthy()
+    expect(baseline.environment.cpu).toBeTruthy()
+    expect(baseline.environment.node).toMatch(/^v\\d+\\./)
+    expect(baseline.protocol.mobile).toContain('CPU x4')
+    expect(baseline.protocol.mobile).toContain('Fast 4G')
+    expect(baseline.protocol.desktop).toContain('1440x900')
+  })
+
+  it('contains every agreed route and five raw LCP/TBT samples per scenario',()=>{
+    expect(Object.keys(baseline.scenarios).sort()).toEqual([
+      'about-mobile',
+      'compare-mobile',
+      'evidence-desktop',
+      'home-desktop',
+      'home-mobile',
+      'migration-mobile',
+      'species-desktop',
+      'species-mobile',
+    ])
+    for(const [id,scenario] of Object.entries(baseline.scenarios)){
+      expect(scenario.viewport.width, id).toBe(scenario.mobile?390:1440)
+      expect(scenario.viewport.height, id).toBe(scenario.mobile?844:900)
+      expect(scenario.lcpRuns, id).toHaveLength(baseline.runs)
+      expect(scenario.tbtRuns, id).toHaveLength(baseline.runs)
+      expect(scenario.lcpRuns.every(Number.isFinite), id).toBe(true)
+      expect(scenario.tbtRuns.every(Number.isFinite), id).toBe(true)
+      for(const metric of ['ttfb','fcp','lcp','cls','tbt','dom','controlsAboveFold','controlsNonGraph','requests'] as const){
+        expect(Number.isFinite(scenario[metric]), `${id}.${metric}`).toBe(true)
+      }
+      expect(scenario.inp===null||Number.isFinite(scenario.inp), `${id}.inp`).toBe(true)
+      const resourceBytes=scenario.bytes.document+scenario.bytes.script+scenario.bytes.stylesheet+
+        scenario.bytes.image+scenario.bytes.font+scenario.bytes.other
+      expect(scenario.bytes.total, `${id}.bytes.total`).toBe(resourceBytes)
+    }
+  })
+})
