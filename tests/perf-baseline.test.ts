@@ -17,8 +17,10 @@ type Scenario={
   controlsNonGraph:number
   requests:number
   bytes:Record<'document'|'script'|'stylesheet'|'image'|'font'|'other'|'total',number>
+  scriptResources:{path:string;bytes:number}[]
   lcpRuns:number[]
   tbtRuns:number[]
+  clsEntries:{value:number;startTime:number;run:number;sources:{className:string|null;previousRect:{x:number;y:number;width:number;height:number}|null;currentRect:{x:number;y:number;width:number;height:number}|null}[]}[]
 }
 type Baseline={
   schema:string
@@ -66,6 +68,10 @@ describe('tracked performance baseline',()=>{
       expect(scenario.tbtRuns, id).toHaveLength(baseline.runs)
       expect(scenario.lcpRuns.every(Number.isFinite), id).toBe(true)
       expect(scenario.tbtRuns.every(Number.isFinite), id).toBe(true)
+      expect(scenario.scriptResources.length, id).toBeGreaterThan(0)
+      expect(scenario.scriptResources.every(resource=>resource.path.startsWith('/_next/static/chunks/')&&Number.isFinite(resource.bytes)),id).toBe(true)
+      expect(Array.isArray(scenario.clsEntries),id).toBe(true)
+      expect(scenario.clsEntries.every(entry=>Number.isFinite(entry.value)&&entry.sources.every(source=>source.previousRect!==null&&source.currentRect!==null)),id).toBe(true)
       for(const metric of ['ttfb','fcp','lcp','cls','tbt','dom','controlsAboveFold','controlsNonGraph','requests'] as const){
         expect(Number.isFinite(scenario[metric]), `${id}.${metric}`).toBe(true)
       }
