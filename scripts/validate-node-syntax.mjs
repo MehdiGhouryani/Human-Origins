@@ -10,7 +10,7 @@ function collect(directory){
   for(const entry of readdirSync(directory,{withFileTypes:true})){
     const full=join(directory,entry.name)
     if(entry.isDirectory()) collect(full)
-    else if(entry.isFile() && /\\.(?:mjs|cjs|js)$/.test(entry.name)) files.push(full)
+    else if(entry.isFile() && /\.(?:mjs|cjs|js)$/.test(entry.name)) files.push(full)
   }
 }
 
@@ -19,7 +19,7 @@ for(const directory of roots){
   if(existsSync(full)) collect(full)
 }
 for(const entry of readdirSync(root,{withFileTypes:true})){
-  if(entry.isFile() && /\\.(?:mjs|cjs)$/.test(entry.name)) files.push(join(root,entry.name))
+  if(entry.isFile() && /\.(?:mjs|cjs)$/.test(entry.name)) files.push(join(root,entry.name))
 }
 
 const errors=[]
