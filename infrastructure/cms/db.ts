@@ -2,8 +2,9 @@ import 'server-only'
 import {DatabaseSync} from 'node:sqlite'
 import {mkdirSync} from 'node:fs'
 import {dirname,join} from 'node:path'
+import {resolveConfiguredCmsPath} from './paths'
 
-const DB_PATH=process.env.CMS_DB_PATH ?? join(process.cwd(),['.cms','data'].join('-'),'cms.sqlite')
+const DB_PATH=resolveConfiguredCmsPath(process.env.CMS_DB_PATH,join(process.cwd(),'.cms-data','cms.sqlite'))
 
 let instance:DatabaseSync|undefined
 
