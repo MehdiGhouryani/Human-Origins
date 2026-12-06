@@ -2,6 +2,7 @@ import 'server-only'
 import sharp, {type Metadata} from 'sharp'
 import {mkdirSync,writeFileSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
+import {resolveConfiguredCmsPath} from './paths'
 import type {MediaVariant} from '../../domain/contracts'
 
 const MAX_UPLOAD_BYTES=20*1024*1024 // 20 MB
@@ -11,7 +12,7 @@ const MAX_PIXELS=36_000_000
  * Uploaded media lives beside the CMS database (not under public/): Next.js indexes public/ at server start, so files
  * added later would 404 until a restart. They are served through app/cms-media/[id]/[file]/route.ts instead.
  */
-export const CMS_MEDIA_DIR=process.env.CMS_MEDIA_DIR ?? join(process.cwd(),['.cms','data'].join('-'),'media')
+export const CMS_MEDIA_DIR=resolveConfiguredCmsPath(process.env.CMS_MEDIA_DIR,join(process.cwd(),'.cms-data','media'))
 
 const VARIANT_WIDTHS:{purpose:MediaVariant['purpose'];width:number}[]=[
   {purpose:'thumbnail',width:320},
