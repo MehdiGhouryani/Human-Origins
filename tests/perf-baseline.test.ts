@@ -70,8 +70,12 @@ describe('tracked performance baseline',()=>{
       expect(scenario.tbtRuns.every(Number.isFinite), id).toBe(true)
       expect(scenario.scriptResources.length, id).toBeGreaterThan(0)
       expect(scenario.scriptResources.every(resource=>resource.path.startsWith('/_next/static/chunks/')&&Number.isFinite(resource.bytes)),id).toBe(true)
+      expect(scenario.scriptResources.reduce((sum,resource)=>sum+resource.bytes,0),id).toBe(scenario.bytes.script)
       expect(Array.isArray(scenario.clsEntries),id).toBe(true)
-      expect(scenario.clsEntries.every(entry=>Number.isFinite(entry.value)&&entry.sources.every(source=>source.previousRect!==null&&source.currentRect!==null)),id).toBe(true)
+      expect(scenario.clsEntries.every(entry=>
+        entry.run>=1&&entry.run<=baseline.runs&&Number.isFinite(entry.value)&&
+        entry.sources.length>0&&entry.sources.every(source=>source.previousRect!==null&&source.currentRect!==null)
+      ),id).toBe(true)
       for(const metric of ['ttfb','fcp','lcp','cls','tbt','dom','controlsAboveFold','controlsNonGraph','requests'] as const){
         expect(Number.isFinite(scenario[metric]), `${id}.${metric}`).toBe(true)
       }
