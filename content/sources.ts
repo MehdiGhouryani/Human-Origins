@@ -1220,7 +1220,7 @@ const publicationIdBySourceId:Record<string,ReturnType<typeof asPublicationId>>=
   'arch-blombos-bone-tools-2001':asPublicationId('pub-henshilwood-bone-tools-2001'),
 }
 export const sourceRecords:SourceRecord[]=rawSources.map(item=>{
-  const institutionId=institutionIdFromName(item.institution)
+  const institutionId='institution' in item?institutionIdFromName(item.institution):undefined
   const publicationId=publicationIdBySourceId[item.id]
   const doi='doi' in item ? item.doi : undefined
   const identifiers=[
