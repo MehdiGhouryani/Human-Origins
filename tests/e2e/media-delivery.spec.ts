@@ -49,7 +49,7 @@ test('tree icons and all species thumbnails decode in the browser',async({page})
     await thumbnail.scrollIntoViewIfNeeded()
     await expect.poll(()=>thumbnail.evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true)
     const details=await thumbnail.evaluate(image=>({alt:image.alt,width:image.naturalWidth,height:image.naturalHeight}))
-    expect(details.alt.trim().length,'species thumbnail has accessible alternative text').toBeGreaterThan(0)
+    expect(details.alt,'species thumbnail is decorative because the linked species name is adjacent').toBe('')
     expect(details.width,'species thumbnail has no decoded width').toBeGreaterThan(0)
     expect(details.height,'species thumbnail has no decoded height').toBeGreaterThan(0)
   }
