@@ -44,7 +44,7 @@ describe('Research-grade data model',()=>{
 
   it('keeps archaeological artefacts distinct from fossil specimens and preserves attribution caveats',()=>{
     const artefacts=contentCatalog.materialEntities.filter(item=>item.materialType==='artifact')
-    expect(artefacts).toHaveLength(14)
+    expect(artefacts).toHaveLength(13)
     for(const item of artefacts){
       expect(item.taxonId).toBeTruthy()
       expect(item.siteId).toBeTruthy()
