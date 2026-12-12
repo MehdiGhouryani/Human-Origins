@@ -357,6 +357,50 @@ const rawSpecimens=[
     "significance": "Partial mandible identified as Denisovan from ancient proteins; the first Denisovan fossil outside Denisova Cave.",
     "sourceId": "nature-chen-2019",
     "discoveryYear": "1980"
+  },
+  {
+    "id": "bar-1002-00",
+    "taxonId": "orrin",
+    "name": "BAR 1002'00 proximal femur",
+    "objectIdentifier": "BAR 1002'00",
+    "siteId": "tugen-hills",
+    "siteLabel": "Lukeino Formation · Tugen Hills, Kenya",
+    "country": "Kenya",
+    "ageLabel": "~6 Ma",
+    "evidence": "Fossil",
+    "significance": "A proximal femur with an elongated neck. Its cortical structure has been interpreted as consistent with bipedal loading, although the locomotor interpretation remains debated. Orrorin has no known cranium.",
+    "sourceId": "nature-senut-2001",
+    "discoveryYear": "2000"
+  },
+  {
+    "id": "mrd-vp-1-1",
+    "taxonId": "anamensis",
+    "name": "MRD-VP-1/1 cranium",
+    "objectIdentifier": "MRD-VP-1/1",
+    "siteId": "woranso-mille",
+    "siteLabel": "Woranso-Mille, Afar, Ethiopia",
+    "country": "Ethiopia",
+    "ageLabel": "~3.8 Ma",
+    "evidence": "Fossil",
+    "significance": "A nearly complete cranium of Australopithecus anamensis, providing substantial facial and cranial evidence for a species previously known mainly from jaws and postcranial remains.",
+    "sourceId": "nature-haileselassie-2019",
+    "discoveryYear": "2016"
+  },
+  {
+    "id": "kabwe-1",
+    "taxonId": "heidelbergensis",
+    "name": "Kabwe 1 (Broken Hill)",
+    "objectIdentifier": "Kabwe 1 (PA E 686)",
+    "siteId": "kabwe",
+    "siteLabel": "Broken Hill Cave no. 1 · Kabwe, Zambia",
+    "country": "Zambia",
+    "ageLabel": "~299 ± 25 ka",
+    "evidence": "Fossil",
+    "significance": "A near-complete cranium with pronounced brow ridges and a large braincase. Direct dating places it at about 299 ± 25 ka; its classification as Homo heidelbergensis versus Homo rhodesiensis remains debated.",
+    "sourceId": "nature-grun-2020",
+    "discoveryYear": "1921",
+    "originalInstitution": "Natural History Museum (England)",
+    "recordId": "PA E 686"
   }
 ] as const
 const institutionIdByName:Record<string,ReturnType<typeof asInstitutionId>>={

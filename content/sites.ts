@@ -468,6 +468,57 @@ const rawSites=[
     "sourceId": "nature-brown-1985",
     "certainty": "high",
     "locationPrecision": "regional"
+  },
+  {
+    "id": "tugen-hills",
+    "name": "Tugen Hills · Lukeino Formation",
+    "lon": 35.8749,
+    "lat": 0.7529,
+    "ageKa": 6000,
+    "ageLabel": "~6 Ma",
+    "datingMethod": "multiple",
+    "kind": "fossil",
+    "relatedTaxonIds": ["orrin"],
+    "note": "Regional marker near the Kapsomin type locality in the Tugen Hills, Kenya. Coordinates are not the find-spot coordinates of BAR 1002'00.",
+    "sourceId": "nature-senut-2001",
+    "certainty": "high",
+    "locationPrecision": "regional",
+    "country": "Kenya",
+    "region": "Baringo"
+  },
+  {
+    "id": "woranso-mille",
+    "name": "Woranso-Mille · MRD locality region",
+    "lon": 40.4667,
+    "lat": 11.55,
+    "ageKa": 3800,
+    "ageLabel": "~3.8 Ma",
+    "datingMethod": "radiometric",
+    "kind": "fossil",
+    "relatedTaxonIds": ["anamensis"],
+    "note": "Regional marker for the Woranso-Mille study area in Afar, Ethiopia; not an exact coordinate for MRD-VP-1/1.",
+    "sourceId": "nature-haileselassie-2019",
+    "certainty": "high",
+    "locationPrecision": "regional",
+    "country": "Ethiopia",
+    "region": "Afar"
+  },
+  {
+    "id": "kabwe",
+    "name": "Kabwe · Broken Hill",
+    "lon": 28.433,
+    "lat": -14.45,
+    "ageKa": 299,
+    "ageLabel": "~299 ka",
+    "datingMethod": "radiometric",
+    "kind": "fossil",
+    "relatedTaxonIds": ["heidelbergensis"],
+    "note": "Regional marker for Broken Hill Cave no. 1, Zambia. The original cave locality was heavily altered by mining; coordinates should not be read as an exact specimen find point.",
+    "sourceId": "nature-grun-2020",
+    "certainty": "high",
+    "locationPrecision": "regional",
+    "country": "Zambia",
+    "region": "Central Province"
   }
 ] as const
 export const evidenceSites:EvidenceSite[]=rawSites.map(item=>({

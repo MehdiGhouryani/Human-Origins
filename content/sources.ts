@@ -879,6 +879,46 @@ const rawSources=[
     "role": "Species record",
     "note": "Institutional species page; reference for the key facts (time range, body and brain size, diet, key fossils) shown in the atlas.",
     "scope": "Homo heidelbergensis"
+  },
+  {
+    "id": "nature-senut-2001",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "institution": "Muséum national d'Histoire naturelle and National Museums of Kenya",
+    "title": "First hominid from the Miocene (Lukeino Formation, Kenya)",
+    "url": "https://doi.org/10.1016/S1251-8050(01)01529-4",
+    "role": "Primary research",
+    "note": "Original description of Orrorin tugenensis and the Lukeino Formation fossil assemblage; used here for the BAR 1002'00 proximal femur and regional context.",
+    "scope": "Orrorin tugenensis, BAR 1002'00 and associated Lukeino Formation material",
+    "publication": {
+      "title": "First hominid from the Miocene (Lukeino Formation, Kenya)",
+      "authors": "Brigitte Senut et al.",
+      "journal": "Comptes Rendus de l'Académie des Sciences - Series IIA - Earth and Planetary Science",
+      "year": 2001,
+      "doi": "10.1016/S1251-8050(01)01529-4",
+      "url": "https://doi.org/10.1016/S1251-8050(01)01529-4"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "nature-grun-2020",
+    "type": "primary-study",
+    "publisher": "Nature",
+    "institution": "Natural History Museum, London and collaborating institutions",
+    "title": "Dating the skull from Broken Hill, Zambia, and its position in human evolution",
+    "url": "https://doi.org/10.1038/s41586-020-2165-4",
+    "role": "Primary research",
+    "note": "Directly dates the Kabwe 1 (Broken Hill) cranium to approximately 299 ± 25 ka and discusses its taxonomic placement.",
+    "scope": "Kabwe 1 chronology and taxonomic context",
+    "publication": {
+      "title": "Dating the skull from Broken Hill, Zambia, and its position in human evolution",
+      "authors": "Rainer Grün et al.",
+      "journal": "Nature",
+      "year": 2020,
+      "doi": "10.1038/s41586-020-2165-4",
+      "url": "https://doi.org/10.1038/s41586-020-2165-4"
+    },
+    "peerReviewed": true
   }
 ] as const
 const institutionIdFromName=(value?:string)=>{
@@ -916,6 +956,8 @@ const publicationIdBySourceId:Record<string,ReturnType<typeof asPublicationId>>=
   'nature-reich-2010':asPublicationId('pub-reich-2010'),
   'nature-chen-2019':asPublicationId('pub-chen-2019'),
   'nature-slon-2018':asPublicationId('pub-slon-2018'),
+  'nature-senut-2001':asPublicationId('pub-senut-2001'),
+  'nature-grun-2020':asPublicationId('pub-grun-2020'),
 }
 export const sourceRecords:SourceRecord[]=rawSources.map(item=>{
   const institutionId=institutionIdFromName(item.institution)

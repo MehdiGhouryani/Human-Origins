@@ -11,6 +11,9 @@ export type TaxonBrief={
   region:string
   /** Specimen the image is based on; `catalogIds` are ids that exist in content/specimens.ts (empty = no record yet). */
   basis:{primary:string;also:string[];catalogIds:string[]}
+  treeIconSpecimen?:string
+  treeIconEvidenceClass?:'B'|'C'
+  treeIconMediaKind?:'context-schematic'|'specimen-photo'|'cast-photo'
   individual:string
   brain:string
   body:string
@@ -39,6 +42,7 @@ export const TAXA:TaxonBrief[]=[
     id:'sahelanthropus',name:'Sahelanthropus tchadensis',short:'Sahelanthropus',
     ageText:'about 7–6 million years ago (late Miocene)',region:'Toros-Menalla, Djurab Desert, northern Chad',
     basis:{primary:'cranium TM 266-01-060-1 (“Toumaï”)',also:['mandibular and dental fragments from the same locality'],catalogIds:['toumai']},
+    treeIconSpecimen:"TM 266-01-060-1",treeIconEvidenceClass:'C',treeIconMediaKind:'cast-photo',
     individual:'one adult; sex uncertain (the cranium is often read as male) — draw an adult male as a visual convention',
     brain:'about 360–370 cc (chimpanzee-sized; verify)',
     body:'body size and proportions are unknown; draw a chimpanzee-sized adult as a clearly speculative convention',
@@ -56,7 +60,8 @@ export const TAXA:TaxonBrief[]=[
   {
     id:'orrin',name:'Orrorin tugenensis',short:'Orrorin',
     ageText:'about 6 million years ago (late Miocene)',region:'Lukeino Formation, Tugen Hills, Kenya',
-    basis:{primary:'fragmentary remains: femora, a humerus fragment, jaw fragments and teeth — no cranium is known',also:[],catalogIds:[]},
+    basis:{primary:"proximal femur BAR 1002'00 (best-preserved known Orrorin specimen; no cranium is known)",also:['additional femoral and humeral fragments, jaw fragments and teeth'],catalogIds:['bar-1002-00']},
+    treeIconSpecimen:"BAR 1002'00",treeIconEvidenceClass:'C',treeIconMediaKind:'cast-photo',
     individual:'no individual can be reconstructed from the evidence',
     brain:'unknown (no cranium)',
     body:'femur size suggests a chimpanzee-sized animal (verify); proportions unknown',
@@ -74,6 +79,7 @@ export const TAXA:TaxonBrief[]=[
     id:'ardipithecus',name:'Ardipithecus ramidus',short:'Ardipithecus',
     ageText:'about 4.4 million years ago (early Pliocene)',region:'Aramis, Middle Awash, Afar, Ethiopia',
     basis:{primary:'partial skeleton ARA-VP-6/500 (“Ardi”), adult, probably female; the crushed cranium was virtually reconstructed (the reconstruction itself is debated)',also:[],catalogIds:['ara-vp-6-500']},
+    treeIconSpecimen:"ARA-VP-6/500",treeIconEvidenceClass:'B',treeIconMediaKind:'context-schematic',
     individual:'one adult, probably female',
     brain:'about 300–350 cc (verify)',
     body:'about 120 cm tall and about 50 kg (estimates for ARA-VP-6/500; verify)',
@@ -90,7 +96,8 @@ export const TAXA:TaxonBrief[]=[
   {
     id:'anamensis',name:'Australopithecus anamensis',short:'A. anamensis',
     ageText:'about 4.2–3.8 million years ago (Pliocene)',region:'Kanapoi and Allia Bay (Lake Turkana basin, Kenya) and Woranso-Mille (Ethiopia)',
-    basis:{primary:'mandible KNM-KP 29281 (holotype) with the 2019 cranium MRD-VP-1/1 from Woranso-Mille for the face',also:['proximal tibia from Kanapoi'],catalogIds:['knm-kp-29281']},
+    basis:{primary:'mandible KNM-KP 29281 (holotype) with the 2019 cranium MRD-VP-1/1 from Woranso-Mille for the face',also:['proximal tibia from Kanapoi'],catalogIds:['knm-kp-29281','mrd-vp-1-1']},
+    treeIconSpecimen:"MRD-VP-1/1",treeIconEvidenceClass:'C',treeIconMediaKind:'specimen-photo',
     individual:'one adult; sex uncertain (MRD is often read as male) — draw an adult male as a visual convention',
     brain:'about 365 cc (MRD cranium; verify)',
     body:'unknown from a complete skeleton; the tibia indicates upright walking; draw a small adult (about 120–140 cm, verify) as an estimate',
@@ -108,6 +115,7 @@ export const TAXA:TaxonBrief[]=[
     id:'afarensis',name:'Australopithecus afarensis',short:'A. afarensis',
     ageText:'about 3.9–3.0 million years ago (Pliocene)',region:'Hadar (Afar, Ethiopia) and Laetoli (Tanzania)',
     basis:{primary:'AL 444-2 (adult male cranium, about 550 cc) for the face, with Lucy (AL 288-1, adult female) for body proportions',also:['DIK-1-1 (Dikika child)','AL 333 (“First Family”)'],catalogIds:['al-444-2','al-288-1']},
+    treeIconSpecimen:"A.L. 444-2",treeIconEvidenceClass:'B',treeIconMediaKind:'context-schematic',
     individual:'one adult male (AL 444-2); body proportions follow Lucy scaled for a larger male',
     brain:'about 380–550 cc (AL 444-2 about 550 cc)',
     body:'females about 105 cm and 25–30 kg; males up to about 150 cm and 40–45 kg (verify)',
@@ -125,6 +133,7 @@ export const TAXA:TaxonBrief[]=[
     id:'africanus',name:'Australopithecus africanus',short:'A. africanus',
     ageText:'about 3.3–2.1 million years ago (Pliocene to early Pleistocene)',region:'Sterkfontein, Taung and Makapansgat, South Africa',
     basis:{primary:'Sts 71 (adult cranium), compared with Sts 5 (“Mrs Ples”) and the Taung child (type)',also:['Taung 1 (juvenile)'],catalogIds:['sts-71','taung-1']},
+    treeIconSpecimen:"STS 71",treeIconEvidenceClass:'C',treeIconMediaKind:'specimen-photo',
     individual:'one adult; sex not asserted — draw an adult female as a visual convention (Sts 5 is often read as female)',
     brain:'about 420–510 cc',
     body:'about 115–140 cm and 30–45 kg (verify); long arms relative to legs',
@@ -142,6 +151,7 @@ export const TAXA:TaxonBrief[]=[
     id:'habilis',name:'Homo habilis',short:'H. habilis',
     ageText:'about 2.3–1.65 million years ago (early Pleistocene)',region:'Olduvai Gorge (Tanzania) and Koobi Fora (Kenya)',
     basis:{primary:'OH 16 (cranium, about 638 cc), compared with KNM-ER 1813 (smaller cranium, about 510 cc) and OH 24',also:['OH 7 (holotype)'],catalogIds:['oh-16']},
+    treeIconSpecimen:"OH 16",treeIconEvidenceClass:'C',treeIconMediaKind:'specimen-photo',
     individual:'one adult; sex not asserted — draw an adult male as a visual convention',
     brain:'about 510–690 cc',
     body:'small: about 100–135 cm and 30–40 kg (verify); arm proportions debated',
@@ -159,6 +169,7 @@ export const TAXA:TaxonBrief[]=[
     id:'erectus',name:'Homo erectus',short:'H. erectus',
     ageText:'about 1.9 million to roughly 0.1 million years ago (Pleistocene)',region:'Africa and Eurasia (Dmanisi in Georgia, Java, China)',
     basis:{primary:'Dmanisi D2282 (about 1.8 million years old), compared with D2700 and Asian H. erectus crania',also:['KNM-WT 15000 (Turkana Boy; catalogued under H. ergaster)'],catalogIds:['d2282']},
+    treeIconSpecimen:"D2282",treeIconEvidenceClass:'C',treeIconMediaKind:'specimen-photo',
     individual:'one adult; sex not asserted — draw an adult male as a visual convention',
     brain:'about 550–1,250 cc (Dmanisi about 546–775 cc; later Asian crania up to about 1,250 cc)',
     body:'Dmanisi adults about 145–166 cm; later H. erectus up to about 170–180 cm (verify); about 40–68 kg; long legs, modern-like proportions',
@@ -175,7 +186,8 @@ export const TAXA:TaxonBrief[]=[
   {
     id:'heidelbergensis',name:'Homo heidelbergensis',short:'H. heidelbergensis',
     ageText:'about 700,000–300,000 years ago (Middle Pleistocene)',region:'Africa and Europe (Kabwe in Zambia, Petralona in Greece, Mauer in Germany, Boxgrove in England)',
-    basis:{primary:'Kabwe 1 (Broken Hill) cranium, adult, probably male, about 1,280 cc',also:['Mauer 1 mandible (type)','Boxgrove tibia'],catalogIds:[]},
+    basis:{primary:'Kabwe 1 (Broken Hill) cranium, adult, probably male, about 1,280 cc',also:['Mauer 1 mandible (type)','Boxgrove tibia'],catalogIds:['kabwe-1']},
+    treeIconSpecimen:"Kabwe 1 (PA E 686)",treeIconEvidenceClass:'C',treeIconMediaKind:'specimen-photo',
     individual:'one adult male (Kabwe 1 is usually read as male)',
     brain:'about 1,100–1,400 cc (Kabwe 1 about 1,280 cc)',
     body:'tall and robust: about 170–180 cm and 70–90 kg (Boxgrove tibia; verify)',
@@ -193,6 +205,7 @@ export const TAXA:TaxonBrief[]=[
     id:'neanderthal',name:'Homo neanderthalensis',short:'Neanderthal',
     ageText:'about 430,000–40,000 years ago (Middle to Late Pleistocene)',region:'Europe and western to central Asia',
     basis:{primary:'Neanderthal 1 (Feldhofer, adult male), compared with La Chapelle-aux-Saints 1',also:['Vindija Neanderthals','Kebara 2'],catalogIds:['neanderthal-1','vindija-1']},
+    treeIconSpecimen:"Feldhofer 1",treeIconEvidenceClass:'C',treeIconMediaKind:'specimen-photo',
     individual:'one adult male (Neanderthal 1)',
     brain:'about 1,200–1,750 cc (mean about 1,450–1,500)',
     body:'males about 164–168 cm and 64–77 kg; stocky, with a broad chest and relatively short forearms and shins',
@@ -210,6 +223,7 @@ export const TAXA:TaxonBrief[]=[
     id:'sapiens',name:'Homo sapiens (early anatomically modern humans)',short:'H. sapiens',
     ageText:'from about 315,000 years ago to the present; this image depicts an early anatomically modern human of about 100,000–90,000 years ago',region:'Africa, then the Levant and worldwide; this image: Qafzeh, Israel',
     basis:{primary:'Qafzeh 6 (early anatomically modern human, about 100,000–90,000 years old), compared with Jebel Irhoud 1 and Qafzeh 9',also:['Jebel Irhoud (about 315,000 years old)','Omo Kibish I'],catalogIds:['qafzeh-6','jebel-irhoud']},
+    treeIconSpecimen:"Qafzeh 6",treeIconEvidenceClass:'C',treeIconMediaKind:'cast-photo',
     individual:'one adult; sex of the specimen not asserted here — draw an adult male as a visual convention (verify in the specimen record)',
     brain:'modern-like (about 1,300–1,600 cc)',
     body:'about 165–180 cm; slender to moderately robust skeleton (verify)',

@@ -29,7 +29,13 @@ const PLATE_RULES='Neutral dark-grey background, even lighting, scale bar in cen
 
 const SERIES:Series[]=[
   {code:'S01',title:t=>`${t.short}: tree avatar`,role:'tree-thumbnail',kind:'context-schematic',cls:'B',wave:1,fmt:'square',
-    brief:t=>`Render of the primary cranium (${t.basis.primary}) in lateral view, square crop, identical camera, light and background preset for all 11 core taxa, legible at 36 px. Built from a licensed scan or cast photograph (see S04 sources); no AI. Must differ visibly from the portrait.`},
+    brief:t=>{
+      const specimen=t.treeIconSpecimen??t.basis.primary
+      const sourceType=t.treeIconEvidenceClass==='B'?'licensed scan-based rendering or published reconstruction':'licensed fossil or cast photograph'
+      return t.noCranium
+        ? `Use the ${sourceType} of ${specimen}. Orrorin has no known cranium: show the complete proximal femur fragment vertically, never a skull or face. Preserve the source morphology; no invented anatomy, labels, text, or watermark.`
+        : `Use the ${sourceType} of ${specimen}; do not synthesize or alter anatomy. Center the documented specimen view on a neutral square background, legible at 48 px; no labels, text, or watermark.`
+    }},
   {code:'S02',title:t=>`${t.short}: portrait`,role:'profile-portrait',kind:'reconstruction',cls:'D',wave:1,fmt:'portrait',
     brief:t=>t.noCranium?'Bone-inventory silhouette (no face is rendered because no cranium exists). Prompt provided.':'Scientific facial reconstruction from the cranium. Prompt provided. Requires reference renders (S04/S05), assumptions sheet and review.'},
   {code:'S03',title:t=>`${t.short}: dossier hero`,role:'dossier-hero',kind:'reconstruction',cls:'D',wave:2,fmt:'hero',
@@ -113,6 +119,7 @@ const PROMPT_FILE=(taxonId:string)=>`prompts/${taxonId}.md`
 function statusFor(taxon:TaxonBrief,series:string):{status:RowStatus;reason:string}{
   if(series.startsWith('L')&&!taxon.lithics) return {status:'NOT-APPLICABLE',reason:taxon.noLithicsReason}
   if(series==='S11'&&!taxon.behavior) return {status:'NOT-APPLICABLE',reason:'No source-supported behaviour for this taxon; revisit only when evidence is registered.'}
+  if(taxon.noCranium&&(series==='S04'||series==='S05')) return {status:'NOT-APPLICABLE',reason:'No cranium is known for this taxon; do not create frontal or lateral cranial images.'}
   if(taxon.basis.catalogIds.length===0) return {status:'BLOCKED-NO-SPECIMEN',reason:'No specimen record exists in content/specimens.ts yet; no image may be made before it exists.'}
   return {status:'TODO',reason:''}
 }
@@ -124,7 +131,11 @@ export function buildCatalog():CatalogRow[]{
     for(const series of SERIES){
       const format=fmtOf(series.fmt)
       const {status,reason}=statusFor(taxon,series.code)
-      rows.push({code:`${taxon.id}.${series.code}`,taxonId:taxon.id,series:series.code,title:series.title(taxon),role:series.role,mediaKind:series.kind,evidenceClass:series.cls,wave:series.wave,ratio:format.ratio,size:format.size,status,statusReason:reason,specimenRef,brief:series.brief(taxon),promptFile:series.cls==='D'&&status!=='NOT-APPLICABLE'?PROMPT_FILE(taxon.id):''})
+      const isTreeIcon=series.code==='S01'
+      const evidenceClass=isTreeIcon?(taxon.treeIconEvidenceClass??series.cls):series.cls
+      const mediaKind=isTreeIcon?(taxon.treeIconMediaKind??series.kind):series.kind
+      const rowSpecimenRef=isTreeIcon?(taxon.treeIconSpecimen??taxon.basis.primary):specimenRef
+      rows.push({code:`${taxon.id}.${series.code}`,taxonId:taxon.id,series:series.code,title:series.title(taxon),role:series.role,mediaKind,evidenceClass,wave:series.wave,ratio:format.ratio,size:format.size,status,statusReason:reason,specimenRef:rowSpecimenRef,brief:series.brief(taxon),promptFile:evidenceClass==='D'&&status!=='NOT-APPLICABLE'?PROMPT_FILE(taxon.id):''})
     }
     for(const extra of EXTRAS.filter(item=>item.taxonId===taxon.id)){
       const format=fmtOf(extra.fmt)
