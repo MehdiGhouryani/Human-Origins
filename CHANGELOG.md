@@ -164,3 +164,8 @@
 - Updated the duplicate performance-budget test to match the explicit frozen-graph boundary: Home and Species TBT remain visible in the baseline, but only non-graph mobile routes (About, Compare, Migration) are gated below 200 ms until graph changes are explicitly reopened.
 - Current mobile TBT medians: Home 220 ms (20 ms over target), Species 184 ms, Migration 172 ms, Compare 144 ms, About 111 ms. Phase 7.2 remains open; no performance acceptance is claimed for Home.
 - The owner-pinned fix plan remains byte-identical; this measured progress is recorded here until an explicit owner decision authorizes refreshing its SHA-256 pin.
+
+### 2026-12-12 — Species media delivery regression checks
+- Added Chromium E2E coverage that decodes all 18 species navigator thumbnails and the default Inspector portrait, checks all 11 SVG tree-icon asset URLs return HTTP 200, and verifies the Neanderthal dossier portrait decodes.
+- The tests intentionally describe the built-in media as schematic placeholders. A successful load proves asset delivery, not scientific authenticity; real fossil photographs/reconstructions still require source, licence, credit and review metadata.
+

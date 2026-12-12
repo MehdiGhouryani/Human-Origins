@@ -42,6 +42,54 @@ test('all eighteen species chips select their own profile', async({page})=>{
   }
 })
 
+// These built-in assets are explicitly schematic placeholders, not fossil photographs or anatomical reconstructions.
+// This browser check verifies delivery/decoding only; scientific imagery needs a separate source and rights review.
+test('all species thumbnails, graph icons and the selected profile image load',async({page})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('/')
+  const thumbnails=page.locator('.taxon-chip-thumb img')
+  await expect(page.locator('.taxon-chip')).toHaveCount(18)
+  await expect(thumbnails).toHaveCount(18)
+
+  for(let index=0;index<18;index++){
+    const image=thumbnails.nth(index)
+    await image.scrollIntoViewIfNeeded()
+    await expect.poll(()=>image.evaluate(element=>{
+      const img=element as HTMLImageElement
+      return img.complete&&img.naturalWidth>0&&img.naturalHeight>0
+    }),{timeout:10000}).toBe(true)
+  }
+  await expect(page.locator('.taxon-chip-thumb .media-image-fallback')).toHaveCount(0)
+
+  const profileImage=page.locator('img.species-media-image')
+  await expect(profileImage).toHaveCount(1)
+  await expect.poll(()=>profileImage.evaluate(element=>{
+    const img=element as HTMLImageElement
+    return img.complete&&img.naturalWidth>0&&img.naturalHeight>0
+  }),{timeout:10000}).toBe(true)
+
+  await settledGraphTaxonIds(page)
+  const graphImages=page.locator('.atlas-graph-canvas:visible .atlas-graph-node image')
+  await expect(graphImages).toHaveCount(11)
+  const iconPaths=await graphImages.evaluateAll(elements=>elements.map(element=>(element as SVGImageElement).href.baseVal))
+  for(const path of iconPaths){
+    expect(path).toMatch(/^\\/assets\\/species\\/samples\\/[^/]+-icon\\.webp$/)
+    const response=await page.request.get(new URL(path,page.url()).toString())
+    expect(response.status(),path).toBe(200)
+  }
+})
+
+test('the Neanderthal species-page portrait loads and decodes',async({page})=>{
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('/species/neanderthal')
+  const portrait=page.locator('img.dossier-portrait-image')
+  await expect(portrait).toHaveCount(1)
+  await expect.poll(()=>portrait.evaluate(element=>{
+    const img=element as HTMLImageElement
+    return img.complete&&img.naturalWidth>0&&img.naturalHeight>0
+  }),{timeout:10000}).toBe(true)
+})
+
 test('all eleven main-path taxa on the graph select their own profile', async({page})=>{
   await page.setViewportSize({width:1440,height:900})
   await page.goto('/')
