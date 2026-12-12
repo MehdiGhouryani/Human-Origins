@@ -74,7 +74,7 @@ const report={
   measurement:'Concatenated UTF-8 bytes from initial type-1 self.__next_f.push chunks embedded in the document HTML. This is not compressed HTTP transfer size and excludes later RSC navigation requests.',
   scenarios,
 }
-const output=JSON.stringify(report,null,2)+'\\n'
+const output=JSON.stringify(report,null,2)+'\n'
 if(options.out){
   const target=resolve(options.out)
   mkdirSync(dirname(target),{recursive:true})

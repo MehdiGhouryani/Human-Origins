@@ -36,7 +36,7 @@ export function extractInitialFlight(html){
     const markerIndex=html.indexOf(MARKER,cursor)
     if(markerIndex===-1) break
     let start=markerIndex+MARKER.length
-    while(/\\s/.test(html[start]??'')) start++
+    while(/\s/.test(html[start]??'')) start++
     if(html[start]!=='[') throw new Error('Malformed Next Flight push: expected an array argument.')
     const end=findArrayEnd(html,start)
     if(end===-1) throw new Error('Malformed Next Flight push: unterminated array argument.')
