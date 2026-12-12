@@ -82,7 +82,7 @@ describe('slot gallery (admin preview)',()=>{
     const s=states([],true,'orrin')
     const markup=html(<SlotGallery states={s} extras={[]} adminPreview={true}/>)
     expect(markup).toContain('On hold')
-    expect(markup).toContain('specimen record')
+    expect(markup).toContain('specimen basis')
     expect(markup).not.toContain('/admin/media/slots?slot=orrin')
   })
 })
