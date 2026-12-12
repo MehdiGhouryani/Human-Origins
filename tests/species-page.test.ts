@@ -143,6 +143,39 @@ describe('species page rules',()=>{
   })
 })
 
+describe('stone-tool evidence coverage',()=>{
+  const section=(taxonId:string)=>speciesPages[taxonId].sections.find(item=>item.id==='stone-tools')!
+  const sectionText=(taxonId:string)=>section(taxonId).blocks.map(block=>block.type==='paragraph'?block.text:'').join(' ')
+
+  it('describes Oldowan technology without assigning every assemblage to Homo habilis',()=>{
+    const text=sectionText('habilis')
+    expect(text).toContain('Oldowan')
+    expect(text).toContain('OH 65')
+    expect(text).toContain('Paranthropus boisei')
+    expect(JSON.stringify(section('habilis'))).toContain('pub-williams-2025')
+    expect(JSON.stringify(section('habilis'))).toContain('pub-stollhofen-2021')
+  })
+
+  it('documents Mousterian variability, Levallois methods and the hafting debate',()=>{
+    const text=sectionText('neanderthal')
+    expect(text).toContain('Mousterian')
+    expect(text).toContain('Levallois')
+    expect(text).toContain('Skhul')
+    expect(text).toContain('birch tar')
+    expect(JSON.stringify(section('neanderthal'))).toContain('pub-ekshtain-2019')
+    expect(JSON.stringify(section('neanderthal'))).toContain('pub-schmidt-2019')
+  })
+
+  it('distinguishes Still Bay and Howiesons Poort technologies in Homo sapiens',()=>{
+    const text=sectionText('sapiens')
+    expect(text).toContain('Still Bay')
+    expect(text).toContain('Howiesons Poort')
+    expect(text).toContain('arrow tips')
+    expect(JSON.stringify(section('sapiens'))).toContain('pub-villa-2009')
+    expect(JSON.stringify(section('sapiens'))).toContain('pub-lombard-2011')
+  })
+})
+
 describe('registered pages',()=>{
   it('validate against the real registry (none yet is fine)',()=>{
     const context=makeContext({taxonIds:new Set(taxa.map(taxon=>String(taxon.id))),publications:publicationsById,scientificNames:Object.fromEntries(taxa.map(taxon=>[String(taxon.id),taxon.taxonomy.scientificName])),now:new Date()})

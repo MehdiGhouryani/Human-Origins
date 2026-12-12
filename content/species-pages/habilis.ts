@@ -4,7 +4,7 @@ import type {SpeciesPageContent} from '../../domain/species-page'
  * Homo habilis. Every statement cites a reference from content/publications.ts. Where the sources used here do not
  * give a value, the text says so; no value is estimated. Whether the OH 7 type and related specimens form one species,
  * and how close the species is to Australopithecus, are disputed; the page states the positions and does not decide.
- * Reviewed 2026-10-13.
+ * Reviewed 2026-12-12.
  */
 export const habilisPage:SpeciesPageContent={
   taxonId:'habilis',
@@ -36,7 +36,8 @@ export const habilisPage:SpeciesPageContent={
       {type:'paragraph',text:'The sources used on this page give no verified cranial capacity for *Homo habilis*, so no volume is stated here. The dental evidence is used for the affinities of the species (Davies et al. 2024). The sources used on this page do not describe its cognition or behaviour beyond what is recorded in the tool and butchery evidence (Stancampiano et al. 2022). The authors of the dental study use dentine crown shape and size to characterise the species, not its cognition (Davies et al. 2024). This rests on one study.',refs:['pub-davies-2024','pub-stancampiano-2022'],singleSource:true},
     ]},
     {id:'stone-tools',blocks:[
-      {type:'paragraph',text:'The AGS site at Olduvai Gorge is dated to 1.84 million years ago and is described as a seasonally waterlogged, largely unvegetated lakeside site near an ephemeral freshwater river (Stancampiano et al. 2022). The authors report that hominins there performed butchering activities similar to those at other Bed I sites, and they did not need the shelter of trees (Stancampiano et al. 2022). The abstract does not name the species that made the butchery marks, so the page attributes no stone tool industry to *Homo habilis* from this study. The abstract reports butchery marks at a Bed I site and does not name the species that made them (Stancampiano et al. 2022). This rests on one study.',refs:['pub-stancampiano-2022'],singleSource:true},
+      {type:'paragraph',text:'At Olduvai’s AGS site, dated to 1.84 million years ago, butchery activity is documented at a seasonally waterlogged lakeside. The authors do not identify the responsible taxon, so this site alone does not attribute a toolkit to *Homo habilis* (Stancampiano et al. 2022).',refs:['pub-stancampiano-2022'],singleSource:true},
+      {type:'paragraph',text:'Oldowan assemblages at Olduvai include cobble cores, choppers, flakes, retouched flakes and hammerstones; flakes supplied sharp cutting edges, while many core forms are by-products of flake production (Toth and Schick 2009; Stollhofen et al. 2021). At OLAPP Trench 57/65, an *H. habilis* maxilla (OH 65) was found with Oldowan artefacts and butchery-marked bones, but association does not prove who made them. A 2025 review identifies early *Homo* and *Paranthropus boisei* as leading candidates and concludes that no definitive taxonomic attribution is available (Stollhofen et al. 2021; Williams et al. 2025).',refs:['pub-toth-schick-2009','pub-stollhofen-2021','pub-williams-2025']},
     ]},
     {id:'environment-diet',blocks:[
       {type:'paragraph',text:'Stancampiano and colleagues reconstruct the environment at AGS from fossil biomarkers and their carbon isotope values (Stancampiano et al. 2022). The site was a lakeside setting with C4 grasses, and it contrasts with the other anthropogenic sites at Olduvai Gorge in its sparse vegetation (Stancampiano et al. 2022). The sources used here do not reconstruct the diet of *Homo habilis*, so the diet is not stated on this page. The abstract of the AGS study does not report diet, and its isotope values are used to reconstruct vegetation, not hominin food (Stancampiano et al. 2022).',refs:['pub-stancampiano-2022','pub-davies-2024']},
@@ -59,5 +60,5 @@ export const habilisPage:SpeciesPageContent={
     {text:'The stature, body mass, cranial capacity, locomotion and diet of *Homo habilis* are not established in the sources used on this page.',refs:['pub-davies-2024','pub-spoor-2015']},
     {text:'Whether the early Homo mandible LD 350-1 belongs to the species is not stated by its authors (Villmoare et al. 2015).',refs:['pub-villmoare-2015']},
   ],
-  reviewedOn:'2026-10-13',
+  reviewedOn:'2026-12-12',
 }

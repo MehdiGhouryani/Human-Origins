@@ -2,7 +2,7 @@ import type {SpeciesPageContent} from '../../domain/species-page'
 
 /**
  * Homo sapiens. Every statement cites a reference from content/publications.ts. Where the sources used here do not
- * give a value, the text says so; no value is estimated. Reviewed 2026-10-13.
+ * give a value, the text says so; no value is estimated. Reviewed 2026-12-12.
  */
 export const sapiensPage:SpeciesPageContent={
   taxonId:'sapiens',
@@ -34,7 +34,8 @@ export const sapiensPage:SpeciesPageContent={
       {type:'paragraph',text:'Neubauer and colleagues used computed tomography scans to analyse endocranial casts of 20 *Homo sapiens* fossils from different periods (Neubauer et al. 2018). Brain size in early *Homo sapiens* already fell within the range of present-day humans about 300,000 years ago. Brain shape changed more slowly: it reached present-day human variation between about 100,000 and 35,000 years ago, after other craniofacial features had become modern. The authors state that this process started only after other key features of craniofacial morphology appeared modern, and that it paralleled the emergence of behavioural modernity as seen from the archaeological record (Neubauer et al. 2018). The authors state that their findings are consistent with important genetic changes affecting early brain development within the *Homo sapiens* lineage (Neubauer et al. 2018).',refs:['pub-neubauer-2018'],singleSource:true},
     ]},
     {id:'stone-tools',blocks:[
-      {type:'paragraph',text:'The Jebel Irhoud remains are associated with Middle Stone Age artefacts, including fire-heated flint. Thermoluminescence dating places the artefacts and fossils at 315 ± 34 thousand years ago (Richter et al. 2017). Richter and colleagues argue that the emergence of *Homo sapiens* and of the Middle Stone Age are close in time, which suggests a larger, potentially pan-African origin for both (Richter et al. 2017). Richter and colleagues describe the artefacts as directly associated with the new remains of *Homo sapiens* (Richter et al. 2017).',refs:['pub-richter-2017'],singleSource:true},
+      {type:'paragraph',text:'The Jebel Irhoud remains are associated with Middle Stone Age artefacts, including fire-heated flint. Thermoluminescence dating places the artefacts and fossils at 315 ± 34 thousand years ago (Richter et al. 2017). The artefacts are directly associated with the *Homo sapiens* remains (Richter et al. 2017).',refs:['pub-richter-2017'],singleSource:true},
+      {type:'paragraph',text:'Later Middle Stone Age traditions were regionally diverse. At Blombos Cave, Still Bay bifacial points were made through staged percussion, and evidence indicates that some were hafted as spear tips (Villa et al. 2009). In the Howiesons Poort, small backed blades and segments formed parts of composite weapons; use-trace work at Sibudu suggests some quartz-backed pieces served as arrow tips (Lombard 2011). These are regional tool traditions, not one universal *Homo sapiens* toolkit.',refs:['pub-villa-2009','pub-lombard-2011']},
     ]},
     {id:'environment-diet',blocks:[
       {type:'paragraph',text:'The sources used here do not reconstruct the environment or diet of the Jebel Irhoud people, so neither is stated on this page. The Irhoud 3 mandible was dated with a tooth to 286 ± 32 thousand years ago, using a recalculated uranium-series with electron spin resonance age (Richter et al. 2017). This age supports the weighted average age of 315 ± 34 thousand years for the artefacts and the associated remains (Richter et al. 2017). The page does not infer environment or diet from the dating evidence. This rests on one study.',refs:['pub-richter-2017'],singleSource:true},
@@ -56,5 +57,5 @@ export const sapiensPage:SpeciesPageContent={
     {text:'The stature, body mass, locomotion and diet of early *Homo sapiens* are not established in the sources used on this page.',refs:['pub-hublin-2017']},
     {text:'The identity and age of the Apidima 1 cranium are the basis of the earliest Eurasian claim. The sources used here do not settle how many times early *Homo sapiens* dispersed out of Africa (Harvati et al. 2019).',refs:['pub-harvati-2019']},
   ],
-  reviewedOn:'2026-10-13',
+  reviewedOn:'2026-12-12',
 }

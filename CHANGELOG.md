@@ -174,3 +174,11 @@
 - Extended `audit:media` to cross-check every local media source and every local variant against both the on-disk `public/assets` tree and `public/assets/asset-manifest.json`. Missing files, paths escaping the assets directory, and unregistered variants now fail `qa:release` before browser tests.
 - This complements the browser E2E checks for all 18 navigator thumbnails, all 11 graph icons, the default Inspector image and the Neanderthal dossier portrait.
 
+
+### 2026-12-12 — Species stone-tool content completion
+- Expanded the *Homo habilis* stone-tools section with Oldowan core-and-flake technology, the OH 65 / OLAPP association, and the current uncertainty over toolmaker attribution. It does not claim that association proves *H. habilis* made every Oldowan assemblage.
+- Expanded the Neanderthal section with regional Mousterian variability, Levallois and Quina/discoidal systems, the Skhul early-*H. sapiens* caveat, and the experimental debate over birch-tar adhesives.
+- Expanded the *Homo sapiens* section beyond Jebel Irhoud to cover Still Bay bifacial points and Howiesons Poort backed tools, with site- and period-specific wording rather than a universal toolkit claim.
+- Added nine verified publication records and regression tests for these distinctions. The stone-tool sections were already present on all 11 species pages; this change fills content gaps rather than duplicating sections.
+- Actual tool photographs/artefact plates are still absent from the published asset manifest. Existing L1–L3 slots remain governed by specimen/source and licence checks; no AI-generated image is presented as a real archaeological artefact.
+
