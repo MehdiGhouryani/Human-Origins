@@ -557,7 +557,7 @@ const rawSites=[
   {
     "id": "blombos-cave",
     "name": "Blombos Cave",
-    "lon": 21.9667,
+    "lon": 21.2167,
     "lat": -34.4167,
     "ageKa": 90,
     "ageLabel": "~105–70 ka (multiple MSA phases)",
