@@ -1,19 +1,15 @@
 'use client'
 import {ExternalLink,MapPin,CalendarDays,Database,Box,Building2,FileText,MapPinned} from 'lucide-react'
-import {useMemo,useState} from 'react'
-import type {ExplorerSpecies as Species} from '../features/explorer/types'
-import {getExplorerSpecimensForTaxon} from '../features/explorer/selectors'
-import type {ExplorerBootstrap} from '../features/explorer/bootstrap'
-import type {ExplorerResearchData} from '../features/explorer/research-data'
+import {useState} from 'react'
+import type {ExplorerSpecimen} from '../features/explorer/types'
 
-type Props={bootstrap:ExplorerBootstrap;species:Species;onRevealSite?:(siteId:string)=>void;researchData?:ExplorerResearchData}
+type Props={records:readonly ExplorerSpecimen[];speciesName:string;onRevealSite?:(siteId:string)=>void}
 
-export default function SpecimenGallery({bootstrap,species,onRevealSite,researchData}:Props){
- const records=useMemo(()=>getExplorerSpecimensForTaxon(bootstrap,species.id,researchData),[bootstrap,species.id,researchData])
+export default function SpecimenGallery({records,speciesName,onRevealSite}:Props){
  const [selected,setSelected]=useState(records[0]?.id ?? '')
  const active=records.find(r=>r.id===selected) ?? records[0]
  if(!records.length) return <div className="specimen-empty"><Database size={16}/><strong>No specimen-level records linked yet.</strong><p>The species record is intentionally kept separate from unverified specimen claims. Add a source-backed specimen when an institutional record is available.</p></div>
- return <section className="specimen-gallery" aria-label={`Specimen records for ${species.name}`}>
+ return <section className="specimen-gallery" aria-label={"Specimen records for "+speciesName}>
    <div className="specimen-head"><div><span>SPECIMEN-LEVEL RECORDS</span><h3>Fossils & source records</h3></div><b>{records.length} records</b></div>
    <div className="specimen-feature">
     <div className="specimen-image specimen-archive-panel">

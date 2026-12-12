@@ -205,14 +205,14 @@ export default async function SpeciesPage({params}:Params){
 
     <section className="dossier-section dossier-panel dossier-fold" aria-labelledby="panel-evidence-h">
       <ResponsiveDetails id="panel-evidence" summary={<h2 id="panel-evidence-h">Evidence and relationships</h2>}>
-        <EvidenceGraph bootstrap={bootstrap} species={species} researchData={researchData}/>
+        <EvidenceGraph speciesName={species.name} records={evidence} sources={researchData?.sources??[]} siteContexts={researchData?.siteContexts??[]}/>
         <RelationshipHypotheses bootstrap={bootstrap} species={species}/>
       </ResponsiveDetails>
     </section>
 
     <section className="dossier-section dossier-panel dossier-fold" aria-labelledby="panel-specimens-h">
       <ResponsiveDetails id="panel-specimens" summary={<h2 id="panel-specimens-h">Specimens and records</h2>}>
-        <SpecimenGallery bootstrap={bootstrap} species={species} researchData={researchData}/>
+        <SpecimenGallery speciesName={species.name} records={specimens}/>
       </ResponsiveDetails>
     </section>
 
