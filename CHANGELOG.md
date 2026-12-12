@@ -21,6 +21,11 @@
 
 ### Performance and accessibility (phase 7, in progress)
 ### Performance baseline refresh (phase 7.1–7.2, in progress)
+### Initial React Flight measurement (phase 7.1 acceptance, diagnostic)
+- Added `npm run audit:react-flight` to inspect the actual initial App Router Flight model embedded in the production HTML for Home and the Neanderthal species page. It extracts Next's type-1 `self.__next_f.push` chunks, measures their concatenated UTF-8 payload bytes, and reports HTML and standalone gzip diagnostics separately.
+- The performance workflow now captures this report alongside the five-run baseline and CPU profiles. The diagnostic records the 160 KiB Home and 120 KiB species budgets but does not fail the build yet: the first production measurements must be reviewed before turning those targets into a gate.
+- Scope is explicit: initial document Flight only; it does not count separately navigated RSC requests, HTML outside the Flight model, client JavaScript, or compressed HTTP transfer. No data flow or rendered UI changes.
+
 - Refreshed the tracked eight-route Chromium baseline from the successful five-run production workflow #81, measured on main commit `5ea45087955c4fec9131a2898251de7736256ae1` (Linux x64, Intel Xeon 6975P-C, Node 22.23.5). The JSON retains all five LCP/TBT samples, per-route script chunk byte totals, and CLS source rectangles.
 - Added regression coverage for baseline provenance, route/sample completeness, byte accounting, CLS attribution, HTML under 150 KiB, non-graph mobile TBT under 200 ms (Compare 65 ms, Migration 81 ms, About 60 ms), and font transfer not exceeding the tracked reference. Home and species remain excluded from the TBT gate because their evolutionary graph is frozen.
 - The Evidence progressive-disclosure E2E test now checks source and time-landmark disclosure only. Its former 25-control assertion belonged to phase 10, not this functional test; the refreshed baseline records 28 visible desktop controls, and the phase-10 target remains open rather than being hidden or declared met.

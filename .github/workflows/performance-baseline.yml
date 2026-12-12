@@ -34,6 +34,7 @@ on:
       - 'scripts/perf-profile.mjs'
       - 'scripts/audit-bootstrap-payload.mjs'
       - 'scripts/audit-bootstrap-payload-entry.ts'
+      - 'scripts/audit-react-flight.mjs'
       - 'scripts/lib/**'
       - '.nvmrc'
       - 'tsconfig.json'
@@ -86,6 +87,9 @@ jobs:
           echo "Production server did not become ready." >&2
           exit 1
 
+      - name: Measure initial React Flight payload
+        run: npm run audit:react-flight -- --base http://127.0.0.1:3000 --out "$RUNNER_TEMP/react-flight.json"
+
       - name: Measure five-run performance medians
         run: npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out tests/perf/baseline.json
 
@@ -100,6 +104,7 @@ jobs:
           path: |
             tests/perf/baseline.json
             ${{ runner.temp }}/bootstrap-payload.json
+            ${{ runner.temp }}/react-flight.json
             ${{ runner.temp }}/performance-profile.json
             .next/build-manifest.json
             .next/app-build-manifest.json
