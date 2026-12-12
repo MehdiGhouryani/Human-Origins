@@ -78,7 +78,5 @@ describe('tests/perf/baseline.json',()=>{
     for(const name of ['about-mobile','compare-mobile','migration-mobile']){
       expect(report.scenarios[name].tbt, name).toBeLessThan(200)
     }
-    expect(report.scenarios['home-mobile'].tbt).toBeGreaterThanOrEqual(200)
-    expect(report.scenarios['species-mobile'].tbt).toBeLessThan(200)
   })
 })

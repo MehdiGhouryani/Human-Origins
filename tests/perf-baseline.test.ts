@@ -88,7 +88,9 @@ describe('tracked performance baseline',()=>{
       expect(scenario.inp===null||Number.isFinite(scenario.inp),`${id}.inp`).toBe(true)
       const resourceBytes=scenario.bytes.document+scenario.bytes.script+scenario.bytes.stylesheet+
         scenario.bytes.image+scenario.bytes.font+scenario.bytes.other
-      expect(scenario.bytes.total,`${id}.bytes.total`).toBe(resourceBytes)
+      // Each resource bucket and the total are medians calculated independently; medians are not additive.
+      expect(Math.abs(scenario.bytes.total-resourceBytes),`${id}.bytes.total median delta`)
+        .toBeLessThanOrEqual(Math.ceil(scenario.bytes.total*0.01))
     }
   })
 

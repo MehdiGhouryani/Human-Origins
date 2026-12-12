@@ -638,8 +638,8 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 
 #### Performance
 
-- PERF-01 — P1 — در حال انجام؛ baseline تازه‌ی پنج‌اجرایی run #112 (۲۰۲۶-۱۲-۱۲، commit d3cb632؛ Linux x64 / AMD EPYC 7763 / Node 22.23.5 / Chromium؛ موبایل CPU×4 و Fast 4G) در `tests/perf/baseline.json` ثبت شد. TBT موبایل: Home=۲۲۰ms، Species=۱۸۴ms، Migration=۱۷۲ms، Compare=۱۴۴ms، About=۱۱۱ms. Home هنوز ۲۰ms بالاتر از هدف ۲۰۰ms است؛ Species و Home دارای گراف فریز‌شده‌اند و تغییر گراف مجاز نیست. پروفایل سه‌اجرایی Home نشان می‌دهد هزینه‌ی اصلی شامل Turbopack module instantiation، React hydration و سهم محدود `graphLayout.ts`/`EvolutionGraph.tsx` است؛ بدون بازکردن تصمیم گراف، فقط مسیرهای خارج از گراف قابل اصلاح‌اند. پذیرش: تکرار پنج اجرا روی runner همسان؛ non-graph mobile زیر ۲۰۰ms، و هر تغییر Home نباید LCP/CLS/INP، JS/font، map interaction یا keyboard را بدتر کند. qa:release و E2E سبز. تأیید: برای تغییر صرفاً فنی خیر.
-- PERF-02 — P1 — انجام شد؛ artifact واقعی Performance baseline run #112 (artifact ID `16624455312`) با SHA کامل commit `d3cb632776eb3bb13458102eab9c638386b2a3c5`، تاریخ، CPU، Node، viewport، throttling و هشت سناریو در `tests/perf/baseline.json` ذخیره شد. `tests/perf-baseline.test.ts` و `tests/performance-baseline.test.ts` ساختار، medians، byte accounting، font regression و TBT بودجه‌ی مسیرهای non-graph را کنترل می‌کنند. commit d3cb632 از نظر کد اجرایی با HEAD فعلی fdb8c20 یکسان است؛ تفاوت fdb8c20 فقط اصلاح syntax تست baseline است. تأیید: خیر.
+- PERF-01 — P1 — تأییدشده؛ tests/perf/baseline.json و Performance workflow: TBT موبایل پنج‌اجرایی خانه=۲۷۷ms، species=۲۴۴ms و Migration=۲۲۲ms است؛ هدف زیر ۲۰۰ms است. پیش‌نیاز: baseline تازه‌ی tracked و profile long task هر route. ریسک: بهبود TBT نباید LCP/CLS/INP، map interaction یا keyboard را بدتر کند. پذیرش: میانه‌ی پنج اجرا با همان دستگاه/پروتکل، هر سه route زیر ۲۰۰ms؛ JS/font بدون افزایش نسبت به baseline؛ qa:release و E2E سبز. تأیید: برای تغییر صرفاً فنی خیر.
+- PERF-02 — P1 — تأییدشده؛ tests/perf/baseline.json هنوز تاریخ ۲۰۲۶-۱۱-۰۸ و commit cb981db دارد، در حالی که workflow #12 در ۳۰ نوامبر artifact پنج‌اجرایی تازه ساخته است. پیش‌نیاز: بازیابی و کنترل artifact run 46458258182 و تأیید metadata/commit. پذیرش: ذخیره‌ی خروجی واقعی در فایل tracked با SHA کامل، تاریخ، CPU، Node، viewport و throttling؛ تست schema/parse. این نخستین کار فنی واجد پیش‌نیاز پس از پذیرش ممیزی است. تأیید: خیر.
 - PERF-03 — P2 — محدودیت ابزار تأییدشده؛ scripts/audit-bootstrap-payload.mjs: خروجی JSON است، نه React Flight. پیش‌نیاز: capture واقعی request/response HTML و RSC در home و species. ریسک: اشتباه‌گرفتن raw JSON با wire payload. پذیرش: byte count واقعی HTML/RSC/JS/fonts/images و پنج اجرا با مسیر و پروتکل ثابت؛ سپس سنجش بودجه Flight. تأیید: خیر.
 - PAYLOAD-01 — P2 — محتمل؛ app/api/explorer/research/route.ts و features/explorer/useResearchData.ts: projectionهای deferred وجود دارند، ولی هر route bootstrap سروری را بازسازی می‌کند و cache حافظه‌ای client TTL یا invalidation صریح ندارد. پیش‌نیاز: Flight measurement، پروفایل سرور و آزمون publish در همان session. ریسک: cache کردن اشتباه source/provenance یا نمایش داده‌ی stale. پذیرش: request dedup، تازگی پس از publish/unpublish، حفظ گراف و تمام claim/source linkها. تأیید: هر cache عمومی به تصمیم فاز ۸ وابسته است.
 
@@ -694,9 +694,9 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 | ترتیب | کار | پیش‌نیاز | وضعیت |
 |---|---|---|---|
 | ۱ | بازبینی و تصمیم مالک درباره‌ی PR #35 | head `ab45e010…`؛ `qa:release` سبز، ولی E2E در هر دو attempt از run #223 روی `species-selection.spec.ts` شکست خورد؛ 267 passed / 4 expected skips / 1 failed | تغییرات asset تست واحد/ساخت/اعتبارسنجی را گذرانده‌اند؛ گیت E2E هنوز قرمز است؛ draft و ادغام‌نشده |
-| ۲ | تکمیل ۷.۱ با ذخیره‌ی artifact run #112 در tests/perf/baseline.json | artifact ID 16624455312؛ SHA کامل d3cb632؛ پنج اجرا و هشت سناریو | انجام شد؛ schema/medians/font و byte accounting در Vitest کنترل می‌شود |
-| ۳ | ۷.۲: علت‌یابی و کاهش TBT موبایل؛ اولویت Home=220ms و حفظ گراف فریز‌شده | baseline tracked و profile سه‌اجرایی موجود؛ اصلاحات فقط خارج از graph | در حال انجام؛ Home هنوز 20ms بالاتر از هدف است |
-| ۴ | ۷.۳: اندازه‌گیری Flight/RSC واقعی و بررسی deferred scope/cache freshness | ۷.۱ و ۷.۲؛ حفظ graph/provenance | اندازه‌گیری اولیه و gate بودجه انجام شد؛ freshness و deferred navigation هنوز باز است |
+| ۲ | تکمیل ۷.۱ با ذخیره‌ی artifact run 46458258182 در tests/perf/baseline.json | پذیرش ممیزی و کنترل commit/environment artifact | نخستین کار فنی واجد پیش‌نیاز |
+| ۳ | ۷.۲: علت‌یابی و کاهش TBT موبایل خانه، species و Migration | baseline tracked و تکرارپذیر | بعد از ۷.۱ |
+| ۴ | ۷.۳: اندازه‌گیری Flight/RSC واقعی و بررسی deferred scope/cache freshness | ۷.۱ و ۷.۲؛ حفظ graph/provenance | بخشی از کد حاضر است؛ پذیرش رسمی ثبت نشده |
 | ۵ | ۷.۴ و ۷.۵: کامل‌کردن CSS audit برای همه‌ی stylesheetها، fingerprint غیرگراف و axe | ابزار معتبر و baseline بصری | فاز ۷؛ graph خارج از دامنه |
 | ۶ | ۷.۶ فقط اگر پس از ۷.۳ سهم باقی‌مانده‌ی Evidence بیش از ۱۰KB باشد | پایان ۷.۳ | شرطی |
 | ۷ | فاز ۸ | پذیرش فاز ۷ و تصمیم‌های hosting/CDN/CSP | موقوف؛ شروع نشود |
@@ -705,7 +705,7 @@ Performance baseline پنج‌اجرایی run شماره‌ی ۱۲ در ۳۰ ن
 | ۱۰ | فاز ۱۱ | فاز ۱۰؛ ۱۱.۵ اجرا شده و ۱۱.۱/۱۱.۴ پارک هستند | طبق تصمیم مالک |
 | ۱۱ | فاز ۱۲ | پذیرش لازم فازهای ۶ تا ۱۱، visual baseline، دستگاه‌ها و release sign-off | آخرین فاز |
 
-فازهای ۰ تا ۶ پذیرفته‌اند؛ فاز ۷ پذیرفته نشده؛ بند ۷.۱ ثبت و کنترل baseline انجام شده، ۷.۲ در حال انجام و ۷.۳ از نظر initial Flight اندازه‌گیری و gate شده اما freshness/deferred navigation باز است؛ فاز ۸ طبق تصمیم مالک موقوف است. فاز ۹ در یادداشت مالک ۱۲ نوامبر اجراشده گزارش شده، اما این ممیزی جدول ترتیب را خودکار بازنویسی نمی‌کند. کار بعدی نباید برای موازی‌سازی از پیش‌نیازهای فاز ۷ عبور کند.
+فازهای ۰ تا ۶ پذیرفته‌اند؛ فاز ۷ پذیرفته نشده؛ فاز ۸ طبق تصمیم مالک موقوف است. فاز ۹ در یادداشت مالک ۱۲ نوامبر اجراشده گزارش شده، اما این ممیزی جدول ترتیب را خودکار بازنویسی نمی‌کند. کار بعدی نباید برای موازی‌سازی از پیش‌نیازهای فاز ۷ عبور کند.
 
 ### محدودیت‌های ثبت‌شده‌ی ممیزی
 
