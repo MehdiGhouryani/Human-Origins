@@ -89,6 +89,18 @@ describe('image catalog',()=>{
     expect(blockedTaxa).toEqual(['heidelbergensis','orrin'])
   })
 
+  it('keeps archaeological tool slots open when the fossil specimen registry is incomplete',()=>{
+    const h=rows.filter(row=>row.taxonId==='heidelbergensis'&&/^L[123]$/.test(row.series))
+    expect(h.map(row=>row.status)).toEqual(['TODO','TODO','TODO'])
+    expect(rows.find(row=>row.code==='heidelbergensis.S02')?.status).toBe('BLOCKED-NO-SPECIMEN')
+  })
+
+  it('uses gallery semantics and source-matched key-tool image ratios',()=>{
+    expect(rows.find(row=>row.code==='habilis.L1')?.role).toBe('gallery')
+    const ratios=Object.fromEntries(rows.filter(row=>row.series==='L2').map(row=>[row.taxonId,row.ratio]))
+    expect(ratios).toMatchObject({habilis:'16:9',erectus:'1:2',heidelbergensis:'3:4',neanderthal:'4:3',sapiens:'9:8'})
+  })
+
   it('marks behaviour and stone-tool slots not-applicable exactly where no evidence is registered',()=>{
     const na=rows.filter(row=>row.status==='NOT-APPLICABLE').map(row=>row.code).sort()
     const expected=[

@@ -31,6 +31,7 @@ export function SlotFigure({state,sizes}:{state:SlotState;sizes:string}){
         <b className={`sp-class sp-class-${media.evidenceClass??'x'}`}>{labelOf(media)}</b>
         <span className="sp-figure-title">{title}</span>
         {media.specimenRef&&<span className="sp-figure-meta">{media.specimenRef}</span>}
+        {media.sourceUrl&&<a className="sp-figure-source" href={media.sourceUrl} target="_blank" rel="noreferrer">Open source record</a>}
         <span className="sp-figure-meta">{media.credit}{media.license?` · ${media.license}`:''}</span>
         {media.evidenceClass==='D'&&media.assumptions&&<details className="sp-assumptions">
           <summary>Assumptions</summary>

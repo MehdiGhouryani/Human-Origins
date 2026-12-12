@@ -7,7 +7,7 @@ export type HandoffRow={
   /** Slot id as the catalog knows it, e.g. `afarensis.S02`. */
   slotId:string
   taxonId:string
-  /** Slot code inside the taxon: S02, S03, S10, S11, X1. */
+  /** Slot code inside the taxon: S02, S03, S10, S11, L1–L3, X1. */
   code:string
   /** Path relative to the package root. */
   path:string
@@ -18,7 +18,7 @@ export type HandoffRow={
   state:HandoffState
 }
 
-const SLOT_ID=/^([a-z]+)\.((?:S\d{2}|X\d))(\(alt\))?$/
+const SLOT_ID=/^([a-z]+)\.((?:S\d{2}|L[123]|X\d))(\(alt\))?$/
 const INVENTORY_HEADING='## موجودی و نقطهٔ شروع هر فایل'
 
 /** Other tables of the hand-off (crop history, checksums) also start with a slot id, so only the inventory section is read. */
@@ -71,7 +71,7 @@ export function parseChecksums(markdown:string):Map<string,{bytes:number|null;sh
 /** Splits REFERENCE.md into `slotId -> the fenced prompt text` using its `### slot — title` headings. */
 export function parseBriefs(reference:string):Map<string,string>{
   const out=new Map<string,string>()
-  const heads=[...reference.matchAll(/^### ([a-z]+\.(?:S\d{2}|X\d))\b.*$/gm)]
+  const heads=[...reference.matchAll(/^### ([a-z]+\.(?:S\d{2}|L[123]|X\d))\b.*$/gm)]
   heads.forEach((head,index)=>{
     const end=index+1<heads.length?heads[index+1].index!:reference.length
     const body=reference.slice(head.index!+head[0].length,end)

@@ -19,7 +19,7 @@ export const CORE_TAXA_ORDER=TAXA.map(taxon=>taxon.id)
 
 const FORMAT={
   square:{ratio:'1:1',size:'512×512'},portrait:{ratio:'4:5',size:'1000×1250'},hero:{ratio:'16:9',size:'1920×1080'},
-  plate:{ratio:'4:3',size:'1600×1200'},vector:{ratio:'free (SVG)',size:'vector + 1600 px WebP fallback'},card:{ratio:'1.91:1',size:'1200×630'},
+  plate:{ratio:'4:3',size:'1600×1200'},widePlate:{ratio:'16:9',size:'1600×900'},tallPlate:{ratio:'1:2',size:'800×1600'},portraitPlate:{ratio:'3:4',size:'1200×1600'},nearSquarePlate:{ratio:'9:8',size:'1440×1280'},vector:{ratio:'free (SVG)',size:'vector + 1600 px WebP fallback'},card:{ratio:'1.91:1',size:'1200×630'},
 } as const
 
 type Series={code:string;title:(t:TaxonBrief)=>string;role:string;kind:MediaKindName;cls:EvidenceClass;wave:1|2|3;fmt:keyof typeof FORMAT;brief:(t:TaxonBrief)=>string}
@@ -111,7 +111,10 @@ const fmtOf=(key:keyof typeof FORMAT)=>FORMAT[key]
 const PROMPT_FILE=(taxonId:string)=>`prompts/${taxonId}.md`
 
 function statusFor(taxon:TaxonBrief,series:string):{status:RowStatus;reason:string}{
-  if(series.startsWith('L')&&!taxon.lithics) return {status:'NOT-APPLICABLE',reason:taxon.noLithicsReason}
+  if(series.startsWith('L')){
+    if(!taxon.lithics) return {status:'NOT-APPLICABLE',reason:taxon.noLithicsReason}
+    return {status:'TODO',reason:''}
+  }
   if(series==='S11'&&!taxon.behavior) return {status:'NOT-APPLICABLE',reason:'No source-supported behaviour for this taxon; revisit only when evidence is registered.'}
   if(taxon.basis.catalogIds.length===0) return {status:'BLOCKED-NO-SPECIMEN',reason:'No specimen record exists in content/specimens.ts yet; no image may be made before it exists.'}
   return {status:'TODO',reason:''}
@@ -137,7 +140,7 @@ export function buildCatalog():CatalogRow[]{
     const kind:MediaKindName='specimen-photo'
     const specimenRef=l?`${l.industry} — type sites: ${l.typeSites.join('; ')}`:''
     const specs:{n:number;title:string;cls:EvidenceClass;mk:MediaKindName;role:string;fmt:keyof typeof FORMAT;brief:string}[]=[
-      {n:1,title:`${taxon.short}: stone-tool kit (flat lay with scale)`,cls:'C',mk:kind,role:'behavior',fmt:'plate',
+      {n:1,title:`${taxon.short}: stone-tool kit (flat lay with scale)`,cls:'C',mk:kind,role:'gallery',fmt:'plate',
         brief:l?`Licensed photograph of dated artefacts from the ${l.industry}: ${l.kit.join('; ')}. Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: ${l.searchTerms.join(' | ')}. Attribution caution: ${l.attribution} ${SOURCE_ORDER}`:''},
       {n:2,title:`${taxon.short}: key tool type — ${l?l.keyType:'none'}`,cls:'C',mk:kind,role:'specimen-reference',fmt:'plate',
         brief:l?`Licensed photograph of one dated artefact (${l.keyType}), both faces, with a scale bar. Type sites: ${l.typeSites.join('; ')}. ${l.caution} ${SOURCE_ORDER}`:''},

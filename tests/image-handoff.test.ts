@@ -35,13 +35,14 @@ describe('parseInventory',()=>{
   it('reads only the inventory section, not the other tables that start with a slot id',()=>{
     const doc=`# x\n\n## موجودی و نقطهٔ شروع هر فایل\n${INVENTORY}\n## تاریخچهٔ برش و resize مرحلهٔ فنی\n| \`sapiens.S02\` | crop | a | b | c |\n`
     expect(parseInventory(doc).filter(row=>row.slotId==='sapiens.S02')).toHaveLength(0)
-    expect(parseInventory(doc)).toHaveLength(6)
+    expect(parseInventory(doc)).toHaveLength(7)
   })
   const rows=parseInventory(INVENTORY)
   const by=Object.fromEntries(rows.map(row=>[row.slotId+(row.state==='alternate'?'(alt)':''),row]))
   it('reads id, taxon, code, path and size',()=>{
     expect(by['sahelanthropus.S02']).toMatchObject({taxonId:'sahelanthropus',code:'S02',width:1000,height:1250,state:'import',path:'01_Sahelanthropus_tchadensis/S02_01_portrait.webp'})
     expect(by['sapiens.X1']).toMatchObject({code:'X1',state:'import'})
+    expect(by['neanderthal.L2']).toMatchObject({taxonId:'neanderthal',code:'L2',width:1600,height:1200,state:'import'})
   })
   it('never lets a suspended, forbidden, missing or alternate image through as importable',()=>{
     expect(by['orrin.S03'].state).toBe('suspended')

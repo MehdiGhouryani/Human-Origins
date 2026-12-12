@@ -185,3 +185,11 @@
 
 - Refreshed `public/assets/catalog-runtime-manifest.json` from the canonical runtime metadata after adding the nine verified references; fingerprint is `495475cd2fde21e2e8b661e4c99402e7`, and the publication count is 124.
 
+
+### 2026-12-12 — Licensed lithic source pipeline
+- Extended the image hand-off parser to recognise L1–L3 slot ids.
+- Separated archaeological evidence availability from the fossil specimen registry: documented lithic slots can be prepared when a taxon's fossil record is incomplete. This opens Heidelbergensis tool slots without unblocking fossil portraits.
+- Changed L1 from the misleading `behavior` role to `gallery`; matched key-tool image frames to five source photographs' native aspect ratios to prevent destructive centre crops.
+- Added five source-verified Wikimedia Commons artefact records and a class-C-only importer. It validates licence, credit, provenance and dimensions; records a SHA-256 at download time; creates CMS drafts only and never publishes.
+- Added source-record links to populated species-image captions. Real photographs still enter the public site only through the CMS.
+
