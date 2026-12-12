@@ -51,7 +51,10 @@ describe('graph traversal contracts',()=>{
     })
     expect(claimNode).toBeDefined()
     if(!claimNode) return
-    const sourceNode=nodesOfKind(graph,'source')[0]
+    const sourceId=contentCatalog.claims.find(c=>String(c.id)===claimNode.entityId)?.sourceIds[0]
+    const sourceNode=nodesOfKind(graph,'source').find(node=>node.entityId===String(sourceId))
+    expect(sourceNode).toBeDefined()
+    if(!sourceNode) return
     const path=findPath(graph,index,claimNode.id,sourceNode.id,{direction:'both',maxDepth:6})
     expect(path).toBeDefined()
     if(!path) return
