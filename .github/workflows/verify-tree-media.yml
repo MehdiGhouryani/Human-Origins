@@ -1,0 +1,32 @@
+name: Verify tree specimen media
+on:
+  pull_request:
+    paths:
+      - 'tools/images/tree-specimens.json'
+      - 'tools/images/import-tree-media.ts'
+      - 'tools/images/taxa.ts'
+      - 'tools/images/spec.ts'
+      - 'content/specimens.ts'
+      - 'content/sites.ts'
+      - 'content/sources.ts'
+      - 'content/media-slots.generated.ts'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run images:build
+      - name: Verify external source files and slot mappings
+        run: npm run images:import-tree -- --dry-run > tree-media-source-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tree-media-source-audit
+          path: tree-media-source-audit.json
+          if-no-files-found: error
