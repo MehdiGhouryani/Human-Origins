@@ -44,10 +44,15 @@ export function buildExplorerResearchData(
     const evidence=bootstrap.evidence.filter(item=>idOf(item.taxonId)===taxonId)
     const specimens=allSpecimens.filter(item=>idOf(item.taxonId)===taxonId)
     const occurrences=allOccurrences.filter(item=>idOf(item.taxonId)===taxonId)
+    const materialIds=new Set(specimens.map(item=>idOf(item.materialEntityId)))
+    const materialEntities=allMaterials.filter(item=>
+      materialIds.has(idOf(item.id))||idOf(item.taxonId??'')===taxonId,
+    )
     const siteIds=new Set<string>([
       ...evidence.map(item=>idOf(item.siteId)),
       ...specimens.map(item=>idOf(item.siteId)),
       ...occurrences.map(item=>idOf(item.siteId)),
+      ...materialEntities.flatMap(item=>item.siteId?[idOf(item.siteId)]:[]),
     ])
     const sites=allSites.filter(site=>
       site.relatedTaxonIds.some(id=>idOf(id)===taxonId)||siteIds.has(idOf(site.id)),
@@ -63,14 +68,13 @@ export function buildExplorerResearchData(
       ...evidence.flatMap(item=>item.sourceIds.map(idOf)),
       ...specimens.flatMap(item=>item.sourceIds.map(idOf)),
       ...occurrences.flatMap(item=>item.sourceIds.map(idOf)),
+      ...materialEntities.flatMap(item=>item.sourceIds.map(idOf)),
       ...sites.flatMap(item=>item.sourceIds.map(idOf)),
       ...relationships.flatMap(item=>item.sourceIds.map(idOf)),
     ])
     const sources=allSources.filter(item=>sourceIds.has(idOf(item.id)))
     const publicationIds=new Set(sources.map(item=>item.publicationId===undefined?'':idOf(item.publicationId)))
     const publications=allPublications.filter(item=>publicationIds.has(idOf(item.id)))
-    const materialIds=new Set(specimens.map(item=>idOf(item.materialEntityId)))
-    const materialEntities=allMaterials.filter(item=>materialIds.has(idOf(item.id)))
     const siteContexts=allSiteContexts.filter(item=>siteIds.has(idOf(item.siteId)))
 
     return Object.freeze({
