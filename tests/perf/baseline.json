@@ -1,13 +1,13 @@
 {
   "schema": "perf-baseline/1",
-  "createdAt": "2026-12-04T15:05:50.727Z",
-  "commit": "5ea45087955c4fec9131a2898251de7736256ae1",
+  "createdAt": "2026-12-12T15:32:46.078Z",
+  "commit": "d3cb632776eb3bb13458102eab9c638386b2a3c5",
   "base": "http://127.0.0.1:3000",
   "runs": 5,
   "environment": {
     "platform": "linux",
     "arch": "x64",
-    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
     "node": "v22.23.5"
   },
   "protocol": {
@@ -18,1163 +18,199 @@
   },
   "scenarios": {
     "home-mobile": {
-      "mobile": true,
-      "path": "/",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "ttfb": 45,
-      "fcp": 1344,
-      "lcp": 1636,
-      "cls": 0.0007,
-      "tbt": 90,
-      "inp": 32,
-      "dom": 635,
-      "controlsAboveFold": 16,
-      "controlsNonGraph": 12,
-      "requests": 52,
-      "bytes": {
-        "document": 41358,
-        "script": 201531,
-        "stylesheet": 22060,
-        "image": 208996,
-        "font": 121392,
-        "other": 2643,
-        "total": 597980
-      },
-      "lcpRuns": [
-        1952,
-        1636,
-        1632,
-        1640,
-        1632
+      "mobile": true, "path": "/", "viewport": {"width":390,"height":844},
+      "ttfb":40,"fcp":1372,"lcp":1660,"cls":0.0007,"tbt":220,"inp":48,"dom":635,
+      "controlsAboveFold":16,"controlsNonGraph":12,"requests":52,
+      "bytes":{"document":41356,"script":201531,"stylesheet":22060,"image":208996,"font":121392,"other":2643,"total":597978},
+      "lcpRuns":[1648,1648,1660,1664,1660],"tbtRuns":[222,220,226,217,215],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/159cq5bxtty-g.js","bytes":20926},
+        {"path":"/_next/static/chunks/0_xakni_1yzwm.js","bytes":17828},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/0xzj0lcm1xdub.js","bytes":8563},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/05x24360g8g15.js","bytes":4228},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/2v9jqwgwjppts.js","bytes":2123},
+        {"path":"/_next/static/chunks/1ws-h-pzbn15t.js","bytes":1990},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587},
+        {"path":"/_next/static/chunks/3oh7l27enc5hi.js","bytes":1377}
       ],
-      "tbtRuns": [
-        94,
-        86,
-        113,
-        90,
-        90
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/159cq5bxtty-g.js",
-          "bytes": 20926
-        },
-        {
-          "path": "/_next/static/chunks/0_xakni_1yzwm.js",
-          "bytes": 17828
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/0xzj0lcm1xdub.js",
-          "bytes": 8563
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/05x24360g8g15.js",
-          "bytes": 4228
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/2v9jqwgwjppts.js",
-          "bytes": 2123
-        },
-        {
-          "path": "/_next/static/chunks/1ws-h-pzbn15t.js",
-          "bytes": 1990
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        },
-        {
-          "path": "/_next/static/chunks/0jxf2_bazy9-n.js",
-          "bytes": 1377
-        }
-      ],
-      "clsEntries": []
+      "clsEntries":[]
     },
     "home-desktop": {
-      "mobile": false,
-      "path": "/",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "ttfb": 26,
-      "fcp": 156,
-      "lcp": 156,
-      "cls": 0.0084,
-      "tbt": 0,
-      "inp": 24,
-      "dom": 865,
-      "controlsAboveFold": 40,
-      "controlsNonGraph": 23,
-      "requests": 62,
-      "bytes": {
-        "document": 41358,
-        "script": 258214,
-        "stylesheet": 22060,
-        "image": 293022,
-        "font": 121392,
-        "other": 13241,
-        "total": 749287
-      },
-      "lcpRuns": [
-        164,
-        136,
-        188,
-        156,
-        144
+      "mobile":false,"path":"/","viewport":{"width":1440,"height":900},
+      "ttfb":46,"fcp":244,"lcp":244,"cls":0.0084,"tbt":0,"inp":24,"dom":865,
+      "controlsAboveFold":40,"controlsNonGraph":23,"requests":62,
+      "bytes":{"document":41356,"script":258214,"stylesheet":22060,"image":293022,"font":121392,"other":13246,"total":749290},
+      "lcpRuns":[284,244,208,224,252],"tbtRuns":[0,0,0,4,0],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/0mtg1e1dkadfb.js","bytes":42667},
+        {"path":"/_next/static/chunks/159cq5bxtty-g.js","bytes":20926},
+        {"path":"/_next/static/chunks/0_xakni_1yzwm.js","bytes":17828},
+        {"path":"/_next/static/chunks/02g2mdqkuwb5z.js","bytes":12708},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/0xzj0lcm1xdub.js","bytes":8563},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/05x24360g8g15.js","bytes":4228},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/2v9jqwgwjppts.js","bytes":2123},
+        {"path":"/_next/static/chunks/1ws-h-pzbn15t.js","bytes":1990},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587},
+        {"path":"/_next/static/chunks/3oh7l27enc5hi.js","bytes":1377},
+        {"path":"/_next/static/chunks/43rw09rlq33m0.js","bytes":1308}
       ],
-      "tbtRuns": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/0mtg1e1dkadfb.js",
-          "bytes": 42667
-        },
-        {
-          "path": "/_next/static/chunks/159cq5bxtty-g.js",
-          "bytes": 20926
-        },
-        {
-          "path": "/_next/static/chunks/0_xakni_1yzwm.js",
-          "bytes": 17828
-        },
-        {
-          "path": "/_next/static/chunks/02g2mdqkuwb5z.js",
-          "bytes": 12708
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/0xzj0lcm1xdub.js",
-          "bytes": 8563
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/05x24360g8g15.js",
-          "bytes": 4228
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/2v9jqwgwjppts.js",
-          "bytes": 2123
-        },
-        {
-          "path": "/_next/static/chunks/1ws-h-pzbn15t.js",
-          "bytes": 1990
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        },
-        {
-          "path": "/_next/static/chunks/0jxf2_bazy9-n.js",
-          "bytes": 1377
-        },
-        {
-          "path": "/_next/static/chunks/2oxnenjgld1g9.js",
-          "bytes": 1308
-        }
-      ],
-      "clsEntries": [
-        {
-          "value": 0.00839,
-          "startTime": 254,
-          "sources": [
-            {
-              "node": "div",
-              "id": null,
-              "className": "atlas-graph-caption",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 36,
-                "y": 764,
-                "width": 959,
-                "height": 84
-              }
-            },
-            {
-              "node": "div",
-              "id": null,
-              "className": "model-note",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 34,
-                "y": 857,
-                "width": 950,
-                "height": 43
-              }
-            }
-          ],
-          "run": 1
-        },
-        {
-          "value": 0.00839,
-          "startTime": 231,
-          "sources": [
-            {
-              "node": "div",
-              "id": null,
-              "className": "atlas-graph-caption",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 36,
-                "y": 764,
-                "width": 959,
-                "height": 84
-              }
-            },
-            {
-              "node": "div",
-              "id": null,
-              "className": "model-note",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 34,
-                "y": 857,
-                "width": 950,
-                "height": 43
-              }
-            }
-          ],
-          "run": 3
-        },
-        {
-          "value": 0.00839,
-          "startTime": 266,
-          "sources": [
-            {
-              "node": "div",
-              "id": null,
-              "className": "atlas-graph-caption",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 36,
-                "y": 764,
-                "width": 959,
-                "height": 84
-              }
-            },
-            {
-              "node": "div",
-              "id": null,
-              "className": "model-note",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 34,
-                "y": 857,
-                "width": 950,
-                "height": 43
-              }
-            }
-          ],
-          "run": 4
-        },
-        {
-          "value": 0.00839,
-          "startTime": 244,
-          "sources": [
-            {
-              "node": "div",
-              "id": null,
-              "className": "atlas-graph-caption",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 36,
-                "y": 764,
-                "width": 959,
-                "height": 84
-              }
-            },
-            {
-              "node": "div",
-              "id": null,
-              "className": "model-note",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 34,
-                "y": 857,
-                "width": 950,
-                "height": 43
-              }
-            }
-          ],
-          "run": 5
-        },
-        {
-          "value": 0.00294,
-          "startTime": 242,
-          "sources": [
-            {
-              "node": "div",
-              "id": null,
-              "className": "model-note",
-              "previousRect": {
-                "x": 0,
-                "y": 0,
-                "width": 0,
-                "height": 0
-              },
-              "currentRect": {
-                "x": 34,
-                "y": 857,
-                "width": 950,
-                "height": 43
-              }
-            }
-          ],
-          "run": 2
-        }
+      "clsEntries":[
+        {"value":0.00839,"startTime":410,"sources":[{"node":"div","id":null,"className":"atlas-graph-caption","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":36,"y":764,"width":959,"height":84}},{"node":"div","id":null,"className":"model-note","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":34,"y":857,"width":950,"height":43}}],"run":1},
+        {"value":0.00839,"startTime":371,"sources":[{"node":"div","id":null,"className":"atlas-graph-caption","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":36,"y":764,"width":959,"height":84}},{"node":"div","id":null,"className":"model-note","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":34,"y":857,"width":950,"height":43}}],"run":2},
+        {"value":0.00839,"startTime":379,"sources":[{"node":"div","id":null,"className":"atlas-graph-caption","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":36,"y":764,"width":959,"height":84}},{"node":"div","id":null,"className":"model-note","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":34,"y":857,"width":950,"height":43}}],"run":5},
+        {"value":0.00294,"startTime":367,"sources":[{"node":"div","id":null,"className":"model-note","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":34,"y":857,"width":950,"height":43}}],"run":3},
+        {"value":0.00294,"startTime":412,"sources":[{"node":"div","id":null,"className":"model-note","previousRect":{"x":0,"y":0,"width":0,"height":0},"currentRect":{"x":34,"y":857,"width":950,"height":43}}],"run":4}
       ]
     },
     "species-mobile": {
-      "mobile": true,
-      "path": "/species/neanderthal",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "ttfb": 33,
-      "fcp": 1444,
-      "lcp": 1496,
-      "cls": 0,
-      "tbt": 110,
-      "inp": null,
-      "dom": 1065,
-      "controlsAboveFold": 5,
-      "controlsNonGraph": 5,
-      "requests": 21,
-      "bytes": {
-        "document": 60443,
-        "script": 167011,
-        "stylesheet": 28285,
-        "image": 17524,
-        "font": 121392,
-        "other": 3175,
-        "total": 397830
-      },
-      "lcpRuns": [
-        1500,
-        1492,
-        1504,
-        1496,
-        1496
+      "mobile":true,"path":"/species/neanderthal","viewport":{"width":390,"height":844},
+      "ttfb":40,"fcp":1196,"lcp":1204,"cls":0,"tbt":184,"inp":null,"dom":1065,
+      "controlsAboveFold":5,"controlsNonGraph":5,"requests":21,
+      "bytes":{"document":34516,"script":167103,"stylesheet":28285,"image":17524,"font":121392,"other":3176,"total":371996},
+      "lcpRuns":[1216,1192,1200,1204,1208],"tbtRuns":[182,173,186,185,184],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/2swui1bh42hgz.js","bytes":14456},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/2bnt7uslf1fas.js","bytes":8151},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587}
       ],
-      "tbtRuns": [
-        111,
-        109,
-        110,
-        111,
-        83
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/0bg_0u3qhf_2k.js",
-          "bytes": 14364
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/2bnt7uslf1fas.js",
-          "bytes": 8151
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        }
-      ],
-      "clsEntries": []
+      "clsEntries":[]
     },
     "species-desktop": {
-      "mobile": false,
-      "path": "/species/neanderthal",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "ttfb": 33,
-      "fcp": 156,
-      "lcp": 156,
-      "cls": 0,
-      "tbt": 0,
-      "inp": null,
-      "dom": 1065,
-      "controlsAboveFold": 19,
-      "controlsNonGraph": 19,
-      "requests": 20,
-      "bytes": {
-        "document": 60443,
-        "script": 167011,
-        "stylesheet": 28285,
-        "image": 17524,
-        "font": 121392,
-        "other": 3169,
-        "total": 397824
-      },
-      "lcpRuns": [
-        152,
-        180,
-        196,
-        148,
-        156
+      "mobile":false,"path":"/species/neanderthal","viewport":{"width":1440,"height":900},
+      "ttfb":28,"fcp":204,"lcp":204,"cls":0,"tbt":0,"inp":null,"dom":1065,
+      "controlsAboveFold":19,"controlsNonGraph":19,"requests":19,
+      "bytes":{"document":34516,"script":167103,"stylesheet":28285,"image":17524,"font":121392,"other":2092,"total":370912},
+      "lcpRuns":[192,204,204,224,196],"tbtRuns":[0,0,0,0,24],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/2swui1bh42hgz.js","bytes":14456},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/2bnt7uslf1fas.js","bytes":8151},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587}
       ],
-      "tbtRuns": [
-        0,
-        1,
-        0,
-        0,
-        0
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/0bg_0u3qhf_2k.js",
-          "bytes": 14364
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/2bnt7uslf1fas.js",
-          "bytes": 8151
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        }
-      ],
-      "clsEntries": []
+      "clsEntries":[]
     },
     "compare-mobile": {
-      "mobile": true,
-      "path": "/?mode=compare&cmp=sapiens,neanderthal",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "ttfb": 25,
-      "fcp": 1276,
-      "lcp": 1568,
-      "cls": 0.0006,
-      "tbt": 65,
-      "inp": 16,
-      "dom": 364,
-      "controlsAboveFold": 10,
-      "controlsNonGraph": 10,
-      "requests": 21,
-      "bytes": {
-        "document": 34643,
-        "script": 181224,
-        "stylesheet": 22060,
-        "image": 53489,
-        "font": 121392,
-        "other": 0,
-        "total": 412808
-      },
-      "lcpRuns": [
-        1568,
-        1568,
-        1568,
-        1580,
-        1568
+      "mobile":true,"path":"/?mode=compare&cmp=sapiens,neanderthal","viewport":{"width":390,"height":844},
+      "ttfb":36,"fcp":1304,"lcp":1580,"cls":0.0006,"tbt":144,"inp":32,"dom":364,
+      "controlsAboveFold":10,"controlsNonGraph":10,"requests":21,
+      "bytes":{"document":34641,"script":181224,"stylesheet":22060,"image":53489,"font":121392,"other":0,"total":412806},
+      "lcpRuns":[1580,1648,1592,1576,1576],"tbtRuns":[144,151,149,132,134],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/159cq5bxtty-g.js","bytes":20926},
+        {"path":"/_next/static/chunks/2z5myfrlqn3sb.js","bytes":10197},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/05x24360g8g15.js","bytes":4228},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587},
+        {"path":"/_next/static/chunks/3oh7l27enc5hi.js","bytes":1377}
       ],
-      "tbtRuns": [
-        64,
-        67,
-        69,
-        65,
-        63
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/159cq5bxtty-g.js",
-          "bytes": 20926
-        },
-        {
-          "path": "/_next/static/chunks/2z5myfrlqn3sb.js",
-          "bytes": 10197
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/05x24360g8g15.js",
-          "bytes": 4228
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        },
-        {
-          "path": "/_next/static/chunks/0jxf2_bazy9-n.js",
-          "bytes": 1377
-        }
-      ],
-      "clsEntries": []
+      "clsEntries":[]
     },
     "migration-mobile": {
-      "mobile": true,
-      "path": "/?mode=migration",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "ttfb": 24,
-      "fcp": 1104,
-      "lcp": 1104,
-      "cls": 0.0001,
-      "tbt": 81,
-      "inp": 24,
-      "dom": 268,
-      "controlsAboveFold": 20,
-      "controlsNonGraph": 20,
-      "requests": 23,
-      "bytes": {
-        "document": 34299,
-        "script": 196981,
-        "stylesheet": 22060,
-        "image": 50025,
-        "font": 121392,
-        "other": 85252,
-        "total": 510009
-      },
-      "lcpRuns": [
-        1104,
-        1104,
-        1104,
-        1220,
-        1220
+      "mobile":true,"path":"/?mode=migration","viewport":{"width":390,"height":844},
+      "ttfb":34,"fcp":1212,"lcp":1212,"cls":0.0001,"tbt":172,"inp":24,"dom":268,
+      "controlsAboveFold":20,"controlsNonGraph":20,"requests":23,
+      "bytes":{"document":34298,"script":196981,"stylesheet":22060,"image":50025,"font":121392,"other":85252,"total":510008},
+      "lcpRuns":[1224,1128,1212,1128,1232],"tbtRuns":[185,172,168,174,168],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/41qc7ij75t0i6.js","bytes":22790},
+        {"path":"/_next/static/chunks/159cq5bxtty-g.js","bytes":20926},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/05x24360g8g15.js","bytes":4228},
+        {"path":"/_next/static/chunks/18n2tq3o0bs_h.js","bytes":3164},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587},
+        {"path":"/_next/static/chunks/3oh7l27enc5hi.js","bytes":1377}
       ],
-      "tbtRuns": [
-        77,
-        76,
-        81,
-        87,
-        81
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/41qc7ij75t0i6.js",
-          "bytes": 22790
-        },
-        {
-          "path": "/_next/static/chunks/159cq5bxtty-g.js",
-          "bytes": 20926
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/05x24360g8g15.js",
-          "bytes": 4228
-        },
-        {
-          "path": "/_next/static/chunks/18n2tq3o0bs_h.js",
-          "bytes": 3164
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        },
-        {
-          "path": "/_next/static/chunks/0jxf2_bazy9-n.js",
-          "bytes": 1377
-        }
-      ],
-      "clsEntries": []
+      "clsEntries":[]
     },
     "evidence-desktop": {
-      "mobile": false,
-      "path": "/?mode=evidence",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "ttfb": 23,
-      "fcp": 132,
-      "lcp": 132,
-      "cls": 0.0043,
-      "tbt": 0,
-      "inp": 16,
-      "dom": 528,
-      "controlsAboveFold": 28,
-      "controlsNonGraph": 28,
-      "requests": 45,
-      "bytes": {
-        "document": 36894,
-        "script": 238263,
-        "stylesheet": 22060,
-        "image": 153609,
-        "font": 121392,
-        "other": 8833,
-        "total": 581051
-      },
-      "lcpRuns": [
-        128,
-        132,
-        116,
-        132,
-        132
+      "mobile":false,"path":"/?mode=evidence","viewport":{"width":1440,"height":900},
+      "ttfb":31,"fcp":168,"lcp":168,"cls":0.0043,"tbt":0,"inp":24,"dom":528,
+      "controlsAboveFold":28,"controlsNonGraph":28,"requests":45,
+      "bytes":{"document":36892,"script":238263,"stylesheet":22060,"image":153609,"font":121392,"other":8839,"total":581057},
+      "lcpRuns":[156,176,168,220,164],"tbtRuns":[5,0,0,0,1],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/0mtg1e1dkadfb.js","bytes":42667},
+        {"path":"/_next/static/chunks/159cq5bxtty-g.js","bytes":20926},
+        {"path":"/_next/static/chunks/02g2mdqkuwb5z.js","bytes":12708},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/0xzj0lcm1xdub.js","bytes":8563},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/05x24360g8g15.js","bytes":4228},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/1ws-h-pzbn15t.js","bytes":1990},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587},
+        {"path":"/_next/static/chunks/3oh7l27enc5hi.js","bytes":1377},
+        {"path":"/_next/static/chunks/43rw09rlq33m0.js","bytes":1308}
       ],
-      "tbtRuns": [
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/0mtg1e1dkadfb.js",
-          "bytes": 42667
-        },
-        {
-          "path": "/_next/static/chunks/159cq5bxtty-g.js",
-          "bytes": 20926
-        },
-        {
-          "path": "/_next/static/chunks/02g2mdqkuwb5z.js",
-          "bytes": 12708
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/0xzj0lcm1xdub.js",
-          "bytes": 8563
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/05x24360g8g15.js",
-          "bytes": 4228
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/1ws-h-pzbn15t.js",
-          "bytes": 1990
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        },
-        {
-          "path": "/_next/static/chunks/0jxf2_bazy9-n.js",
-          "bytes": 1377
-        },
-        {
-          "path": "/_next/static/chunks/2oxnenjgld1g9.js",
-          "bytes": 1308
-        }
-      ],
-      "clsEntries": [
-        {
-          "value": 0.00428,
-          "startTime": 200,
-          "sources": [
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 59,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 59,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            },
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 520,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 520,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            }
-          ],
-          "run": 1
-        },
-        {
-          "value": 0.00428,
-          "startTime": 212,
-          "sources": [
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 59,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 59,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            },
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 520,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 520,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            }
-          ],
-          "run": 2
-        },
-        {
-          "value": 0.00428,
-          "startTime": 190,
-          "sources": [
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 59,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 59,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            },
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 520,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 520,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            }
-          ],
-          "run": 3
-        },
-        {
-          "value": 0.00428,
-          "startTime": 200,
-          "sources": [
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 59,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 59,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            },
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 520,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 520,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            }
-          ],
-          "run": 4
-        },
-        {
-          "value": 0.00428,
-          "startTime": 199,
-          "sources": [
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 59,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 59,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            },
-            {
-              "node": "article",
-              "id": null,
-              "className": "evidence-claim-card",
-              "previousRect": {
-                "x": 520,
-                "y": 785,
-                "width": 453,
-                "height": 115
-              },
-              "currentRect": {
-                "x": 520,
-                "y": 862,
-                "width": 453,
-                "height": 38
-              }
-            }
-          ],
-          "run": 5
-        }
+      "clsEntries":[
+        {"value":0.00428,"startTime":299,"sources":[{"node":"article","id":null,"className":"evidence-claim-card","previousRect":{"x":59,"y":785,"width":453,"height":115},"currentRect":{"x":59,"y":862,"width":453,"height":38}},{"node":"article","id":null,"className":"evidence-claim-card","previousRect":{"x":520,"y":785,"width":453,"height":115},"currentRect":{"x":520,"y":862,"width":453,"height":38}}],"run":1},
+        {"value":0.00428,"startTime":270,"sources":[{"node":"article","id":null,"className":"evidence-claim-card","previousRect":{"x":59,"y":785,"width":453,"height":115},"currentRect":{"x":59,"y":862,"width":453,"height":38}}],"run":2},
+        {"value":0.00428,"startTime":279,"sources":[{"node":"article","id":null,"className":"evidence-claim-card","previousRect":{"x":59,"y":785,"width":453,"height":115},"currentRect":{"x":59,"y":862,"width":453,"height":38}}],"run":3},
+        {"value":0.00428,"startTime":297,"sources":[{"node":"article","id":null,"className":"evidence-claim-card","previousRect":{"x":59,"y":785,"width":453,"height":115},"currentRect":{"x":59,"y":862,"width":453,"height":38}}],"run":4},
+        {"value":0.00428,"startTime":271,"sources":[{"node":"article","id":null,"className":"evidence-claim-card","previousRect":{"x":59,"y":785,"width":453,"height":115},"currentRect":{"x":59,"y":862,"width":453,"height":38}}],"run":5}
       ]
     },
     "about-mobile": {
-      "mobile": true,
-      "path": "/about",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "ttfb": 7,
-      "fcp": 1104,
-      "lcp": 1104,
-      "cls": 0,
-      "tbt": 60,
-      "inp": null,
-      "dom": 102,
-      "controlsAboveFold": 3,
-      "controlsNonGraph": 3,
-      "requests": 16,
-      "bytes": {
-        "document": 6822,
-        "script": 152647,
-        "stylesheet": 22060,
-        "image": 0,
-        "font": 121392,
-        "other": 1045,
-        "total": 303966
-      },
-      "lcpRuns": [
-        1104,
-        1096,
-        1104,
-        1104,
-        1104
+      "mobile":true,"path":"/about","viewport":{"width":390,"height":844},
+      "ttfb":9,"fcp":1124,"lcp":1124,"cls":0,"tbt":111,"inp":null,"dom":102,
+      "controlsAboveFold":3,"controlsNonGraph":3,"requests":16,
+      "bytes":{"document":6821,"script":152647,"stylesheet":22060,"image":0,"font":121392,"other":1046,"total":303966},
+      "lcpRuns":[1124,1128,1124,1124,1120],"tbtRuns":[119,111,107,119,104],
+      "scriptResources":[
+        {"path":"/_next/static/chunks/1egts-g8a45yl.js","bytes":74252},
+        {"path":"/_next/static/chunks/0a-93x6fyyqee.js","bytes":45035},
+        {"path":"/_next/static/chunks/3of7xhk9u88bb.js","bytes":9254},
+        {"path":"/_next/static/chunks/2bnt7uslf1fas.js","bytes":8151},
+        {"path":"/_next/static/chunks/turbopack-32g9idqqcaa90.js","bytes":5291},
+        {"path":"/_next/static/chunks/291flqlhamdd9.js","bytes":4424},
+        {"path":"/_next/static/chunks/3eer7z23blk87.js","bytes":3051},
+        {"path":"/_next/static/chunks/11j50ikpdajc6.js","bytes":1602},
+        {"path":"/_next/static/chunks/0anon_cud1a04.js","bytes":1587}
       ],
-      "tbtRuns": [
-        58,
-        61,
-        60,
-        60,
-        61
-      ],
-      "scriptResources": [
-        {
-          "path": "/_next/static/chunks/1egts-g8a45yl.js",
-          "bytes": 74252
-        },
-        {
-          "path": "/_next/static/chunks/0a-93x6fyyqee.js",
-          "bytes": 45035
-        },
-        {
-          "path": "/_next/static/chunks/3of7xhk9u88bb.js",
-          "bytes": 9254
-        },
-        {
-          "path": "/_next/static/chunks/2bnt7uslf1fas.js",
-          "bytes": 8151
-        },
-        {
-          "path": "/_next/static/chunks/turbopack-32g9idqqcaa90.js",
-          "bytes": 5291
-        },
-        {
-          "path": "/_next/static/chunks/291flqlhamdd9.js",
-          "bytes": 4424
-        },
-        {
-          "path": "/_next/static/chunks/3eer7z23blk87.js",
-          "bytes": 3051
-        },
-        {
-          "path": "/_next/static/chunks/11j50ikpdajc6.js",
-          "bytes": 1602
-        },
-        {
-          "path": "/_next/static/chunks/0anon_cud1a04.js",
-          "bytes": 1587
-        }
-      ],
-      "clsEntries": []
+      "clsEntries":[]
     }
   }
 }

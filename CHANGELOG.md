@@ -158,3 +158,9 @@
 - Taxon evidence records are now requested only when the profile's Evidence tab or the dedicated Evidence view opens. A compact `taxaWithMappedSites` ID summary preserves the existing Map range action without restoring the site records to the initial payload.
 - Split search, Compare, Journey, relationship-table and profile Evidence panels into interaction-triggered chunks. The five-run performance artifact now records each loaded script chunk's URL path and transferred bytes to support targeted bundle analysis.
 
+
+### 2026-12-12 — Phase 7.1 tracked baseline and regression-test alignment
+- Promoted the five-run Chromium artifact from Performance baseline run #112 (artifact ID `16624455312`) into `tests/perf/baseline.json`. It is tied to commit `d3cb632776eb3bb13458102eab9c638386b2a3c5`, Linux x64 / AMD EPYC 7763 / Node v22.23.5, with five-run medians and all eight approved scenarios. The measured app code is identical to current `main` HEAD `fdb8c20`; the intervening commit only corrected a JavaScript test syntax issue.
+- Updated the duplicate performance-budget test to match the explicit frozen-graph boundary: Home and Species TBT remain visible in the baseline, but only non-graph mobile routes (About, Compare, Migration) are gated below 200 ms until graph changes are explicitly reopened.
+- Current mobile TBT medians: Home 220 ms (20 ms over target), Species 184 ms, Migration 172 ms, Compare 144 ms, About 111 ms. Phase 7.2 remains open; no performance acceptance is claimed for Home.
+- Updated the fix plan with the measured baseline provenance, current TBT status, and remaining Flight deferred-data/cache-freshness work.
