@@ -182,3 +182,6 @@
 - Added nine verified publication records and regression tests for these distinctions. The stone-tool sections were already present on all 11 species pages; this change fills content gaps rather than duplicating sections.
 - Actual tool photographs/artefact plates are still absent from the published asset manifest. Existing L1–L3 slots remain governed by specimen/source and licence checks; no AI-generated image is presented as a real archaeological artefact.
 
+
+- Refreshed `public/assets/catalog-runtime-manifest.json` from the canonical runtime metadata after adding the nine verified references; fingerprint is `495475cd2fde21e2e8b661e4c99402e7`, and the publication count is 124.
+
