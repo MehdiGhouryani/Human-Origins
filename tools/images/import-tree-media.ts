@@ -6,16 +6,17 @@ import {MEDIA_SLOTS} from '../../content/media-slots.generated'
 import {contentCatalog} from '../../content/catalog'
 import {specimenRecords} from '../../content/specimens'
 import {asMediaAssetId,asMediaSlotId,asSourceId,asTaxonId} from '../../domain/ids'
-import type {MediaEvidenceClass,MediaKind,MediaRole} from '../../domain/contracts'
+import type {MediaEvidenceClass,MediaKind,MediaRole,MediaVariant} from '../../domain/contracts'
+import type {CreateMediaInput,CmsMediaRecord} from '../../infrastructure/cms/store'
 
 type TreeAsset={
   taxonId:string;slotId:string;specimenId:string;specimenRef:string;sourceId:string;sourcePageUrl:string;downloadUrl:string;
   creator:string;license:string;licenseUrl:string;evidenceClass:string;kind:string;isDefault:boolean;alt:string;note:string
 }
 type CmsApi={
-  listMedia:()=>readonly {slotId:string|null;status:string}[]
-  createMedia:(input:any)=>unknown
-  processUploadedImage:(id:string,buffer:Buffer,options:{aspect:number})=>Promise<{width:number;height:number;variants:readonly unknown[]}>
+  listMedia:()=>readonly CmsMediaRecord[]
+  createMedia:(input:CreateMediaInput)=>CmsMediaRecord
+  processUploadedImage:(id:string,buffer:Buffer,options:{aspect:number})=>Promise<{width:number;height:number;variants:readonly MediaVariant[]}>
   deleteProcessedImage:(id:string)=>void
 }
 const MAX_SOURCE_BYTES=20*1024*1024
