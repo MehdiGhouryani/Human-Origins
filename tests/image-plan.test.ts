@@ -94,6 +94,7 @@ describe('image catalog',()=>{
     const expected=[
       ...TAXA.filter(brief=>!brief.behavior).map(brief=>`${brief.id}.S11`),
       ...TAXA.filter(brief=>!brief.lithics).flatMap(brief=>[1,2,3].map(n=>`${brief.id}.L${n}`)),
+      ...TAXA.filter(brief=>brief.noCranium).flatMap(brief=>['S04','S05'].map(series=>`${brief.id}.${series}`)),
     ].sort()
     expect(na).toEqual(expected)
   })

@@ -879,6 +879,312 @@ const rawSources=[
     "role": "Species record",
     "note": "Institutional species page; reference for the key facts (time range, body and brain size, diet, key fossils) shown in the atlas.",
     "scope": "Homo heidelbergensis"
+  },
+  {
+    "id": "nature-senut-2001",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "institution": "Muséum national d'Histoire naturelle and National Museums of Kenya",
+    "title": "First hominid from the Miocene (Lukeino Formation, Kenya)",
+    "url": "https://doi.org/10.1016/S1251-8050(01)01529-4",
+    "role": "Primary research",
+    "note": "Original description of Orrorin tugenensis and the Lukeino Formation fossil assemblage; used here for the BAR 1002'00 proximal femur and regional context.",
+    "scope": "Orrorin tugenensis, BAR 1002'00 and associated Lukeino Formation material",
+    "publication": {
+      "title": "First hominid from the Miocene (Lukeino Formation, Kenya)",
+      "authors": "Brigitte Senut et al.",
+      "journal": "Comptes Rendus de l'Académie des Sciences - Series IIA - Earth and Planetary Science",
+      "year": 2001,
+      "doi": "10.1016/S1251-8050(01)01529-4",
+      "url": "https://doi.org/10.1016/S1251-8050(01)01529-4"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "nature-grun-2020",
+    "type": "primary-study",
+    "publisher": "Nature",
+    "institution": "Natural History Museum, London and collaborating institutions",
+    "title": "Dating the skull from Broken Hill, Zambia, and its position in human evolution",
+    "url": "https://doi.org/10.1038/s41586-020-2165-4",
+    "role": "Primary research",
+    "note": "Directly dates the Kabwe 1 (Broken Hill) cranium to approximately 299 ± 25 ka and discusses its taxonomic placement.",
+    "scope": "Kabwe 1 chronology and taxonomic context",
+    "publication": {
+      "title": "Dating the skull from Broken Hill, Zambia, and its position in human evolution",
+      "authors": "Rainer Grün et al.",
+      "journal": "Nature",
+      "year": 2020,
+      "doi": "10.1038/s41586-020-2165-4",
+      "url": "https://doi.org/10.1038/s41586-020-2165-4"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-mnk-oldowan-2021",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "title": "New excavations in the MNK Skull site, and the last appearance of the Oldowan and Homo habilis at Olduvai Gorge, Tanzania",
+    "url": "https://doi.org/10.1016/j.jaa.2020.101255",
+    "role": "Primary research",
+    "note": "The MNK Skull lithic assemblage is in the same horizon as H. habilis fossils, but the deposit is interpreted as a background accumulation affected by post-depositional processes; it does not identify H. habilis as the sole toolmaker.",
+    "scope": "MNK Skull, Oldowan lithics, Bed II and late Homo habilis at Olduvai Gorge",
+    "publication": {
+      "title": "New excavations in the MNK Skull site, and the last appearance of the Oldowan and Homo habilis at Olduvai Gorge, Tanzania",
+      "authors": "Ignacio de la Torre et al.",
+      "journal": "Journal of Anthropological Archaeology",
+      "year": 2021,
+      "doi": "10.1016/j.jaa.2020.101255",
+      "url": "https://doi.org/10.1016/j.jaa.2020.101255"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-dmanisi-lithics-2011",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "title": "Hominin occupations at the Dmanisi site, Georgia, Southern Caucasus: Raw materials and technical behaviours of Europe’s first hominins",
+    "url": "https://doi.org/10.1016/j.jhevol.2010.10.008",
+    "role": "Primary research",
+    "note": "Documents a Mode 1 core-and-flake assemblage at Dmanisi, including raw-material procurement, unifacial cores, flakes and manuports; attribution is to the site’s hominin occupations, not an individual cranium.",
+    "scope": "Dmanisi lithic assemblage and hominin occupations at about 1.7–1.8 Ma",
+    "publication": {
+      "title": "Hominin occupations at the Dmanisi site, Georgia, Southern Caucasus: Raw materials and technical behaviours of Europe’s first hominins",
+      "authors": "Ana Mgeladze et al.",
+      "journal": "Journal of Human Evolution",
+      "year": 2011,
+      "doi": "10.1016/j.jhevol.2010.10.008",
+      "url": "https://doi.org/10.1016/j.jhevol.2010.10.008"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-kokiselei-acheulean-2011",
+    "type": "primary-study",
+    "publisher": "Nature",
+    "title": "An earlier origin for the Acheulian",
+    "url": "https://doi.org/10.1038/nature10372",
+    "role": "Primary research",
+    "note": "Dates the Kokiselei 4 Acheulean assemblage to about 1.76 Ma; the lithic locality does not by itself identify a particular hominin toolmaker.",
+    "scope": "Kokiselei 4 and the early Acheulean in West Turkana",
+    "publication": {
+      "title": "An earlier origin for the Acheulian",
+      "authors": "Christopher J. Lepre et al.",
+      "journal": "Nature",
+      "year": 2011,
+      "doi": "10.1038/nature10372",
+      "url": "https://doi.org/10.1038/nature10372"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-konso-bone-handaxe-2020",
+    "type": "primary-study",
+    "publisher": "Proceedings of the National Academy of Sciences",
+    "title": "A 1.4-million-year-old bone handaxe from Konso, Ethiopia, shows advanced tool technology in the early Acheulean",
+    "url": "https://doi.org/10.1073/pnas.2006370117",
+    "role": "Primary research",
+    "note": "Reports a bifacially flaked large bone fragment from Konso, dated to about 1.4 Ma, with use-wear consistent with cutting; no individual hominin fossil is directly linked to the object.",
+    "scope": "Konso bone handaxe and early Acheulean material culture",
+    "publication": {
+      "title": "A 1.4-million-year-old bone handaxe from Konso, Ethiopia, shows advanced tool technology in the early Acheulean",
+      "authors": "Katsuhiro Sano et al.",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 2020,
+      "doi": "10.1073/pnas.2006370117",
+      "url": "https://doi.org/10.1073/pnas.2006370117"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-kabwe-lithics-2025",
+    "type": "primary-study",
+    "publisher": "Springer Nature",
+    "title": "Homo heidelbergensis and the origins of the Middle Stone Age: the Kabwe (Broken Hill) lithic assemblage",
+    "url": "https://doi.org/10.1007/s10437-025-09642-8",
+    "role": "Primary research",
+    "note": "Interprets the Kabwe lithic assemblage as transitional ESA/MSA, but stresses that it is poorly provenanced and its association with H. heidelbergensis sensu lato remains possible but untested.",
+    "scope": "Kabwe/Broken Hill lithic assemblage, spheroids, cores, flakes and laminar reduction",
+    "publication": {
+      "title": "Homo heidelbergensis and the origins of the Middle Stone Age: the Kabwe (Broken Hill) lithic assemblage",
+      "authors": "David L. G. Miedzianogora, Ceri Shipton and Matt Pope",
+      "journal": "African Archaeological Review",
+      "year": 2025,
+      "doi": "10.1007/s10437-025-09642-8",
+      "url": "https://doi.org/10.1007/s10437-025-09642-8"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-kabwe-bone-tools-2002",
+    "type": "primary-study",
+    "publisher": "Before Farming",
+    "title": "Bone tools from Broken Hill (Kabwe) cave, Zambia, and their evolutionary significance",
+    "url": "https://doi.org/10.3828/bfarm.2002.2.3",
+    "role": "Primary research",
+    "note": "Re-examines bone objects from Broken Hill; preserve uncertainty about intentional modification, function and taxonomic association.",
+    "scope": "Kabwe bone objects historically described as tools",
+    "publication": {
+      "title": "Bone tools from Broken Hill (Kabwe) cave, Zambia, and their evolutionary significance",
+      "authors": "Lawrence Barham, A. Llona and Christopher Stringer",
+      "journal": "Before Farming",
+      "year": 2002,
+      "doi": "10.3828/bfarm.2002.2.3",
+      "url": "https://doi.org/10.3828/bfarm.2002.2.3"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-le-moustier-mousterian-2015",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "title": "MTA-B or not to be? Recycled bifaces and shifting hunting strategies at Le Moustier and their implication for the late Middle Palaeolithic in southwestern France",
+    "url": "https://doi.org/10.1016/j.jhevol.2015.04.005",
+    "role": "Primary research",
+    "note": "Technological analysis of recycled bifaces and changing hunting strategies at Le Moustier; the Mousterian remains a regional technological label, not a universal species-exclusive marker.",
+    "scope": "Le Moustier MTA-B bifaces and late Middle Palaeolithic variability",
+    "publication": {
+      "title": "MTA-B or not to be? Recycled bifaces and shifting hunting strategies at Le Moustier and their implication for the late Middle Palaeolithic in southwestern France",
+      "authors": "Brad Gravina and Emmanuel Discamps",
+      "journal": "Journal of Human Evolution",
+      "year": 2015,
+      "doi": "10.1016/j.jhevol.2015.04.005",
+      "url": "https://doi.org/10.1016/j.jhevol.2015.04.005"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-koenigsaue-birch-tar-2023",
+    "type": "primary-study",
+    "publisher": "Springer Nature",
+    "title": "Production method of the Königsaue birch tar documents cumulative culture in Neanderthals",
+    "url": "https://doi.org/10.1007/s12520-023-01789-2",
+    "role": "Primary research",
+    "note": "Chemical and experimental comparison of the two Königsaue birch-tar artefacts; supports underground production methods while noting that tar alone is not a simple cognitive proxy.",
+    "scope": "Königsaue 1 and 2 birch-tar pieces and experimental production methods",
+    "publication": {
+      "title": "Production method of the Königsaue birch tar documents cumulative culture in Neanderthals",
+      "authors": "Patrick Schmidt et al.",
+      "journal": "Archaeological and Anthropological Sciences",
+      "year": 2023,
+      "doi": "10.1007/s12520-023-01789-2",
+      "url": "https://doi.org/10.1007/s12520-023-01789-2"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-blombos-m3-2015",
+    "type": "primary-study",
+    "publisher": "Public Library of Science",
+    "title": "Techno-Cultural Characterization of the MIS 5 (c. 105–90 Ka) Lithic Industries at Blombos Cave, Southern Cape, South Africa",
+    "url": "https://doi.org/10.1371/journal.pone.0142151",
+    "role": "Primary research",
+    "note": "Documents the earlier M3 lithic phase at Blombos, about 105–90 ka; keep this phase separate from the later Still Bay levels.",
+    "scope": "Blombos M3 lithic industry, MIS 5, about 105–90 ka",
+    "publication": {
+      "title": "Techno-Cultural Characterization of the MIS 5 (c. 105–90 Ka) Lithic Industries at Blombos Cave, Southern Cape, South Africa",
+      "authors": "Katja Douze, Sarah Wurz and Christopher Stuart Henshilwood",
+      "journal": "PLOS ONE",
+      "year": 2015,
+      "doi": "10.1371/journal.pone.0142151",
+      "url": "https://doi.org/10.1371/journal.pone.0142151"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-blombos-still-bay-2009",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "title": "The Still Bay points of Blombos Cave (South Africa)",
+    "url": "https://doi.org/10.1016/j.jas.2008.09.028",
+    "role": "Primary research",
+    "note": "Analyses 371 Still Bay bifacial points from Blombos and reconstructs manufacturing stages; point function is not asserted uniformly as projectile use.",
+    "scope": "Blombos Still Bay bifacial points, about 78–71 ka",
+    "publication": {
+      "title": "The Still Bay points of Blombos Cave (South Africa)",
+      "authors": "Paola Villa et al.",
+      "journal": "Journal of Archaeological Science",
+      "year": 2009,
+      "doi": "10.1016/j.jas.2008.09.028",
+      "url": "https://doi.org/10.1016/j.jas.2008.09.028"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-blombos-engraved-ochre-2002",
+    "type": "primary-study",
+    "publisher": "Science",
+    "title": "Emergence of modern human behavior: Middle Stone Age engravings from South Africa",
+    "url": "https://doi.org/10.1126/science.1067575",
+    "role": "Primary research",
+    "note": "Reports two abstract engravings on red ochre from Blombos MSA layers; describe the marks without assigning a specific symbolic meaning.",
+    "scope": "Blombos engraved ochre, about 77–70 ka",
+    "publication": {
+      "title": "Emergence of modern human behavior: Middle Stone Age engravings from South Africa",
+      "authors": "Christopher S. Henshilwood et al.",
+      "journal": "Science",
+      "year": 2002,
+      "doi": "10.1126/science.1067575",
+      "url": "https://doi.org/10.1126/science.1067575"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-blombos-shell-beads-2005",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "title": "Nassarius kraussianus shell beads from Blombos Cave: evidence for symbolic behaviour in the Middle Stone Age",
+    "url": "https://doi.org/10.1016/j.jhevol.2004.09.002",
+    "role": "Primary research",
+    "note": "Reports 41 perforated Nassarius kraussianus shells from M1/M2; wear and perforation evidence supports stringing and wearing.",
+    "scope": "Blombos shell beads, M1/M2, about 75–78 ka",
+    "publication": {
+      "title": "Nassarius kraussianus shell beads from Blombos Cave: evidence for symbolic behaviour in the Middle Stone Age",
+      "authors": "Francesco d’Errico et al.",
+      "journal": "Journal of Human Evolution",
+      "year": 2005,
+      "doi": "10.1016/j.jhevol.2004.09.002",
+      "url": "https://doi.org/10.1016/j.jhevol.2004.09.002"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-blombos-bone-tools-2001",
+    "type": "primary-study",
+    "publisher": "Elsevier",
+    "title": "An early bone tool industry from the Middle Stone Age at Blombos Cave, South Africa",
+    "url": "https://doi.org/10.1006/jhev.2001.0515",
+    "role": "Primary research",
+    "note": "Reports 28 in-situ bone tools from approximately 70 ka levels, including awls and projectile-point forms.",
+    "scope": "Blombos bone tool industry, about 70 ka",
+    "publication": {
+      "title": "An early bone tool industry from the Middle Stone Age at Blombos Cave, South Africa",
+      "authors": "Christopher S. Henshilwood et al.",
+      "journal": "Journal of Human Evolution",
+      "year": 2001,
+      "doi": "10.1006/jhev.2001.0515",
+      "url": "https://doi.org/10.1006/jhev.2001.0515"
+    },
+    "peerReviewed": true
+  },
+  {
+    "id": "arch-schoningen-wooden-artifacts-2024",
+    "type": "primary-study",
+    "publisher": "Proceedings of the National Academy of Sciences",
+    "title": "The wooden artifacts from Schöningen’s Spear Horizon and their place in human evolution",
+    "url": "https://doi.org/10.1073/pnas.2320484121",
+    "role": "Primary research",
+    "note": "Reassesses the Schöningen wooden assemblage, including spears and pointed implements. The site has no hominin fossils; attribution to H. heidelbergensis is a chronological/contextual inference rather than a direct identification.",
+    "scope": "Schöningen Spear Horizon wooden artefacts, about 300 ka",
+    "publication": {
+      "title": "The wooden artifacts from Schöningen’s Spear Horizon and their place in human evolution",
+      "authors": "Thomas Terberger et al.",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 2024,
+      "doi": "10.1073/pnas.2320484121",
+      "url": "https://doi.org/10.1073/pnas.2320484121"
+    },
+    "peerReviewed": true
   }
 ] as const
 const institutionIdFromName=(value?:string)=>{
@@ -916,9 +1222,25 @@ const publicationIdBySourceId:Record<string,ReturnType<typeof asPublicationId>>=
   'nature-reich-2010':asPublicationId('pub-reich-2010'),
   'nature-chen-2019':asPublicationId('pub-chen-2019'),
   'nature-slon-2018':asPublicationId('pub-slon-2018'),
+  'nature-senut-2001':asPublicationId('pub-senut-2001'),
+  'nature-grun-2020':asPublicationId('pub-grun-2020'),
+  'arch-mnk-oldowan-2021':asPublicationId('pub-de-la-torre-2021'),
+  'arch-dmanisi-lithics-2011':asPublicationId('pub-mgeladze-2011'),
+  'arch-kokiselei-acheulean-2011':asPublicationId('pub-lepre-2011'),
+  'arch-konso-bone-handaxe-2020':asPublicationId('pub-sano-2020'),
+  'arch-kabwe-lithics-2025':asPublicationId('pub-miedzianogora-2025'),
+  'arch-kabwe-bone-tools-2002':asPublicationId('pub-barham-2002'),
+  'arch-le-moustier-mousterian-2015':asPublicationId('pub-gravina-2015'),
+  'arch-koenigsaue-birch-tar-2023':asPublicationId('pub-schmidt-2023'),
+  'arch-blombos-m3-2015':asPublicationId('pub-douze-2015'),
+  'arch-blombos-still-bay-2009':asPublicationId('pub-villa-2009'),
+  'arch-blombos-engraved-ochre-2002':asPublicationId('pub-henshilwood-2002'),
+  'arch-blombos-shell-beads-2005':asPublicationId('pub-derrico-2005'),
+  'arch-blombos-bone-tools-2001':asPublicationId('pub-henshilwood-bone-tools-2001'),
+  'arch-schoningen-wooden-artifacts-2024':asPublicationId('pub-terberger-2024'),
 }
 export const sourceRecords:SourceRecord[]=rawSources.map(item=>{
-  const institutionId=institutionIdFromName(item.institution)
+  const institutionId='institution' in item?institutionIdFromName(item.institution):undefined
   const publicationId=publicationIdBySourceId[item.id]
   const doi='doi' in item ? item.doi : undefined
   const identifiers=[

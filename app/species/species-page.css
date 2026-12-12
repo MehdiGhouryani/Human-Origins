@@ -197,3 +197,21 @@
   .dossier-hero.has-banner .dossier-portrait{order:2;max-width:320px}
   .dossier-hero.has-banner .dossier-hero-copy{order:1}
 }
+
+
+/* ---- archaeological material culture ---- */
+.material-culture-gallery{margin-top:18px;padding-top:18px;border-top:1px solid var(--sp-line)}
+.material-culture-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+.material-culture-kicker,.material-culture-type{margin:0 0 5px;color:var(--sp-quiet);font-size:10px;font-weight:750;letter-spacing:.11em}
+.material-culture-heading h3{margin:0;color:var(--sp-ink);font-family:var(--font-display);font-size:20px;line-height:1.25}
+.material-culture-heading>div>p:last-child{max-width:70ch;margin:7px 0 0;color:var(--sp-quiet);font-size:13px;line-height:1.55}
+.material-culture-count{flex:none;padding:5px 9px;border:1px solid var(--sp-line);border-radius:999px;color:var(--sp-quiet);font-size:11px;white-space:nowrap}
+.material-culture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.material-culture-card{min-width:0;padding:13px;border:1px solid var(--sp-line);border-radius:10px;background:var(--sp-surface)}
+.material-culture-card h4{margin:0;color:var(--sp-ink);font-size:14px;line-height:1.35;font-weight:650}
+.material-culture-meta{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:7px;color:var(--sp-quiet);font-size:11px;line-height:1.4}
+.material-culture-caveat{margin:9px 0 0;color:var(--sp-ink);font-size:12px;line-height:1.55}
+.material-culture-sources{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--sp-line)}
+.material-culture-sources>span{color:var(--sp-quiet);font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.08em}
+.material-culture-sources a{color:var(--sp-accent);font-size:11px;line-height:1.4;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:640px){.material-culture-grid{grid-template-columns:1fr}.material-culture-heading{align-items:flex-start}.material-culture-heading h3{font-size:18px}}

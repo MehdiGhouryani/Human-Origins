@@ -8,6 +8,7 @@ import {ArrowLeft,ArrowRight,CalendarDays,CheckCircle2,CircleDashed,Dna,External
 import MediaImage from '../../../components/MediaImage'
 import EvidenceGraph from '../../../components/EvidenceGraph'
 import SpecimenGallery from '../../../components/SpecimenGallery'
+import MaterialCultureGallery from '../../../components/MaterialCultureGallery'
 import SourceIntelligence from '../../../components/SourceIntelligence'
 import RelationshipHypotheses from '../../../components/RelationshipHypotheses'
 import {buildExplorerBootstrap} from '../../../features/explorer/bootstrap'
@@ -211,8 +212,9 @@ export default async function SpeciesPage({params}:Params){
     </section>
 
     <section className="dossier-section dossier-panel dossier-fold" aria-labelledby="panel-specimens-h">
-      <ResponsiveDetails id="panel-specimens" summary={<h2 id="panel-specimens-h">Specimens and records</h2>}>
+      <ResponsiveDetails id="panel-specimens" summary={<h2 id="panel-specimens-h">Specimens, tools and records</h2>}>
         <SpecimenGallery bootstrap={bootstrap} species={species} researchData={researchData}/>
+        <MaterialCultureGallery taxonId={species.id} researchData={researchData}/>
       </ResponsiveDetails>
     </section>
 

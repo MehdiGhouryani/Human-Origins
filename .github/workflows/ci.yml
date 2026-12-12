@@ -16,6 +16,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Generate source-controlled image/catalog artifacts before QA. The PR generator workflow
+      # commits these files asynchronously, so CI must not race that separate workflow.
+      - run: npm run images:build
+      - run: npm run catalog:manifest
       # 18 audits + lint + typecheck + unit tests + next build
       - run: npm run qa:release
       # GitHub's Ubuntu runner already includes Chromium's runtime libraries.

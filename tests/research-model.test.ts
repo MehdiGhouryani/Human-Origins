@@ -42,6 +42,24 @@ describe('Research-grade data model',()=>{
     expect(getSiteContextRecord('site-context-global')?.timeInterval).toBeUndefined()
   })
 
+  it('keeps archaeological artefacts distinct from fossil specimens and preserves attribution caveats',()=>{
+    const artefacts=contentCatalog.materialEntities.filter(item=>item.materialType==='artifact')
+    expect(artefacts).toHaveLength(14)
+    for(const item of artefacts){
+      expect(item.taxonId).toBeTruthy()
+      expect(item.siteId).toBeTruthy()
+      expect(item.ageLabel).toBeTruthy()
+      expect(item.associationNote).toBeTruthy()
+      expect(contentCatalog.sites.some(site=>String(site.id)===String(item.siteId))).toBe(true)
+      expect(item.sourceIds.length).toBeGreaterThan(0)
+      expect(item.sourceIds.every(id=>contentCatalog.sources.some(source=>String(source.id)===String(id)))).toBe(true)
+    }
+    expect(artefacts.find(item=>String(item.id)==='material-mnk-oldowan')?.associationNote).toContain('background accumulation')
+    expect(artefacts.find(item=>String(item.id)==='material-kabwe-lithics')?.associationNote).toContain('untested')
+    expect(artefacts.find(item=>String(item.id)==='material-blombos-still-bay-points')?.associationNote).toContain('spearhead')
+    expect(artefacts.find(item=>String(item.id)==='material-schoningen-spears')?.associationNote).toContain('No hominin fossils')
+  })
+
   it('keeps inverse research indexes reproducible',()=>{
     expect(researchIndexes.specimensByMaterialEntityId['material-neanderthal-1']).toEqual([0])
     expect(researchIndexes.occurrencesBySpecimenId['neanderthal-1']).toEqual([0])

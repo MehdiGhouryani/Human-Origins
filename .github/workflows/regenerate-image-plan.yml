@@ -1,0 +1,38 @@
+name: Regenerate generated catalogs
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/images/taxa.ts'
+      - 'tools/images/spec.ts'
+      - 'content/**/*.ts'
+      - 'content/**/*.json'
+jobs:
+  regenerate:
+    if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run images:build
+      - run: npm run catalog:manifest
+      - name: Commit generated image plan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/images/catalog.csv tools/images/catalog.json tools/images/prompts content/media-slots.generated.ts public/assets/catalog-runtime-manifest.json
+          if git diff --cached --quiet; then
+            echo "Generated image plan is already up to date."
+          else
+            git commit -m "chore(generated): refresh image plan and runtime manifest"
+            git push origin HEAD:${{ github.event.pull_request.head.ref }}
+          fi

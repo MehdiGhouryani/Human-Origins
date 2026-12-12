@@ -56,7 +56,9 @@
     "perf:profile": "node scripts/perf-profile.mjs",
     "test:a11y": "playwright test tests/e2e/a11y-responsive.spec.ts",
     "audit:css": "node scripts/audit-css.mjs",
-    "audit:bootstrap-payload": "node scripts/audit-bootstrap-payload.mjs"
+    "audit:bootstrap-payload": "node scripts/audit-bootstrap-payload.mjs",
+    "images:import-tree": "npx tsx --conditions=react-server tools/images/import-tree-media.ts",
+    "catalog:manifest": "node scripts/update-catalog-runtime-manifest.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.1",

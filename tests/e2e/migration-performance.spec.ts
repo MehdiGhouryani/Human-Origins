@@ -63,6 +63,7 @@ test.describe('migration map detail loading',()=>{
     const visibleControls=await page.evaluate(()=>{
       const selector='button,a[href],input,select,textarea,summary,[role=tab],[role=button]'
       return [...document.querySelectorAll<HTMLElement>(selector)].filter(element=>{
+        if(element.closest('.atlas-overlay')) return false // Site pins and corridors are map content, not chrome controls.
         if(element.getClientRects().length===0) return false
         let ancestor:HTMLElement|null=element
         while(ancestor){
