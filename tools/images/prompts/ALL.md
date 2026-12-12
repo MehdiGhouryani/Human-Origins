@@ -812,15 +812,15 @@ Before you output the final image, silently verify: (1) aspect ratio is exactly 
 After the image, add an ASSUMPTIONS list of at most 120 words stating which features you rendered as BONE-ANCHORED, INFERRED and CONVENTION. Do not claim anything you did not do.
 ```
 
-### heidelbergensis.S11 — H. heidelbergensis: Butchering a horse with Acheulean handaxes (Boxgrove-type site) [on hold: specimen record not yet registered]
+### heidelbergensis.S11 — H. heidelbergensis: Contextual view of the Kabwe lithic assemblage (species attribution uncertain) [on hold: specimen record not yet registered]
 
 ```text
-Create ONE scientific paleoart scene: Butchering a horse with Acheulean handaxes (Boxgrove-type site), for Homo heidelbergensis. This image is for a science-education atlas of human evolution (Human Origins); it must be evidence-based, not entertainment art.
+Create ONE scientific paleoart scene: Contextual view of the Kabwe lithic assemblage (species attribution uncertain), for Homo heidelbergensis. This image is for a science-education atlas of human evolution (Human Origins); it must be evidence-based, not entertainment art.
 OUTPUT: single image, 4:3, 1600×1200 px, natural daylight, medium-wide shot, subjects occupy about half of the frame height.
-EVIDENCE THIS SCENE RESTS ON: Boxgrove (about 500,000 years ago) preserves flint handaxes and butchered horse and rhinoceros bones; the hominin there is attributed to H. heidelbergensis.
-SCENE: two adults at a freshly killed horse on a muddy pond margin, one cutting meat with a flint handaxe while the other holds the limb; flint flakes scattered nearby.
-OBJECTS AND TOOLS (exactly these, drawn accurately for the period): oval flint handaxes and flakes, antler soft hammer — NO metal, NO hafted tools, NO fire.
-CAUTION: hunting versus scavenging is debated; keep the scene calm and non-gory.
+EVIDENCE THIS SCENE RESTS ON: The Kabwe/Broken Hill assemblage includes spheroids, hammerstones, cores, flakes and laminar products; its association with H. heidelbergensis sensu lato is possible but untested and the assemblage is poorly provenanced..
+SCENE: a close, non-portrait archaeological work scene showing hands examining and arranging stone artefacts on a neutral field surface; do not depict a recognisable species-specific individual or claim a known behaviour.
+OBJECTS AND TOOLS (exactly these, drawn accurately for the period): spheroids, hammerstones, hierarchical cores, flakes and laminar products; no Boxgrove handaxes or Schöningen spears in this Kabwe context.
+CAUTION: Do not show this as a proven H. heidelbergensis behaviour or a secure occupation floor; the assemblage is time-averaged and poorly provenanced..
 REFERENCE INPUT (optional): the previously generated portrait of this species, if you have one, for head and body proportions, and a photograph of the real artefact type listed below. Otherwise follow the morphology below literally.
 BONE-ANCHORED FEATURES OF THE INDIVIDUALS:
 - massive, double-arched brow ridge

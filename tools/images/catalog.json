@@ -2400,7 +2400,7 @@
     "code": "heidelbergensis.S11",
     "taxonId": "heidelbergensis",
     "series": "S11",
-    "title": "H. heidelbergensis: Butchering a horse with Acheulean handaxes (Boxgrove-type site)",
+    "title": "H. heidelbergensis: Contextual view of the Kabwe lithic assemblage (species attribution uncertain)",
     "role": "behavior",
     "mediaKind": "reconstruction",
     "evidenceClass": "D",
@@ -3429,8 +3429,8 @@
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Oldowan (Mode 1): simple core-and-flake technology — type sites: Olduvai Gorge Bed I (for example FLK Zinj, DK); Koobi Fora, Kenya",
-    "brief": "Licensed photograph of dated artefacts from the Oldowan (Mode 1): simple core-and-flake technology: cobble cores and choppers; hammerstones; unretouched sharp flakes; manuports (carried, unmodified stones). Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Oldowan chopper Olduvai Gorge | Oldowan flake core Koobi Fora | hammerstone Oldowan. Attribution caution: Associated with H. habilis at Olduvai Bed I and Koobi Fora but shared with other hominins such as Paranthropus boisei; the earliest known stone tools (Lomekwi 3, about 3.3 Ma; Gona and Ledi-Geraru, about 2.6 Ma) predate H. habilis. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-mnk-oldowan",
+    "brief": "Licensed photograph of dated artefacts from the Oldowan (Mode 1): simple core-and-flake technology: cobble cores and choppers; hammerstones; unretouched sharp flakes; manuports (carried, unmodified stones). Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Oldowan chopper Olduvai Gorge | MNK Skull lithic assemblage 2021 | Oldowan flake core Koobi Fora. Attribution caution: Oldowan assemblages occur in the same horizons as some H. habilis fossils at Olduvai, but MNK Skull is interpreted as a background deposit affected by post-depositional processes. Oldowan technology was shared by multiple hominins and predates H. habilis. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
@@ -3446,8 +3446,8 @@
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Oldowan (Mode 1): simple core-and-flake technology — type sites: Olduvai Gorge Bed I (for example FLK Zinj, DK); Koobi Fora, Kenya",
-    "brief": "Licensed photograph of one dated artefact (unifacial chopper on a cobble), both faces, with a scale bar. Type sites: Olduvai Gorge Bed I (for example FLK Zinj, DK); Koobi Fora, Kenya. Tool authorship is debated; do not label the toolkit as made only by H. habilis. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-mnk-oldowan",
+    "brief": "Licensed photograph of one dated artefact (unifacial chopper on a cobble), both faces, with a scale bar. Type sites: MNK Skull, Olduvai Gorge (about 1.67 Ma; background deposit); Koobi Fora, Kenya (broader Oldowan context). The MNK Skull deposit is not a secure occupation floor; do not depict H. habilis as the proven maker of these tools. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
@@ -3463,8 +3463,8 @@
     "size": "vector + 1600 px WebP fallback",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Oldowan (Mode 1): simple core-and-flake technology — type sites: Olduvai Gorge Bed I (for example FLK Zinj, DK); Koobi Fora, Kenya",
-    "brief": "Vector diagram of the reduction sequence: select a cobble, strike the platform with a hammerstone by direct hard-hammer percussion, detach several flakes, then use the sharp flakes and the core. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. Tool authorship is debated; do not label the toolkit as made only by H. habilis.",
+    "specimenRef": "material-mnk-oldowan",
+    "brief": "Vector diagram of the reduction sequence: select a cobble, strike the platform with a hammerstone by direct hard-hammer percussion, detach several flakes, then use the sharp flakes and the core. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. The MNK Skull deposit is not a secure occupation floor; do not depict H. habilis as the proven maker of these tools.",
     "promptFile": ""
   },
   {
@@ -3473,22 +3473,22 @@
     "series": "L1",
     "title": "H. erectus: stone-tool kit (flat lay with scale)",
     "role": "behavior",
-    "mediaKind": "specimen-photo",
+    "mediaKind": "cast-photo",
     "evidenceClass": "C",
     "wave": 6,
     "ratio": "4:3",
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Mode 1 core-and-flake at Dmanisi; Acheulean (Mode 2) with handaxes, cleavers and picks in Africa from about 1.76 Ma and later in Eurasia — type sites: Olduvai Gorge Bed II; Konso, Ethiopia; Kokiselei, Kenya; Dmanisi, Georgia (Mode 1)",
-    "brief": "Licensed photograph of dated artefacts from the Mode 1 core-and-flake at Dmanisi; Acheulean (Mode 2) with handaxes, cleavers and picks in Africa from about 1.76 Ma and later in Eurasia: bifacial handaxes; cleavers; picks; large flakes used as blanks and unretouched flakes (Dmanisi). Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Acheulean handaxe Olduvai Gorge | Acheulean cleaver Konso | Dmanisi stone tools Mode 1. Attribution caution: Acheulean is associated with H. erectus/H. ergaster and later species; East Asian assemblages largely lack handaxes (the Movius line, whose significance is debated). Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-dmanisi-mode1",
+    "brief": "Licensed photograph of dated artefacts from the Mode 1 core-and-flake at Dmanisi; Acheulean (Mode 2) with handaxes, cleavers and picks in Africa from about 1.76 Ma and later in Eurasia: Dmanisi: unifacial cores, chopper-cores, flakes and manuports; Kokiselei 4: early Acheulean bifaces and large cutting tools; Konso: one bifacially flaked large bone handaxe. Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Dmanisi Mode 1 core flake Mgeladze 2011 | Kokiselei 4 Acheulean Lepre 2011 | Konso bone handaxe Sano 2020. Attribution caution: Dmanisi is a Mode 1 core-and-flake context; the early Acheulean at Kokiselei 4 and the bone handaxe from Konso are separate African localities. The assemblages are associated with early Homo, but are not directly assigned to a particular fossil individual or a single H. erectus population. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
     "code": "erectus.L2",
     "taxonId": "erectus",
     "series": "L2",
-    "title": "H. erectus: key tool type — Acheulean handaxe (bifacial, ovate or pointed) with a cleaver for comparison",
+    "title": "H. erectus: key tool type — Acheulean bifacial handaxe (Kokiselei 4 context; do not confuse with Dmanisi Mode 1)",
     "role": "specimen-reference",
     "mediaKind": "specimen-photo",
     "evidenceClass": "C",
@@ -3497,8 +3497,8 @@
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Mode 1 core-and-flake at Dmanisi; Acheulean (Mode 2) with handaxes, cleavers and picks in Africa from about 1.76 Ma and later in Eurasia — type sites: Olduvai Gorge Bed II; Konso, Ethiopia; Kokiselei, Kenya; Dmanisi, Georgia (Mode 1)",
-    "brief": "Licensed photograph of one dated artefact (Acheulean handaxe (bifacial, ovate or pointed) with a cleaver for comparison), both faces, with a scale bar. Type sites: Olduvai Gorge Bed II; Konso, Ethiopia; Kokiselei, Kenya; Dmanisi, Georgia (Mode 1). Do not show Acheulean handaxes in a Dmanisi context: its industry is Mode 1. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-kokiselei-acheulean",
+    "brief": "Licensed photograph of one dated artefact (Acheulean bifacial handaxe (Kokiselei 4 context; do not confuse with Dmanisi Mode 1)), both faces, with a scale bar. Type sites: Dmanisi, Georgia (Mode 1, about 1.7–1.8 Ma); Kokiselei 4, Kenya (early Acheulean, about 1.76 Ma); Konso, Ethiopia (bone handaxe, about 1.4 Ma). Never combine the Dmanisi Mode 1 assemblage with Acheulean handaxes in a single site scene. Toolmaker attribution remains contextual, not individual. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
@@ -3514,8 +3514,8 @@
     "size": "vector + 1600 px WebP fallback",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Mode 1 core-and-flake at Dmanisi; Acheulean (Mode 2) with handaxes, cleavers and picks in Africa from about 1.76 Ma and later in Eurasia — type sites: Olduvai Gorge Bed II; Konso, Ethiopia; Kokiselei, Kenya; Dmanisi, Georgia (Mode 1)",
-    "brief": "Vector diagram of the reduction sequence: detach a large flake or use a cobble as a blank, shape both faces with a hard hammer, then thin the edges with a soft hammer. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. Do not show Acheulean handaxes in a Dmanisi context: its industry is Mode 1.",
+    "specimenRef": "material-kokiselei-acheulean",
+    "brief": "Vector diagram of the reduction sequence: Mode 1: strike cobbles or angular blocks to detach flakes; Acheulean: shape a large flake or cobble bifacially, thinning edges with hard and soft hammers. Keep these as separate technological contexts.. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. Never combine the Dmanisi Mode 1 assemblage with Acheulean handaxes in a single site scene. Toolmaker attribution remains contextual, not individual.",
     "promptFile": ""
   },
   {
@@ -3529,27 +3529,27 @@
     "wave": 6,
     "ratio": "4:3",
     "size": "1600×1200",
-    "status": "BLOCKED-NO-SPECIMEN",
-    "statusReason": "No approved specimen basis is registered for this image slot; no image may be made before one is linked.",
-    "specimenRef": "Late Acheulean and early prepared-core technology (Mode 2 into early Mode 3) — type sites: Boxgrove, England; Kapthurin Formation, Kenya",
-    "brief": "Licensed photograph of dated artefacts from the Late Acheulean and early prepared-core technology (Mode 2 into early Mode 3): thin, finely made flint handaxes; flint flakes and scrapers; soft hammers of antler or bone (organic); early prepared cores. Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Boxgrove handaxe flint | Acheulean handaxe Middle Pleistocene Europe | Kapthurin Formation prepared core. Attribution caution: Boxgrove handaxes are linked to the Boxgrove tibia attributed to H. heidelbergensis; early prepared-core assemblages in Africa (for example Kapthurin) are linked to the same broad time range; species attribution of the toolmakers is debated. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "status": "TODO",
+    "statusReason": "",
+    "specimenRef": "material-kabwe-lithics",
+    "brief": "Licensed photograph of dated artefacts from the Kabwe transitional Early Stone Age / Middle Stone Age lithic assemblage (time-averaged; not a secure species-specific industry): spheroids and hammerstones; discoidal cores; hierarchical and Levallois-like cores; flakes, backed flakes and laminar products; possible bone objects documented separately; deliberate modification remains debated. Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Kabwe lithic assemblage Miedzianogora 2025 | Kabwe hierarchical core figure 5 6 7 | Broken Hill spheroids hammerstones Kabwe. Attribution caution: The Kabwe assemblage is poorly provenanced; a relationship with H. heidelbergensis sensu lato is possible but untested. Do not use Boxgrove or Schöningen to claim that the Kabwe artefacts were made by this species. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
     "code": "heidelbergensis.L2",
     "taxonId": "heidelbergensis",
     "series": "L2",
-    "title": "H. heidelbergensis: key tool type — thin ovate flint handaxe (Boxgrove type)",
+    "title": "H. heidelbergensis: key tool type — hierarchical core with Levallois-like preferential flake removal (Kabwe; interpretation debated)",
     "role": "specimen-reference",
     "mediaKind": "specimen-photo",
     "evidenceClass": "C",
     "wave": 6,
     "ratio": "4:3",
     "size": "1600×1200",
-    "status": "BLOCKED-NO-SPECIMEN",
-    "statusReason": "No approved specimen basis is registered for this image slot; no image may be made before one is linked.",
-    "specimenRef": "Late Acheulean and early prepared-core technology (Mode 2 into early Mode 3) — type sites: Boxgrove, England; Kapthurin Formation, Kenya",
-    "brief": "Licensed photograph of one dated artefact (thin ovate flint handaxe (Boxgrove type)), both faces, with a scale bar. Type sites: Boxgrove, England; Kapthurin Formation, Kenya. The Schöningen spears are wood, not stone, and their hominin attribution is debated (see heidelbergensis.X1). Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "status": "TODO",
+    "statusReason": "",
+    "specimenRef": "material-kabwe-lithics",
+    "brief": "Licensed photograph of one dated artefact (hierarchical core with Levallois-like preferential flake removal (Kabwe; interpretation debated)), both faces, with a scale bar. Type sites: Kabwe / Broken Hill Cave, Zambia (assemblage provenance uncertain). The assemblage is time-averaged and poorly provenanced; its association with H. heidelbergensis sensu lato is possible but untested. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
@@ -3563,10 +3563,10 @@
     "wave": 6,
     "ratio": "free (SVG)",
     "size": "vector + 1600 px WebP fallback",
-    "status": "BLOCKED-NO-SPECIMEN",
-    "statusReason": "No approved specimen basis is registered for this image slot; no image may be made before one is linked.",
-    "specimenRef": "Late Acheulean and early prepared-core technology (Mode 2 into early Mode 3) — type sites: Boxgrove, England; Kapthurin Formation, Kenya",
-    "brief": "Vector diagram of the reduction sequence: shape a flint nodule into a handaxe with a hard hammer, then thin and finish it with an antler or bone soft hammer. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. The Schöningen spears are wood, not stone, and their hominin attribution is debated (see heidelbergensis.X1).",
+    "status": "TODO",
+    "statusReason": "",
+    "specimenRef": "material-kabwe-lithics",
+    "brief": "Vector diagram of the reduction sequence: prepare a hierarchical core surface, establish platform and convexity, then detach a preferential flake; Kabwe also includes discoidal and laminar reduction, so do not present one sequence as the whole assemblage. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. The assemblage is time-averaged and poorly provenanced; its association with H. heidelbergensis sensu lato is possible but untested.",
     "promptFile": ""
   },
   {
@@ -3582,15 +3582,15 @@
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Mousterian (Mode 3): Levallois and discoid cores, flakes, points, side-scrapers, denticulates; Quina retouch; hafting with birch-bark tar — type sites: Le Moustier, France (type site); La Ferrassie, France; Combe-Grenal, France",
-    "brief": "Licensed photograph of dated artefacts from the Mousterian (Mode 3): Levallois and discoid cores, flakes, points, side-scrapers, denticulates; Quina retouch; hafting with birch-bark tar: Levallois flakes and points; side-scrapers; denticulates and notches; retouched points suitable for hafting. Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Mousterian point Le Moustier | Levallois flake Mousterian | Mousterian side scraper La Ferrassie. Attribution caution: Strongly associated with Neanderthals in Europe and western Asia, but the Levantine Mousterian at Skhul and Qafzeh was made by early H. sapiens; transitional industries such as the Châtelperronian are attributed to Neanderthals only with debate. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-le-moustier-mta",
+    "brief": "Licensed photograph of dated artefacts from the Mousterian (Mode 3): Levallois and discoid cores, flakes, points, side-scrapers and denticulates; birch-tar adhesive is a separate material-culture record: Levallois flakes and points; side-scrapers; denticulates and notches; retouched points suitable for hafting. Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Mousterian point Le Moustier | Levallois flake Mousterian | Mousterian side scraper La Ferrassie. Attribution caution: Mousterian industries are strongly associated with Neanderthals in Europe and western Asia, but the Levantine Mousterian at Skhul and Qafzeh was made by early H. sapiens; transitional industries such as the Châtelperronian remain debated. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
     "code": "neanderthal.L2",
     "taxonId": "neanderthal",
     "series": "L2",
-    "title": "Neanderthal: key tool type — Mousterian point or Levallois flake with retouch",
+    "title": "Neanderthal: key tool type — Mousterian side-scraper or Levallois flake with retouch",
     "role": "specimen-reference",
     "mediaKind": "specimen-photo",
     "evidenceClass": "C",
@@ -3599,8 +3599,8 @@
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Mousterian (Mode 3): Levallois and discoid cores, flakes, points, side-scrapers, denticulates; Quina retouch; hafting with birch-bark tar — type sites: Le Moustier, France (type site); La Ferrassie, France; Combe-Grenal, France",
-    "brief": "Licensed photograph of one dated artefact (Mousterian point or Levallois flake with retouch), both faces, with a scale bar. Type sites: Le Moustier, France (type site); La Ferrassie, France; Combe-Grenal, France. Do not attribute every Mousterian assemblage to Neanderthals (see the Levant). Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-le-moustier-mta",
+    "brief": "Licensed photograph of one dated artefact (Mousterian side-scraper or Levallois flake with retouch), both faces, with a scale bar. Type sites: Le Moustier, France (type site); La Ferrassie, France; Combe-Grenal, France. Do not attribute every Mousterian assemblage to Neanderthals (see the Levant). Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
@@ -3616,8 +3616,8 @@
     "size": "vector + 1600 px WebP fallback",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "Mousterian (Mode 3): Levallois and discoid cores, flakes, points, side-scrapers, denticulates; Quina retouch; hafting with birch-bark tar — type sites: Le Moustier, France (type site); La Ferrassie, France; Combe-Grenal, France",
-    "brief": "Vector diagram of the reduction sequence: Levallois: prepare the core surface, prepare a striking platform, then detach one predetermined flake. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. Do not attribute every Mousterian assemblage to Neanderthals (see the Levant).",
+    "specimenRef": "material-le-moustier-mta",
+    "brief": "Vector diagram of the reduction sequence: prepare the core surface and striking platform, then detach a predetermined Levallois flake; discoid reduction is a separate strategy. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. Do not attribute every Mousterian assemblage to Neanderthals (see the Levant).",
     "promptFile": ""
   },
   {
@@ -3633,8 +3633,8 @@
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "African Middle Stone Age (Mode 3): Levallois flakes and points, Still Bay bifacial points, Howiesons Poort backed blades; later Upper Palaeolithic blades and microliths — type sites: Jebel Irhoud, Morocco; Blombos Cave, South Africa; Klasies River, South Africa; Qafzeh and Skhul, Israel",
-    "brief": "Licensed photograph of dated artefacts from the African Middle Stone Age (Mode 3): Levallois flakes and points, Still Bay bifacial points, Howiesons Poort backed blades; later Upper Palaeolithic blades and microliths: Levallois flakes and points; Still Bay bifacial leaf points (about 75,000 years ago, Blombos); Howiesons Poort backed blades (about 65,000 years ago); bone points and awls (organic; Blombos). Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Still Bay point Blombos | Howiesons Poort backed blade | Jebel Irhoud Levallois flake | Middle Stone Age point Klasies River. Attribution caution: Middle Stone Age toolkits are associated with H. sapiens from about 315,000 years ago (Jebel Irhoud), but similar Mode 3 toolkits were also made by Neanderthals; the Levantine Mousterian at Skhul and Qafzeh is attributed to early H. sapiens. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-blombos-m3-lithics",
+    "brief": "Licensed photograph of dated artefacts from the African Middle Stone Age (Mode 3): Levallois flakes and points, Still Bay bifacial points, Howiesons Poort backed blades; later Upper Palaeolithic blades and microliths: M3 Blombos lithics (~105–90 ka); Still Bay bifacial leaf points (~78–71 ka, Blombos); Howiesons Poort backed blades (~65 ka); bone points and awls (organic; Blombos); engraved ochre and shell beads (Blombos M1/M2 Upper). Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: Still Bay point Blombos | Blombos M3 lithic industry Douze 2015 | Blombos bone awl Henshilwood 2001 | Blombos shell beads d’Errico 2005. Attribution caution: Middle Stone Age toolkits are associated with H. sapiens from about 315,000 years ago (Jebel Irhoud), but similar Mode 3 toolkits were also made by Neanderthals; the Levantine Mousterian at Skhul and Qafzeh is attributed to early H. sapiens. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
@@ -3650,8 +3650,8 @@
     "size": "1600×1200",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "African Middle Stone Age (Mode 3): Levallois flakes and points, Still Bay bifacial points, Howiesons Poort backed blades; later Upper Palaeolithic blades and microliths — type sites: Jebel Irhoud, Morocco; Blombos Cave, South Africa; Klasies River, South Africa; Qafzeh and Skhul, Israel",
-    "brief": "Licensed photograph of one dated artefact (bifacial leaf-shaped Still Bay point (Blombos type)), both faces, with a scale bar. Type sites: Jebel Irhoud, Morocco; Blombos Cave, South Africa; Klasies River, South Africa; Qafzeh and Skhul, Israel. Dates and attribution of individual industries are debated; keep each caption to the dated layer. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
+    "specimenRef": "material-blombos-still-bay-points",
+    "brief": "Licensed photograph of one dated artefact (bifacial leaf-shaped Still Bay point (Blombos type)), both faces, with a scale bar. Type sites: Blombos Cave, South Africa (M3 and M1/M2 Upper are separate phases); Jebel Irhoud, Morocco; Klasies River, South Africa; Qafzeh and Skhul, Israel. Dates and attribution of individual industries are debated; keep M3 (~105–90 ka) separate from M1/M2 Upper (~78–70 ka), and do not label every point a spearhead. Source order: (1) museum or institutional open-access collections, (2) licensed 3D scan repositories (e.g. MorphoSource, Smithsonian) with an explicit licence, (3) Wikimedia Commons with a CC licence. Record institution, catalog number, licence, credit and source URL. Never AI-generated; if no licensed image exists, leave the slot empty.",
     "promptFile": ""
   },
   {
@@ -3667,8 +3667,8 @@
     "size": "vector + 1600 px WebP fallback",
     "status": "TODO",
     "statusReason": "",
-    "specimenRef": "African Middle Stone Age (Mode 3): Levallois flakes and points, Still Bay bifacial points, Howiesons Poort backed blades; later Upper Palaeolithic blades and microliths — type sites: Jebel Irhoud, Morocco; Blombos Cave, South Africa; Klasies River, South Africa; Qafzeh and Skhul, Israel",
-    "brief": "Vector diagram of the reduction sequence: Still Bay point: heat-treat the stone where documented, shape both faces by pressure and soft-hammer flaking into a leaf form. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. Dates and attribution of individual industries are debated; keep each caption to the dated layer.",
+    "specimenRef": "material-blombos-still-bay-points",
+    "brief": "Vector diagram of the reduction sequence: Still Bay point: shape both faces through direct internal percussion, then finish margins by direct marginal percussion; keep heat treatment as a separately sourced step and do not infer that every point was hafted. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. Dates and attribution of individual industries are debated; keep M3 (~105–90 ka) separate from M1/M2 Upper (~78–70 ka), and do not label every point a spearhead.",
     "promptFile": ""
   },
   {
