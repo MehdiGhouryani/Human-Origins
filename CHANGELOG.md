@@ -22,6 +22,10 @@
 ### Performance and accessibility (phase 7, in progress)
 ### Performance baseline refresh (phase 7.1–7.2, in progress)
 ### Initial React Flight measurement (phase 7.1 acceptance, diagnostic)
+### Desktop JavaScript attribution (phase 7.1 follow-up)
+- The tracked reference comparison still shows higher initial script bytes on Home desktop (+20,332 bytes) and Evidence desktop (+11,370 bytes), while Home mobile, Compare mobile and Migration mobile are lower. Species is effectively flat (+131 bytes). The per-route deltas are recorded as unresolved rather than being hidden by aggregate improvements.
+- Extended the diagnostic CPU profiler to include unthrottled Home and Evidence desktop scenarios, while keeping the existing three-run mobile profiles at CPU x4/Fast 4G. This is diagnostic-only and does not alter the UI or the frozen graph; source-map attribution will guide any subsequent code change.
+
 - Added `npm run audit:react-flight` to inspect the actual initial App Router Flight model embedded in the production HTML for Home and the Neanderthal species page. It extracts Next's type-1 `self.__next_f.push` chunks, measures their concatenated UTF-8 payload bytes, and reports HTML and standalone gzip diagnostics separately.
 - The performance workflow now captures this report alongside the five-run baseline and CPU profiles. The diagnostic records the 160 KiB Home and 120 KiB species budgets but does not fail the build yet: the first production measurements must be reviewed before turning those targets into a gate.
 - Scope is explicit: initial document Flight only; it does not count separately navigated RSC requests, HTML outside the Flight model, client JavaScript, or compressed HTTP transfer. No data flow or rendered UI changes.

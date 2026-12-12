@@ -21,7 +21,9 @@ if(!Number.isInteger(opts.runs)||opts.runs<1||opts.runs>3) throw new Error('--ru
 
 const SCENARIOS=[
   {id:'home-mobile',path:'/',viewport:{width:390,height:844},mobile:true},
+  {id:'home-desktop',path:'/',viewport:{width:1440,height:900},mobile:false},
   {id:'species-mobile',path:'/species/neanderthal',viewport:{width:390,height:844},mobile:true},
+  {id:'evidence-desktop',path:'/?mode=evidence',viewport:{width:1440,height:900},mobile:false},
   {id:'compare-mobile',path:'/?mode=compare&cmp=sapiens,neanderthal',viewport:{width:390,height:844},mobile:true},
   {id:'migration-mobile',path:'/?mode=migration',viewport:{width:390,height:844},mobile:true},
 ]
@@ -84,14 +86,16 @@ const fast4g={offline:false,latency:150,downloadThroughput:200000,uploadThroughp
 
 async function createPage(browser,scenario){
   const context=await browser.newContext({
-    viewport:scenario.viewport,hasTouch:true,deviceScaleFactor:1,
+    viewport:scenario.viewport,hasTouch:scenario.mobile,deviceScaleFactor:1,
     reducedMotion:'reduce'
   })
   const page=await context.newPage()
   const cdp=await context.newCDPSession(page)
-  await cdp.send('Emulation.setCPUThrottlingRate',{rate:4})
-  await cdp.send('Network.enable')
-  await cdp.send('Network.emulateNetworkConditions',fast4g)
+  if(scenario.mobile){
+    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4})
+    await cdp.send('Network.enable')
+    await cdp.send('Network.emulateNetworkConditions',fast4g)
+  }
   return {context,page,cdp}
 }
 
@@ -313,7 +317,7 @@ const report={
   base:opts.base,
   runs:opts.runs,
   environment:{platform:platform(),arch:arch(),cpu:cpus()[0]?.model||'unknown',node:process.version},
-  protocol:'Chromium mobile viewport 390x844, CPU x4, Fast 4G (150ms latency, 1.6Mbps down, 0.75Mbps up). Long Task/LAF capture and CPU sampling use separate page loads; CPU profile is diagnostic and must not be used as a TBT measurement.',
+  protocol:'Mobile scenarios use Chromium 390x844, CPU x4 and Fast 4G (150ms latency, 1.6Mbps down, 0.75Mbps up); desktop scenarios use Chromium 1440x900 without CPU/network throttling. Long Task/LAF capture and CPU sampling use separate page loads; CPU profile is diagnostic and must not be used as a TBT measurement.',
   scenarios
 }
 mkdirSync(dirname(opts.out),{recursive:true})

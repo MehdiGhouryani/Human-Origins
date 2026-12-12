@@ -94,7 +94,10 @@ jobs:
         run: npm run perf:baseline -- --base http://127.0.0.1:3000 --runs 5 --out tests/perf/baseline.json
 
       - name: Profile mobile long tasks and CPU hotspots
-        run: npm run perf:profile -- --base http://127.0.0.1:3000 --runs 3 --out "$RUNNER_TEMP/performance-profile.json"
+        run: npm run perf:profile -- --base http://127.0.0.1:3000 --runs 3 --only home-mobile,species-mobile,compare-mobile,migration-mobile --out "$RUNNER_TEMP/performance-profile.json"
+
+      - name: Profile desktop JavaScript hotspots
+        run: npm run perf:profile -- --base http://127.0.0.1:3000 --runs 1 --only home-desktop,evidence-desktop --out "$RUNNER_TEMP/desktop-performance-profile.json"
 
       - name: Upload performance and diagnostic profiles
         if: always()
@@ -106,6 +109,7 @@ jobs:
             ${{ runner.temp }}/bootstrap-payload.json
             ${{ runner.temp }}/react-flight.json
             ${{ runner.temp }}/performance-profile.json
+            ${{ runner.temp }}/desktop-performance-profile.json
             .next/build-manifest.json
             .next/app-build-manifest.json
             .next/server/app-paths-manifest.json
