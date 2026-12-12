@@ -85,4 +85,11 @@ describe('tracked performance baseline',()=>{
       expect(scenario.bytes.total, `${id}.bytes.total`).toBe(resourceBytes)
     }
   })
+  it('keeps non-graph mobile routes within the phase 7 TBT budget',()=>{
+    // Home and species contain the frozen evolutionary graph; their TBT budgets are deferred by owner decision.
+    for(const id of ['about-mobile','compare-mobile','migration-mobile'] as const){
+      expect(baseline.scenarios[id].mobile,`${id}.mobile`).toBe(true)
+      expect(baseline.scenarios[id].tbt,`${id}.tbt`).toBeLessThan(200)
+    }
+  })
 })
