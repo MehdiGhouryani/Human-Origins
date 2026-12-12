@@ -1,4 +1,6 @@
 import {contentCatalog,getMediaForTaxon} from '../content/catalog'
+import {existsSync,readFileSync} from 'node:fs'
+import {resolve,sep} from 'node:path'
 
 const failures:string[]=[]
 /** Fully self-hosted: no remote media host is approved. */
@@ -6,6 +8,21 @@ const remoteHosts=new Set<string>()
 const seenSrc=new Map<string,string[]>()
 const taxonIds=new Set(contentCatalog.taxa.map(t=>String(t.id)))
 const mediaIds=new Set<string>()
+const assetRoot=resolve(process.cwd(),'public/assets')
+type AssetManifest={assets:Array<{path:string;bytes:number;sha256:string}>}
+const manifest=JSON.parse(readFileSync(resolve(assetRoot,'asset-manifest.json'),'utf8')) as AssetManifest
+const manifestPaths=new Set(manifest.assets.map(asset=>asset.path))
+
+function verifyLocalAsset(mediaId:string,src:string,role:string){
+  if(!src.startsWith('/assets/')) return
+  const absolute=resolve(process.cwd(),'public',src.slice(1))
+  if(absolute!==assetRoot&&!absolute.startsWith(assetRoot+sep)){
+    failures.push(`${mediaId}: ${role} path escapes the public assets directory: ${src}`)
+    return
+  }
+  if(!existsSync(absolute)) failures.push(`${mediaId}: missing ${role} file: ${src}`)
+  if(!manifestPaths.has(src)) failures.push(`${mediaId}: ${role} file is not registered in asset-manifest.json: ${src}`)
+}
 
 for(const media of contentCatalog.media){
   const id=String(media.id)
@@ -17,6 +34,8 @@ for(const media of contentCatalog.media){
   if(media.publicationStatus==='retired'||media.publicationStatus==='legacy') failures.push(`${id}: retired/legacy media cannot remain in canonical catalog`)
 
   const url=media.src
+  verifyLocalAsset(id,url,'source')
+  for(const variant of media.variants??[]) verifyLocalAsset(id,variant.src,`variant ${variant.purpose}`)
   if(url.startsWith('http://')) failures.push(`${id}: insecure remote media URL`)
   if(url.startsWith('https://')){
     try{

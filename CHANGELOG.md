@@ -169,3 +169,8 @@
 - Added Chromium E2E coverage that decodes all 18 species navigator thumbnails and the default Inspector portrait, checks all 11 SVG tree-icon asset URLs return HTTP 200, and verifies the Neanderthal dossier portrait decodes.
 - The tests intentionally describe the built-in media as schematic placeholders. A successful load proves asset delivery, not scientific authenticity; real fossil photographs/reconstructions still require source, licence, credit and review metadata.
 
+
+### 2026-12-12 — Media asset reference integrity
+- Extended `audit:media` to cross-check every local media source and every local variant against both the on-disk `public/assets` tree and `public/assets/asset-manifest.json`. Missing files, paths escaping the assets directory, and unregistered variants now fail `qa:release` before browser tests.
+- This complements the browser E2E checks for all 18 navigator thumbnails, all 11 graph icons, the default Inspector image and the Neanderthal dossier portrait.
+
