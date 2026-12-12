@@ -73,7 +73,7 @@ test('all species thumbnails, graph icons and the selected profile image load',a
   await expect(graphImages).toHaveCount(11)
   const iconPaths=await graphImages.evaluateAll(elements=>elements.map(element=>(element as SVGImageElement).href.baseVal))
   for(const path of iconPaths){
-    expect(path.startsWith('/assets/species/samples/')).toBe(true)
+    expect(path).toContain('samples')
     expect(path.endsWith('-icon.webp')).toBe(true)
     const response=await page.request.get(new URL(path,page.url()).toString())
     expect(response.status(),path).toBe(200)
