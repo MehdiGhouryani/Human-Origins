@@ -53,7 +53,7 @@ describe('generated slot definitions',()=>{
 
   it('keeps not-applicable slots closed with a reason, and holds slots of taxa without specimen records',()=>{
     const notApplicable=MEDIA_SLOTS.filter(slot=>!slot.applicable)
-    expect(notApplicable).toHaveLength(23)
+    expect(notApplicable).toHaveLength(25)
     for(const slot of notApplicable){
       expect(isSlotOpen(slot),String(slot.id)).toBe(false)
       expect(slot.notApplicableReason.length,String(slot.id)).toBeGreaterThan(20)
@@ -61,7 +61,7 @@ describe('generated slot definitions',()=>{
     const held=MEDIA_SLOTS.filter(slot=>slot.applicable&&slot.holdReason!=='')
     expect([...new Set(held.map(slot=>String(slot.taxonId)))].sort()).toEqual(['heidelbergensis','orrin'])
     for(const slot of held) expect(isSlotOpen(slot),String(slot.id)).toBe(false)
-    expect(MEDIA_SLOTS.filter(isSlotOpen).length).toBe(237-23-held.length)
+    expect(MEDIA_SLOTS.filter(isSlotOpen).length).toBe(237-25-held.length)
   })
 
   it('requires review exactly for class-D reconstructions',()=>{

@@ -14,7 +14,7 @@ describe('Explorer read model',()=>{
     expect(Object.isFrozen(bootstrap.researchIndexes)).toBe(true)
     expect(bootstrap.indexes.mediaById['media:neanderthal']).toBeDefined()
     expect(bootstrap.researchIndexes.taxonNamesByTaxonId.neanderthal).toEqual([12])
-    expect(bootstrap.materialEntities?.length).toBe(22)
+    expect(bootstrap.materialEntities?.length).toBe(25)
     expect(bootstrap.siteContexts?.length).toBe(bootstrap.sites?.length)
   })
   it('resolves indexed lookups without falling back to another record',()=>{

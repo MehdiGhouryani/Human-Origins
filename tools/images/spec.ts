@@ -120,7 +120,8 @@ function statusFor(taxon:TaxonBrief,series:string):{status:RowStatus;reason:stri
   if(series.startsWith('L')&&!taxon.lithics) return {status:'NOT-APPLICABLE',reason:taxon.noLithicsReason}
   if(series==='S11'&&!taxon.behavior) return {status:'NOT-APPLICABLE',reason:'No source-supported behaviour for this taxon; revisit only when evidence is registered.'}
   if(taxon.noCranium&&(series==='S04'||series==='S05')) return {status:'NOT-APPLICABLE',reason:'No cranium is known for this taxon; do not create frontal or lateral cranial images.'}
-  if(taxon.basis.catalogIds.length===0) return {status:'BLOCKED-NO-SPECIMEN',reason:'No specimen record exists in content/specimens.ts yet; no image may be made before it exists.'}
+  if(series==='S01'&&taxon.treeIconSpecimen) return {status:'TODO',reason:''}
+  if(taxon.basis.catalogIds.length===0) return {status:'BLOCKED-NO-SPECIMEN',reason:'No approved specimen basis is registered for this image slot; no image may be made before one is linked.'}
   return {status:'TODO',reason:''}
 }
 

@@ -60,7 +60,7 @@ export const TAXA:TaxonBrief[]=[
   {
     id:'orrin',name:'Orrorin tugenensis',short:'Orrorin',
     ageText:'about 6 million years ago (late Miocene)',region:'Lukeino Formation, Tugen Hills, Kenya',
-    basis:{primary:"proximal femur BAR 1002'00 (best-preserved known Orrorin specimen; no cranium is known)",also:['additional femoral and humeral fragments, jaw fragments and teeth'],catalogIds:['bar-1002-00']},
+    basis:{primary:"proximal femur BAR 1002'00 (best-preserved known Orrorin specimen; no cranium is known)",also:['additional femoral and humeral fragments, jaw fragments and teeth'],catalogIds:[]},
     treeIconSpecimen:"BAR 1002'00",treeIconEvidenceClass:'C',treeIconMediaKind:'cast-photo',
     individual:'no individual can be reconstructed from the evidence',
     brain:'unknown (no cranium)',
@@ -186,7 +186,7 @@ export const TAXA:TaxonBrief[]=[
   {
     id:'heidelbergensis',name:'Homo heidelbergensis',short:'H. heidelbergensis',
     ageText:'about 700,000–300,000 years ago (Middle Pleistocene)',region:'Africa and Europe (Kabwe in Zambia, Petralona in Greece, Mauer in Germany, Boxgrove in England)',
-    basis:{primary:'Kabwe 1 (Broken Hill) cranium, adult, probably male, about 1,280 cc',also:['Mauer 1 mandible (type)','Boxgrove tibia'],catalogIds:['kabwe-1']},
+    basis:{primary:'Kabwe 1 (Broken Hill) cranium, adult, probably male, about 1,280 cc',also:['Mauer 1 mandible (type)','Boxgrove tibia'],catalogIds:[]},
     treeIconSpecimen:"Kabwe 1 (PA E 686)",treeIconEvidenceClass:'C',treeIconMediaKind:'specimen-photo',
     individual:'one adult male (Kabwe 1 is usually read as male)',
     brain:'about 1,100–1,400 cc (Kabwe 1 about 1,280 cc)',

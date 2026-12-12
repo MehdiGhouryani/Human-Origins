@@ -15,7 +15,7 @@ Status in one line: strong, tested foundation (data model, provenance, uncertain
 | [`docs/HUMAN-ORIGINS-FIX-PLAN.md`](docs/HUMAN-ORIGINS-FIX-PLAN.md) | **The only plan (approved basis).** Bug list (BUG-xx) and phased fix plan with acceptance criteria. Read it first. |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Layers and enforced boundaries, data model, media, CMS, editorial rules, quality gates, checklists |
 | [`tools/images/`](tools/images/prompts/_global.md) | Image production briefs: 237-row catalog (`catalog.csv`/`.json`) and self-contained prompts for reconstructions (`npm run images:build`) |
-| [`docs/TREE-SPECIMEN-MEDIA.md`](docs/TREE-SPECIMEN-MEDIA.md) | Licensed main-path tree specimen sources and safe CMS draft-import workflow |
+| [`tools/images/TREE-SPECIMEN-MEDIA.md`](tools/images/TREE-SPECIMEN-MEDIA.md) | Licensed main-path tree specimen sources and safe CMS draft-import workflow |
 | [`AGENTS.md`](AGENTS.md) | Entry point for AI coding agents: how to work through the plan |
 | `docs/reference-ui.png`, `docs/mobile-qa/` | Original UI reference and mobile QA screenshots |
 

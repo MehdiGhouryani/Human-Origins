@@ -86,7 +86,7 @@ describe('image catalog',()=>{
       else expect(blocked,brief.id).toHaveLength(0)
     }
     const blockedTaxa=[...new Set(rows.filter(row=>row.status==='BLOCKED-NO-SPECIMEN').map(row=>row.taxonId))].sort()
-    expect(blockedTaxa).toEqual([])
+    expect(blockedTaxa).toEqual(['heidelbergensis','orrin'])
   })
 
   it('marks behaviour and stone-tool slots not-applicable exactly where no evidence is registered',()=>{
