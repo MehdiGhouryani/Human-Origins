@@ -631,21 +631,7 @@ const artifactMaterialEntityRecords:MaterialEntityRecord[]=[
     sourceLinks:[{sourceId:asSourceId('arch-blombos-bone-tools-2001'),role:'documents'}],
     identifiers:[],
   },
-  {
-    id:asMaterialEntityId('material-blombos-engraved-bone'),
-    materialType:'artifact',
-    taxonId:asTaxonId('sapiens'),
-    siteId:asSiteId('blombos-cave'),
-    ageLabel:"~75 ka (M1/M2)",
-    associationNote:"The engraved objects are archaeological observations; any symbolic reading remains interpretive and should be labelled as such.",
-    objectIdentifier:"Blombos engraved bone objects",
-    catalogNumber:undefined,
-    objectType:"Engraved bone artefacts",
-    basisOfRecord:'MaterialCitation',
-    sourceIds:[asSourceId('arch-blombos-shell-beads-2005')],
-    sourceLinks:[{sourceId:asSourceId('arch-blombos-shell-beads-2005'),role:'documents'}],
-    identifiers:[],
-  }
+
 ]
 export const materialEntityRecords:MaterialEntityRecord[]=[
   ...fossilMaterialEntityRecords,
