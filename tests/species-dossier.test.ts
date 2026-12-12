@@ -15,6 +15,13 @@ describe('Species dossier read model (/species/[id])',()=>{
     expect(buildSpeciesDossier(bootstrap,'not-a-real-taxon')).toBeUndefined()
   })
 
+  it('keeps the evidence and specimen records required by the compact species client views',()=>{
+    const neanderthal=buildSpeciesDossier(bootstrap,'neanderthal')!
+    expect(neanderthal.evidence.length).toBeGreaterThan(0)
+    expect(neanderthal.specimens.length).toBe(3)
+    expect(neanderthal.sources.length).toBeGreaterThan(0)
+  })
+
   it('derives lineage from registered relationships only',()=>{
     const neanderthal=buildSpeciesDossier(bootstrap,'neanderthal')!
     const sapiens=buildSpeciesDossier(bootstrap,'sapiens')!

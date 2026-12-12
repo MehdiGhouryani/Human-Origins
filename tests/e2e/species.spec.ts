@@ -10,6 +10,16 @@ test('species dossier renders a source-backed page',async({page})=>{
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
 })
 
+test('Neanderthal evidence and specimen views retain their scoped records',async({page})=>{
+  await page.goto('/species/neanderthal')
+  const evidence=page.locator('.evidence-graph')
+  await expect(evidence).toHaveAttribute('aria-label','Evidence graph for Homo neanderthalensis')
+  await expect(evidence.locator('.graph-record').first()).toHaveCount(1)
+  const specimens=page.locator('.specimen-gallery')
+  await expect(specimens).toHaveAttribute('aria-label','Specimen records for Homo neanderthalensis')
+  await expect(specimens.locator('.specimen-list button').first()).toHaveCount(1)
+})
+
 test('the Inspector call to action opens the species page',async({page})=>{
   await page.goto('/?species=sapiens&mode=tree')
   await page.getByRole('link',{name:/Explore full species profile/}).click()
