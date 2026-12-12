@@ -142,7 +142,7 @@ export function buildCatalog():CatalogRow[]{
     const specs:{n:number;title:string;cls:EvidenceClass;mk:MediaKindName;role:string;fmt:keyof typeof FORMAT;brief:string}[]=[
       {n:1,title:`${taxon.short}: stone-tool kit (flat lay with scale)`,cls:'C',mk:kind,role:'gallery',fmt:'plate',
         brief:l?`Licensed photograph of dated artefacts from the ${l.industry}: ${l.kit.join('; ')}. Flat lay on a neutral background with a scale bar; each artefact with site, layer and age. Search terms: ${l.searchTerms.join(' | ')}. Attribution caution: ${l.attribution} ${SOURCE_ORDER}`:''},
-      {n:2,title:`${taxon.short}: key tool type — ${l?l.keyType:'none'}`,cls:'C',mk:kind,role:'specimen-reference',fmt:'plate',
+      {n:2,title:`${taxon.short}: key tool type — ${l?l.keyType:'none'}`,cls:'C',mk:kind,role:'specimen-reference',fmt:taxon.id==='habilis'?'widePlate':taxon.id==='erectus'?'tallPlate':taxon.id==='heidelbergensis'?'portraitPlate':taxon.id==='sapiens'?'nearSquarePlate':'plate',
         brief:l?`Licensed photograph of one dated artefact (${l.keyType}), both faces, with a scale bar. Type sites: ${l.typeSites.join('; ')}. ${l.caution} ${SOURCE_ORDER}`:''},
       {n:3,title:`${taxon.short}: how the tools were made`,cls:'B',mk:'context-schematic',role:'anatomy-plate',fmt:'vector',
         brief:l?`Vector diagram of the reduction sequence: ${l.sequence}. Drawn from licensed artefact images or experimental-replication photographs; labels from claim records. ${l.caution}`:''},

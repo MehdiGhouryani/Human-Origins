@@ -10,6 +10,7 @@ const INVENTORY=`
 | \`sapiens.S10(alt)\` | \`11_Homo_sapiens_early_AMH/S10_03_habitat_alt.webp\` | 1920×1080 | زیستگاه جایگزین، بدون تغییر. |
 | \`sapiens.S03\` | \`11_Homo_sapiens_early_AMH/S03_02_dossier-hero.webp\` | مفقود | باید تولید شود. |
 | \`sapiens.X1\` | \`11_Homo_sapiens_early_AMH/X1_05_jebel-irhoud-1.webp\` | 1000×1250 | فنی انجام شد. |
+| \`neanderthal.L2\` | \`10_Neanderthal/L2_mousterian-point.webp\` | 1600×1200 | تصویر ابزار سنگی، نیازمند بررسی منبع و مجوز. |
 `
 const SHA='8ee7f6d82611bc4c3e495041c494978d1d0fffcbdbf14794f2875ef93f5b3256'
 const CHECKSUMS=`| شناسه | حجم فایل بایت | SHA-256 |\n|---|---|---|\n| \`sahelanthropus.S02\` | 154878 | \`${SHA}\` |\n| \`sapiens.S10(alt)\` | 111 | \`${SHA}\` |\n`

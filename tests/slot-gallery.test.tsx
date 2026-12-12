@@ -56,7 +56,7 @@ describe('slot gallery (public)',()=>{
 
   it('orders groups: reconstructions, specimens, diagrams, stone tools, sites',()=>{
     const photo=live('sapiens.S04',{subject:{type:'taxon',id:asTaxonId('sapiens')},roles:['specimen-reference'],kind:'specimen-photo',evidenceClass:'C',specimenRef:'Qafzeh 6',assumptions:undefined,generator:undefined,review:undefined})
-    const tool=live('sapiens.L1',{subject:{type:'taxon',id:asTaxonId('sapiens')},roles:['behavior'],kind:'specimen-photo',evidenceClass:'C',specimenRef:'Still Bay point',assumptions:undefined,generator:undefined,review:undefined})
+    const tool=live('sapiens.L1',{subject:{type:'taxon',id:asTaxonId('sapiens')},roles:['gallery'],kind:'specimen-photo',evidenceClass:'C',specimenRef:'Still Bay point',assumptions:undefined,generator:undefined,review:undefined})
     const scene=live('sapiens.S10',{subject:{type:'taxon',id:asTaxonId('sapiens')},roles:['habitat']})
     const markup=html(<SlotGallery states={states([tool,photo,scene],false,'sapiens')} extras={[]} adminPreview={false}/>)
     const order=['Reconstructions and habitat','Specimens','Stone tools'].map(label=>markup.indexOf(label))
