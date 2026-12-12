@@ -8,11 +8,12 @@ import {dirname,resolve} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {extractInitialFlight} from './lib/react-flight.mjs'
 
-const options={base:process.env.PERF_BASE_URL||'http://127.0.0.1:3000',out:null}
+const options={base:process.env.PERF_BASE_URL||'http://127.0.0.1:3000',out:null,enforce:false}
 for(let index=2;index<process.argv.length;index++){
   const argument=process.argv[index]
   if(argument==='--base') options.base=process.argv[++index]
   else if(argument==='--out') options.out=process.argv[++index]
+  else if(argument==='--enforce') options.enforce=true
   else throw new Error('Unknown argument: '+argument)
 }
 if(!options.base||!options.base.startsWith('http')) throw new Error('--base must be an HTTP(S) URL.')
@@ -82,4 +83,10 @@ if(options.out){
   console.log('written '+target)
 }else{
   console.log(output)
+}
+
+const violations=scenarios.filter(scenario=>!scenario.flight.withinBudget)
+if(options.enforce&&violations.length){
+  console.error('React Flight budget exceeded: '+violations.map(item=>item.id+' '+item.flight.rawBytes+'/'+item.flight.budgetBytes+' bytes').join(', '))
+  process.exitCode=1
 }

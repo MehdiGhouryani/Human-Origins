@@ -1,0 +1,43 @@
+{
+  "schema": "react-flight-initial-document/1",
+  "createdAt": "2026-12-12T15:16:59.993Z",
+  "commit": "2af61e119eb8bfce633d342b4ad05e2474d5fef3",
+  "base": "http://127.0.0.1:3000",
+  "measurement": "Concatenated UTF-8 bytes from initial type-1 self.__next_f.push chunks embedded in the document HTML. This is not compressed HTTP transfer size and excludes later RSC navigation requests.",
+  "scenarios": [
+    {
+      "id": "home",
+      "path": "/",
+      "status": 200,
+      "contentEncoding": "gzip",
+      "flight": {
+        "chunkCount": 1,
+        "rawBytes": 159864,
+        "standaloneGzipBytes": 26947,
+        "budgetBytes": 163840,
+        "withinBudget": true
+      },
+      "html": {
+        "decodedBytes": 259896,
+        "standaloneGzipBytes": 39278
+      }
+    },
+    {
+      "id": "species-neanderthal",
+      "path": "/species/neanderthal",
+      "status": 200,
+      "contentEncoding": "gzip",
+      "flight": {
+        "chunkCount": 1,
+        "rawBytes": 96910,
+        "standaloneGzipBytes": 18120,
+        "budgetBytes": 122880,
+        "withinBudget": true
+      },
+      "html": {
+        "decodedBytes": 182042,
+        "standaloneGzipBytes": 32558
+      }
+    }
+  ]
+}
