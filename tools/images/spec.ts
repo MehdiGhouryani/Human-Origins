@@ -118,6 +118,8 @@ const PROMPT_FILE=(taxonId:string)=>`prompts/${taxonId}.md`
 
 function statusFor(taxon:TaxonBrief,series:string):{status:RowStatus;reason:string}{
   if(series.startsWith('L')&&!taxon.lithics) return {status:'NOT-APPLICABLE',reason:taxon.noLithicsReason}
+  if(series.startsWith('L')&&taxon.lithics&&taxon.lithics.materialEntityIds.length===0) return {status:'BLOCKED-NO-SPECIMEN',reason:'No source-linked archaeological material entity is registered for this taxon; no tool image may be created before one exists.'}
+  if(series.startsWith('L')&&taxon.lithics) return {status:'TODO',reason:''}
   if(series==='S11'&&!taxon.behavior) return {status:'NOT-APPLICABLE',reason:'No source-supported behaviour for this taxon; revisit only when evidence is registered.'}
   if(taxon.noCranium&&(series==='S04'||series==='S05')) return {status:'NOT-APPLICABLE',reason:'No cranium is known for this taxon; do not create frontal or lateral cranial images.'}
   if(series==='S01'&&taxon.treeIconSpecimen) return {status:'TODO',reason:''}
@@ -159,7 +161,10 @@ export function buildCatalog():CatalogRow[]{
     for(const spec of specs){
       const format=fmtOf(spec.fmt)
       const {status,reason}=statusFor(taxon,`L${spec.n}`)
-      rows.push({code:`${taxon.id}.L${spec.n}`,taxonId:taxon.id,series:`L${spec.n}`,title:spec.title,role:spec.role,mediaKind:spec.mk,evidenceClass:spec.cls,wave:6,ratio:format.ratio,size:format.size,status,statusReason:reason,specimenRef,brief:status==='NOT-APPLICABLE'?`Not applicable: ${reason}`:spec.brief,promptFile:''})
+      const slotCode=`L${spec.n}` as 'L1'|'L2'|'L3'
+      const slotMaterialId=l?.slotMaterialIds?.[slotCode]??l?.materialEntityIds[0]
+      const mediaKind=l?.mediaKinds?.[slotCode]??spec.mk
+      rows.push({code:`${taxon.id}.L${spec.n}`,taxonId:taxon.id,series:`L${spec.n}`,title:spec.title,role:spec.role,mediaKind,evidenceClass:spec.cls,wave:6,ratio:format.ratio,size:format.size,status,statusReason:reason,specimenRef:slotMaterialId??specimenRef,brief:status==='NOT-APPLICABLE'?`Not applicable: ${reason}`:spec.brief,promptFile:''})
     }
   }
   for(const item of COMPARATIVE){
