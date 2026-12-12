@@ -85,7 +85,7 @@ After the image, add an ASSUMPTIONS list of at most 120 words stating which feat
 
 ## Orrorin tugenensis
 
-### orrin.S02 — Orrorin: portrait (bone-inventory silhouette)
+### orrin.S02 — Orrorin: portrait (bone-inventory silhouette) [on hold: specimen record not yet registered]
 
 ```text
 Create ONE scientific illustration for a science-education atlas of human evolution (Human Origins): a bone-inventory silhouette of Orrorin tugenensis.
@@ -108,7 +108,7 @@ Before you output the final image, silently verify: (1) aspect ratio is exactly 
 After the image, add an ASSUMPTIONS list of at most 120 words stating which features you rendered as BONE-ANCHORED, INFERRED and CONVENTION. Do not claim anything you did not do.
 ```
 
-### orrin.S03 — Orrorin: dossier hero
+### orrin.S03 — Orrorin: dossier hero [on hold: specimen record not yet registered]
 
 ```text
 Create ONE wide landscape image of the paleoenvironment of Orrorin tugenensis: a quiet woodland and stream landscape with NO hominin figure (an empty scene), because no reliable body reconstruction exists. This image is for a science-education atlas of human evolution (Human Origins); it must be evidence-based, not entertainment art.
@@ -130,7 +130,7 @@ Before you output the final image, silently verify: (1) aspect ratio is exactly 
 After the image, add an ASSUMPTIONS list of at most 120 words stating which features you rendered as BONE-ANCHORED, INFERRED and CONVENTION. Do not claim anything you did not do.
 ```
 
-### orrin.S10 — Orrorin: habitat
+### orrin.S10 — Orrorin: habitat [on hold: specimen record not yet registered]
 
 ```text
 Create ONE landscape image of the paleoenvironment where Orrorin tugenensis lived. This image is for a science-education atlas of human evolution (Human Origins); it must be evidence-based, not entertainment art.
@@ -732,7 +732,7 @@ After the image, add an ASSUMPTIONS list of at most 120 words stating which feat
 
 ## Homo heidelbergensis
 
-### heidelbergensis.S02 — H. heidelbergensis: portrait
+### heidelbergensis.S02 — H. heidelbergensis: portrait [on hold: specimen record not yet registered]
 
 ```text
 Create ONE scientific paleoart portrait of Homo heidelbergensis for a science-education atlas of human evolution (Human Origins). It must be an evidence-based facial reconstruction, not entertainment art.
@@ -764,7 +764,7 @@ Before you output the final image, silently verify: (1) aspect ratio is exactly 
 After the image, add an ASSUMPTIONS list of at most 120 words stating which features you rendered as BONE-ANCHORED, INFERRED and CONVENTION. Do not claim anything you did not do.
 ```
 
-### heidelbergensis.S03 — H. heidelbergensis: dossier hero
+### heidelbergensis.S03 — H. heidelbergensis: dossier hero [on hold: specimen record not yet registered]
 
 ```text
 Create ONE wide scientific paleoart scene for Homo heidelbergensis. This image is for a science-education atlas of human evolution (Human Origins); it must be evidence-based, not entertainment art.
@@ -795,7 +795,7 @@ Before you output the final image, silently verify: (1) aspect ratio is exactly 
 After the image, add an ASSUMPTIONS list of at most 120 words stating which features you rendered as BONE-ANCHORED, INFERRED and CONVENTION. Do not claim anything you did not do.
 ```
 
-### heidelbergensis.S10 — H. heidelbergensis: habitat
+### heidelbergensis.S10 — H. heidelbergensis: habitat [on hold: specimen record not yet registered]
 
 ```text
 Create ONE landscape image of the paleoenvironment where Homo heidelbergensis lived. This image is for a science-education atlas of human evolution (Human Origins); it must be evidence-based, not entertainment art.
@@ -812,7 +812,7 @@ Before you output the final image, silently verify: (1) aspect ratio is exactly 
 After the image, add an ASSUMPTIONS list of at most 120 words stating which features you rendered as BONE-ANCHORED, INFERRED and CONVENTION. Do not claim anything you did not do.
 ```
 
-### heidelbergensis.S11 — H. heidelbergensis: Butchering a horse with Acheulean handaxes (Boxgrove-type site)
+### heidelbergensis.S11 — H. heidelbergensis: Butchering a horse with Acheulean handaxes (Boxgrove-type site) [on hold: specimen record not yet registered]
 
 ```text
 Create ONE scientific paleoart scene: Butchering a horse with Acheulean handaxes (Boxgrove-type site), for Homo heidelbergensis. This image is for a science-education atlas of human evolution (Human Origins); it must be evidence-based, not entertainment art.
