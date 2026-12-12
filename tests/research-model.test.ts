@@ -44,7 +44,7 @@ describe('Research-grade data model',()=>{
 
   it('keeps archaeological artefacts distinct from fossil specimens and preserves attribution caveats',()=>{
     const artefacts=contentCatalog.materialEntities.filter(item=>item.materialType==='artifact')
-    expect(artefacts).toHaveLength(13)
+    expect(artefacts).toHaveLength(14)
     for(const item of artefacts){
       expect(item.taxonId).toBeTruthy()
       expect(item.siteId).toBeTruthy()
@@ -57,6 +57,7 @@ describe('Research-grade data model',()=>{
     expect(artefacts.find(item=>String(item.id)==='material-mnk-oldowan')?.associationNote).toContain('background accumulation')
     expect(artefacts.find(item=>String(item.id)==='material-kabwe-lithics')?.associationNote).toContain('untested')
     expect(artefacts.find(item=>String(item.id)==='material-blombos-still-bay-points')?.associationNote).toContain('spearhead')
+    expect(artefacts.find(item=>String(item.id)==='material-schoningen-spears')?.associationNote).toContain('No hominin fossils')
   })
 
   it('keeps inverse research indexes reproducible',()=>{

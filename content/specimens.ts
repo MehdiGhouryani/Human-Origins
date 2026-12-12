@@ -631,7 +631,22 @@ const artifactMaterialEntityRecords:MaterialEntityRecord[]=[
     sourceLinks:[{sourceId:asSourceId('arch-blombos-bone-tools-2001'),role:'documents'}],
     identifiers:[],
   },
-
+,
+  {
+    id:asMaterialEntityId('material-schoningen-spears'),
+    materialType:'artifact',
+    taxonId:asTaxonId('heidelbergensis'),
+    siteId:asSiteId('schoningen'),
+    ageLabel:'~300 ka',
+    associationNote:'The Spear Horizon preserves wooden spears and other pointed implements, but no hominin fossils are known from the site. Association with H. heidelbergensis is chronological/contextual, not direct taxonomic identification. The Commons image is a composite illustration with reconstructed outlines, not an unmodified photograph.',
+    objectIdentifier:'Schöningen Spear Horizon wooden artefacts',
+    catalogNumber:undefined,
+    objectType:'Wooden spears and pointed hunting implements',
+    basisOfRecord:'MaterialCitation',
+    sourceIds:[asSourceId('arch-schoningen-wooden-artifacts-2024')],
+    sourceLinks:[{sourceId:asSourceId('arch-schoningen-wooden-artifacts-2024'),role:'documents'}],
+    identifiers:[],
+  }
 ]
 export const materialEntityRecords:MaterialEntityRecord[]=[
   ...fossilMaterialEntityRecords,

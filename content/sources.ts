@@ -1166,6 +1166,25 @@ const rawSources=[
       "url": "https://doi.org/10.1006/jhev.2001.0515"
     },
     "peerReviewed": true
+  },
+  {
+    "id": "arch-schoningen-wooden-artifacts-2024",
+    "type": "primary-study",
+    "publisher": "Proceedings of the National Academy of Sciences",
+    "title": "The wooden artifacts from Schöningen’s Spear Horizon and their place in human evolution",
+    "url": "https://doi.org/10.1073/pnas.2320484121",
+    "role": "Primary research",
+    "note": "Reassesses the Schöningen wooden assemblage, including spears and pointed implements. The site has no hominin fossils; attribution to H. heidelbergensis is a chronological/contextual inference rather than a direct identification.",
+    "scope": "Schöningen Spear Horizon wooden artefacts, about 300 ka",
+    "publication": {
+      "title": "The wooden artifacts from Schöningen’s Spear Horizon and their place in human evolution",
+      "authors": "Thomas Terberger et al.",
+      "journal": "Proceedings of the National Academy of Sciences",
+      "year": 2024,
+      "doi": "10.1073/pnas.2320484121",
+      "url": "https://doi.org/10.1073/pnas.2320484121"
+    },
+    "peerReviewed": true
   }
 ] as const
 const institutionIdFromName=(value?:string)=>{
@@ -1218,6 +1237,7 @@ const publicationIdBySourceId:Record<string,ReturnType<typeof asPublicationId>>=
   'arch-blombos-engraved-ochre-2002':asPublicationId('pub-henshilwood-2002'),
   'arch-blombos-shell-beads-2005':asPublicationId('pub-derrico-2005'),
   'arch-blombos-bone-tools-2001':asPublicationId('pub-henshilwood-bone-tools-2001'),
+  'arch-schoningen-wooden-artifacts-2024':asPublicationId('pub-terberger-2024'),
 }
 export const sourceRecords:SourceRecord[]=rawSources.map(item=>{
   const institutionId='institution' in item?institutionIdFromName(item.institution):undefined

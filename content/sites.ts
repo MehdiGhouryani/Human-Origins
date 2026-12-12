@@ -604,6 +604,23 @@ const rawSites=[
     "locationPrecision": "site",
     "country": "Germany",
     "region": "Saxony-Anhalt"
+  },
+  {
+    "id": "schoningen",
+    "name": "Schöningen · Spear Horizon",
+    "lon": 10.95,
+    "lat": 52.14,
+    "ageKa": 300,
+    "ageLabel": "~300 ka",
+    "datingMethod": "radiometric",
+    "kind": "archaeology",
+    "relatedTaxonIds": ["heidelbergensis"],
+    "note": "Lakeshore locality yielding wooden spears and other implements. No hominin fossils are known from the site; the association with H. heidelbergensis is contextual and debated.",
+    "sourceId": "arch-schoningen-wooden-artifacts-2024",
+    "certainty": "medium",
+    "locationPrecision": "regional",
+    "country": "Germany",
+    "region": "Lower Saxony"
   }
 ] as const
 export const evidenceSites:EvidenceSite[]=rawSites.map(item=>({
