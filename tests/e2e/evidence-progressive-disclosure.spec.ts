@@ -40,7 +40,7 @@ test.describe('Evidence source progressive disclosure',()=>{
 
     // Above-the-fold density is a phase-10 UX acceptance criterion; this test guards disclosure behaviour.
 
-    await landmarks.locator('summary').click()
+    await landmarks.locator(':scope > summary').click()
     await expect(jumps.first()).toBeVisible()
   })
 
