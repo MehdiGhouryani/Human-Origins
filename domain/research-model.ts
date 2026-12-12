@@ -178,6 +178,9 @@ export type MaterialEntityRecord={
   id:MaterialEntityId
   materialType:MaterialType
   taxonId?:TaxonId
+  siteId?:SiteId
+  ageLabel?:string
+  associationNote?:string
   objectIdentifier?:string
   institutionId?:InstitutionId
   collectionId?:CollectionId
