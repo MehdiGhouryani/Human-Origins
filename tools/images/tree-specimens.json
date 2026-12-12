@@ -21,7 +21,8 @@
       "kind": "cast-photo",
       "isDefault": true,
       "alt": "Museum cast of the Sahelanthropus tchadensis holotype cranium TM 266-01-060-1 (Toumaï), shown in lateral view.",
-      "note": "Photograph of a cast of the Toumaï holotype cranium. Preserve the documented distortion and morphology; do not digitally reconstruct missing anatomy."
+      "note": "Photograph of a cast of the Toumaï holotype cranium. Preserve the documented distortion and morphology; do not digitally reconstruct missing anatomy.",
+      "specimenId": "toumai"
     },
     {
       "taxonId": "orrin",
@@ -37,7 +38,8 @@
       "kind": "cast-photo",
       "isDefault": true,
       "alt": "Cast of the Orrorin tugenensis proximal femur BAR 1002'00 at the Smithsonian National Museum of Natural History.",
-      "note": "This is a proximal femur cast, not a skull. Orrorin has no known cranium; retain the full proximal fragment and never substitute a face or skull."
+      "note": "This is a proximal femur cast, not a skull. Orrorin has no known cranium; retain the full proximal fragment and never substitute a face or skull.",
+      "specimenId": "bar-1002-00"
     },
     {
       "taxonId": "ardipithecus",
@@ -53,7 +55,8 @@
       "kind": "context-schematic",
       "isDefault": true,
       "alt": "Published reconstruction of the Ardipithecus ramidus cranium associated with specimen ARA-VP-6/500 (Ardi).",
-      "note": "This is a published reconstruction/visualization, not a direct photograph of the original fossil. Retain that distinction in captions and provenance."
+      "note": "This is a published reconstruction/visualization, not a direct photograph of the original fossil. Retain that distinction in captions and provenance.",
+      "specimenId": "ara-vp-6-500"
     },
     {
       "taxonId": "anamensis",
@@ -69,7 +72,8 @@
       "kind": "specimen-photo",
       "isDefault": true,
       "alt": "Fossil cranium MRD-VP-1/1 of Australopithecus anamensis from Woranso-Mille, Ethiopia.",
-      "note": "Photograph of the MRD-VP-1/1 cranium; use this specimen for the tree icon rather than the older KNM-KP 29281 mandible."
+      "note": "Photograph of the MRD-VP-1/1 cranium; use this specimen for the tree icon rather than the older KNM-KP 29281 mandible.",
+      "specimenId": "mrd-vp-1-1"
     },
     {
       "taxonId": "afarensis",
@@ -85,7 +89,8 @@
       "kind": "context-schematic",
       "isDefault": true,
       "alt": "Three-dimensional image of the Australopithecus afarensis cranium AL 444-2 from Hadar, Ethiopia.",
-      "note": "The source is a digital rendering of AL 444-2 rather than a conventional fossil photograph. Preserve the rendering label and do not imply it is an unmodified specimen photo."
+      "note": "The source is a digital rendering of AL 444-2 rather than a conventional fossil photograph. Preserve the rendering label and do not imply it is an unmodified specimen photo.",
+      "specimenId": "al-444-2"
     },
     {
       "taxonId": "africanus",
@@ -101,7 +106,8 @@
       "kind": "specimen-photo",
       "isDefault": true,
       "alt": "Partial Australopithecus africanus cranium STS 71 photographed at Sterkfontein, South Africa.",
-      "note": "Museum/site photograph of the partial STS 71 cranium. Keep the partial nature of the specimen clear; do not complete missing facial anatomy."
+      "note": "Museum/site photograph of the partial STS 71 cranium. Keep the partial nature of the specimen clear; do not complete missing facial anatomy.",
+      "specimenId": "sts-71"
     },
     {
       "taxonId": "habilis",
@@ -117,7 +123,8 @@
       "kind": "specimen-photo",
       "isDefault": true,
       "alt": "OH 16 Homo habilis cranium photographed in the Smithsonian Hall of Human Origins.",
-      "note": "Museum display photograph. The Commons description does not specify whether the displayed object is the original fossil or a cast; label it as a museum display image and retain review-required status."
+      "note": "Museum display photograph. The Commons description does not specify whether the displayed object is the original fossil or a cast; label it as a museum display image and retain review-required status.",
+      "specimenId": "oh-16"
     },
     {
       "taxonId": "erectus",
@@ -133,7 +140,8 @@
       "kind": "specimen-photo",
       "isDefault": true,
       "alt": "Dmanisi D2282 Homo erectus cranium photographed in the Smithsonian Hall of Human Origins.",
-      "note": "Museum display photograph. The Commons description does not specify whether the displayed object is the original fossil or a cast; label it as a museum display image. Do not associate this specimen with Acheulean handaxes."
+      "note": "Museum display photograph. The Commons description does not specify whether the displayed object is the original fossil or a cast; label it as a museum display image. Do not associate this specimen with Acheulean handaxes.",
+      "specimenId": "d2282"
     },
     {
       "taxonId": "heidelbergensis",
@@ -149,7 +157,8 @@
       "kind": "specimen-photo",
       "isDefault": true,
       "alt": "Kabwe 1 (PA E 686) cranium from Broken Hill, Zambia, photographed at the Natural History Museum, London.",
-      "note": "Photograph of the Kabwe 1 cranium at the Natural History Museum, London. Keep its age (~299 ± 25 ka) and contested taxonomic assignment explicit in the species page."
+      "note": "Photograph of the Kabwe 1 cranium at the Natural History Museum, London. Keep its age (~299 ± 25 ka) and contested taxonomic assignment explicit in the species page.",
+      "specimenId": "kabwe-1"
     },
     {
       "taxonId": "neanderthal",
@@ -165,7 +174,8 @@
       "kind": "specimen-photo",
       "isDefault": true,
       "alt": "Neanderthal 1 calvarium (Feldhofer 1), photographed at the Rheinisches Landesmuseum Bonn.",
-      "note": "Neanderthal 1 is a partial calvarium, not a complete skull. Preserve this distinction in captions and avoid filling missing facial anatomy."
+      "note": "Neanderthal 1 is a partial calvarium, not a complete skull. Preserve this distinction in captions and avoid filling missing facial anatomy.",
+      "specimenId": "neanderthal-1"
     },
     {
       "taxonId": "sapiens",
@@ -181,7 +191,8 @@
       "kind": "cast-photo",
       "isDefault": true,
       "alt": "Cast of the Qafzeh 6 Homo sapiens cranium from Israel, photographed at the Natural History Museum, London.",
-      "note": "This is a cast of Qafzeh 6, not the original fossil. Keep the cast label in provenance."
+      "note": "This is a cast of Qafzeh 6, not the original fossil. Keep the cast label in provenance.",
+      "specimenId": "qafzeh-6"
     }
   ]
 }

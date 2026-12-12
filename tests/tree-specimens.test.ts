@@ -7,7 +7,7 @@ import {TAXA} from '../tools/images/taxa'
 
 const manifest=JSON.parse(readFileSync('tools/images/tree-specimens.json','utf8')) as {
   schemaVersion:number
-  assets:{taxonId:string;slotId:string;specimenRef:string;sourceId:string;sourcePageUrl:string;downloadUrl:string;creator:string;license:string;licenseUrl:string;evidenceClass:string;kind:string;isDefault:boolean;alt:string;note:string}[]
+  assets:{taxonId:string;slotId:string;specimenId:string;specimenRef:string;sourceId:string;sourcePageUrl:string;downloadUrl:string;creator:string;license:string;licenseUrl:string;evidenceClass:string;kind:string;isDefault:boolean;alt:string;note:string}[]
 }
 
 describe('licensed main-path tree specimen media',()=>{
@@ -27,7 +27,7 @@ describe('licensed main-path tree specimen media',()=>{
       expect(taxon?.treeIconMediaKind).toBe(asset.kind)
       expect(contentCatalog.taxa.some(item=>String(item.id)===asset.taxonId)).toBe(true)
       expect(contentCatalog.sources.some(item=>String(item.id)===asset.sourceId)).toBe(true)
-      expect(specimenRecords.some(item=>item.objectIdentifier===asset.specimenRef)).toBe(true)
+      expect(specimenRecords.some(item=>String(item.id)===asset.specimenId)).toBe(true)
 
       const slot=MEDIA_SLOTS.find(item=>String(item.id)===asset.slotId)
       expect(slot).toBeDefined()
