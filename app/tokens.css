@@ -10,3 +10,13 @@
   --pink: #ec4d8d;
 }
 
+
+.tagline,
+.evidence-strip em,
+.journey-head h3 em,
+.dossier-sub i,
+.dossier-lead em,
+.dossier-panel p em {
+  --font-display: var(--font-display-italic), ui-serif, Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
+}

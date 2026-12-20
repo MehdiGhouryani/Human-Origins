@@ -4,6 +4,17 @@ import {buildExplorerResearchData,stripExplorerResearchData} from '../features/e
 import {getExplorerSpeciesById,getExplorerClaimsForTaxon,getExplorerSpecimensForTaxon,getExplorerSourcesForTaxon,getExplorerSourceById,getExplorerProvenanceChainForClaim} from '../features/explorer/selectors'
 
 describe('Explorer read model',()=>{
+  it('shares media references and preserves deferred lookup positions',()=>{
+    const full=buildExplorerBootstrap()
+    const core=buildExplorerBootstrap(undefined,{},undefined,{includeResearchData:false})
+    expect(core.indexes).toEqual(full.indexes)
+    expect(core).toEqual(stripExplorerResearchData(full))
+    for(const species of core.species){
+      for(const image of species.media){
+        expect(image).toBe(core.media[core.indexes.mediaById[image.id]])
+      }
+    }
+  })
   it('exposes deterministic release metadata and frozen indexes',()=>{
     const bootstrap=buildExplorerBootstrap()
     expect(bootstrap.release).toBe('0.33.0')

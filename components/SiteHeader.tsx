@@ -109,12 +109,15 @@ export default function SiteHeader(){
     const isOpen=()=>Boolean(details()?.open)
     const close=()=>{const det=details(); if(det?.open) det.open=false; setOpen(false)}
     const links=()=>Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href]')??[])
-    // Pick up a menu the visitor opened before React attached (the toggle event fired before this listener existed).
-    setOpen(isOpen())
     const onToggleEvent=()=>{
       const now=isOpen()
       setOpen(now)
-      if(now) requestAnimationFrame(()=>(links().find(link=>link.classList.contains('active'))??links()[0])?.focus())
+      if(now) requestAnimationFrame(()=>{
+        if(!isOpen()||menuRef.current?.contains(document.activeElement)) return
+        const items=links()
+        const target=items.find(link=>link.classList.contains('active'))??items[0]
+        target?.focus()
+      })
     }
     const onKey=(event:KeyboardEvent)=>{
       if(!isOpen()) return
@@ -132,6 +135,8 @@ export default function SiteHeader(){
     const onResize=()=>{if(desktop.matches) close()}
     const det=details()
     det?.addEventListener('toggle',onToggleEvent)
+    // Native disclosure may have opened before hydration.
+    if(isOpen()) onToggleEvent()
     window.addEventListener('keydown',onKey)
     document.addEventListener('pointerdown',onPointer)
     desktop.addEventListener('change',onResize)

@@ -25,11 +25,19 @@ const display=localFont({
   src:[
     {path:'./fonts/cormorant-garamond-latin-400-normal.woff2',weight:'400',style:'normal'},
     {path:'./fonts/cormorant-garamond-latin-600-normal.woff2',weight:'600',style:'normal'},
-    {path:'./fonts/cormorant-garamond-latin-400-italic.woff2',weight:'400',style:'italic'},
   ],
   variable:'--font-display-face',
   display:'swap',
   fallback:['ui-serif','Georgia','Times New Roman','serif'],
+})
+// Keep heading preloads. The italic face is only needed in some views.
+const italic=localFont({
+  src:'./fonts/cormorant-garamond-latin-400-italic.woff2',
+  weight:'400',
+  style:'italic',
+  variable:'--font-display-italic',
+  preload:false,
+  display:'swap',
 })
 const ui=localFont({
   src:'./fonts/inter-latin-wght-normal.woff2',
@@ -68,5 +76,5 @@ export const viewport:Viewport={
 }
 
 export default function RootLayout({children}:{children:ReactNode}){
-  return <html lang="en" className={`${display.variable} ${ui.variable}`} suppressHydrationWarning><body suppressHydrationWarning>{children}</body></html>
+  return <html lang="en" className={`${display.variable} ${italic.variable} ${ui.variable}`} suppressHydrationWarning><body suppressHydrationWarning>{children}</body></html>
 }

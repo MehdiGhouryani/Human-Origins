@@ -68,6 +68,7 @@ export function useExplorerController(bootstrap:ExplorerBootstrap,initialState:P
     if(lastSearchRef.current===null){lastSearchRef.current=actual;return}
     if(actual===lastSearchRef.current) return
     lastSearchRef.current=actual
+    dirtyRef.current=false
     const next=applyUrlState(latestRef.current,readExplorerState(actual),validityRef.current)
     lastPushedIdRef.current=next.selectedId
     setState(next)
@@ -92,7 +93,9 @@ export function useExplorerController(bootstrap:ExplorerBootstrap,initialState:P
     }
     const latest=latestRef.current
     const search=writeExplorerSearch(latest)
-    dirtyRef.current=false
+    // A playback tick may flush the previous frame while a tab change is rendering.
+    // Keep the final URL write pending until the paused state has committed.
+    dirtyRef.current=latest.playing
     if(search===lastSearchRef.current) return
     const url=`${window.location.pathname}?${search}${window.location.hash}`
     if(latest.selectedId!==lastPushedIdRef.current){

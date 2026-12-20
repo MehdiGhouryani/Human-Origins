@@ -85,3 +85,17 @@ test('small mobile thumbnails use bounded image candidates',async({page})=>{
     await expect(image).toHaveAttribute('srcset',/ 1x, .* 2x$/)
   }
 })
+
+test('mobile home defers the italic face until a view needs it',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  const italic:string[]=[]
+  page.on('request',request=>{
+    if(request.resourceType()==='font'&&request.url().includes('400_italic')) italic.push(request.url())
+  })
+  await page.goto('/',{waitUntil:'networkidle'})
+  await page.evaluate(()=>document.fonts.ready.then(()=>true))
+  expect(italic).toHaveLength(0)
+  await page.setViewportSize({width:1440,height:900})
+  await expect(page.locator('.hero .tagline')).toBeVisible()
+  await expect.poll(()=>italic.length).toBe(1)
+})

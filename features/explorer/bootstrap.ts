@@ -147,13 +147,10 @@ function toExplorerMedia(media:MediaAsset):ExplorerMedia{
   }
 }
 
-function toExplorerSpecies(taxon:TaxonRecord,catalog:ContentCatalog):ExplorerSpecies{
-  const mediaLookup=new Map(catalog.media.map(item=>[String(item.id),item]))
-  const sourceLookup=new Map(catalog.sources.map(item=>[String(item.id),item]))
-  const allMedia=taxon.mediaIds.map(id=>mediaLookup.get(String(id))).filter((item):item is MediaAsset=>item!==undefined)
+function toExplorerSpecies(taxon:TaxonRecord,mediaLookup:ReadonlyMap<string,ExplorerMedia>,sourceIds:ReadonlySet<string>):ExplorerSpecies{
+  const allMedia=taxon.mediaIds.map(id=>mediaLookup.get(String(id))).filter((item):item is ExplorerMedia=>item!==undefined)
   const defaultMedia=mediaLookup.get(String(taxon.defaultMediaId))
   if(!defaultMedia) throw new Error(`Missing default media for taxon ${String(taxon.id)}`)
-  const sources=taxon.sourceIds.map(id=>sourceLookup.get(String(id))).filter((item):item is SourceRecord=>item!==undefined)
   return {
     id:String(taxon.id),
     name:taxon.name,
@@ -164,36 +161,21 @@ function toExplorerSpecies(taxon:TaxonRecord,catalog:ContentCatalog):ExplorerSpe
     end:taxon.end,
     status:taxon.status,
     description:taxon.description,
-    media:allMedia.map(toExplorerMedia),
+    media:allMedia,
     defaultMediaId:String(taxon.defaultMediaId),
     treeIconId:resolveTreeIconId({defaultMediaId:String(taxon.defaultMediaId),treeIconMediaId:taxon.treeIconMediaId?String(taxon.treeIconMediaId):undefined,mediaIds:taxon.mediaIds.map(String)},new Map(allMedia.map(item=>[String(item.id),{id:String(item.id),roles:item.roles}]))),
     facts:taxon.facts.map(([label,value])=>[label,value]),
     evidence:[...taxon.evidence],
-    sourceIds:sources.map(source=>String(source.id)),
+    sourceIds:taxon.sourceIds.map(String).filter(id=>sourceIds.has(id)),
     taxonomy:{rank:taxon.taxonomy.rank,scientificName:taxon.taxonomy.scientificName,taxonomicStatus:taxon.taxonomy.taxonomicStatus},
     inferred:taxon.inferred,
   }
 }
 
-function buildIndexes(
-  species:readonly ExplorerSpecies[],
-  media:readonly ExplorerMedia[],
-  sources:readonly ClientSourceRecord[],
-  publications:readonly ClientPublicationRecord[],
-  institutions:readonly InstitutionRecord[],
-  collections:readonly CollectionRecord[],
-  materialEntities:readonly MaterialEntityRecord[],
-  taxonNames:readonly TaxonNameRecord[],
-  siteContexts:readonly CanonicalSiteContextRecord[],
-  occurrences:readonly ExplorerOccurrence[],
-  sites:readonly EvidenceSite[],
-  claims:readonly ProvenanceClaim[],
-  evidence:readonly EvidenceRecord[],
-  specimens:readonly ExplorerSpecimen[],
-  interpretationSets:readonly InterpretationSetRecord[],
-  interpretationPositions:readonly InterpretationPositionRecord[],
-  migrationCorridors:readonly MigrationCorridorRecord[],
-):ExplorerBootstrapIndexes{
+// Only species change order. All other projections preserve catalogue positions.
+function buildIndexes(species:readonly ExplorerSpecies[],catalog:ContentCatalog):ExplorerBootstrapIndexes{
+  const {media,sources,publications,institutions,collections,materialEntities,taxonNames,siteContexts,
+    occurrences,siteViews:sites,claims,evidence,specimens,interpretationSets,interpretationPositions,migrationCorridors}=catalog
   const speciesById:Record<string,number>={}
   const mediaById:Record<string,number>={}
   const sourcesById:Record<string,number>={}
@@ -264,18 +246,10 @@ function buildIndexes(
   })
 }
 
-export type ExplorerBootstrapOptions={includeResearchData?:boolean}
-
-export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog,copy:Readonly<Record<string,string>>={},graphConfig?:GraphConfig,options:ExplorerBootstrapOptions={}):ExplorerBootstrap{
-  const isBase=contentCatalog===baseCatalog
-  // Oldest first everywhere (deck, species index, previous/next), regardless of the order taxa were added to the catalog.
-  const species=contentCatalog.taxa.map(taxon=>toExplorerSpecies(taxon,contentCatalog)).sort((a,b)=>b.start-a.start||a.end-b.end||a.id.localeCompare(b.id))
-  const media:ExplorerMedia[]=contentCatalog.media.map(toExplorerMedia)
+function projectResearchRecords(contentCatalog:ContentCatalog){
   // Client projection (phase 7.3): fields no browser component reads are not sent (see the Client* types above).
   const sources:readonly ClientSourceRecord[]=contentCatalog.sources.map(item=>withoutKeys(item,['identifiers']))
   const publications:readonly ClientPublicationRecord[]=contentCatalog.publications.map(item=>withoutKeys(item,['identifiers','contributors','note','verifiedOn','verification']))
-  const institutions=contentCatalog.institutions
-  const collections=contentCatalog.collections
   const specimens:ExplorerSpecimen[]=contentCatalog.specimens.map(record=>{
     const source=contentCatalog.sources.find(item=>record.sourceIds.some(sourceId=>String(sourceId)===String(item.id)))
     const site=contentCatalog.sites.find(item=>String(item.id)===String(record.siteId))
@@ -305,6 +279,20 @@ export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog
     specimenId:record.specimenId?String(asSpecimenId(String(record.specimenId))):undefined,
     sourceIds:record.sourceIds.map(id=>String(asSourceId(String(id)))),
   }))
+  const sites=contentCatalog.siteViews.map(item=>({...item,id:asSiteId(String(item.id)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id))),relatedTaxonIds:item.relatedTaxonIds.map(id=>asTaxonId(String(id)))}))
+  return {sites,specimens,occurrences,sources,publications,materialEntities:contentCatalog.materialEntities,siteContexts:contentCatalog.siteContexts}
+}
+
+export type ExplorerBootstrapOptions={includeResearchData?:boolean}
+
+export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog,copy:Readonly<Record<string,string>>={},graphConfig?:GraphConfig,options:ExplorerBootstrapOptions={}):ExplorerBootstrap{
+  const isBase=contentCatalog===baseCatalog
+  // React Flight can reuse one media record across the catalogue and species.
+  const media=contentCatalog.media.map(toExplorerMedia)
+  const mediaLookup=new Map(media.map(item=>[String(item.id),item]))
+  const sourceIds=new Set(contentCatalog.sources.map(item=>String(item.id)))
+  const {institutions,collections}=contentCatalog
+  const species=contentCatalog.taxa.map(taxon=>toExplorerSpecies(taxon,mediaLookup,sourceIds)).sort((a,b)=>b.start-a.start||a.end-b.end||a.id.localeCompare(b.id))
   const migrationCorridors:MigrationCorridorRecord[]=contentCatalog.migrationCorridors.map(record=>({
     ...record,
     id:asMigrationCorridorId(String(record.id)),
@@ -315,14 +303,14 @@ export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog
     sourceLinks:record.sourceLinks.map(link=>({...link,sourceId:asSourceId(String(link.sourceId))})),
   }))
   const relationships=contentCatalog.relationships.map(item=>({...item,from:asTaxonId(String(item.from)),to:asTaxonId(String(item.to)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id)))}))
-  const sites=contentCatalog.siteViews.map(item=>({...item,id:asSiteId(String(item.id)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id))),relatedTaxonIds:item.relatedTaxonIds.map(id=>asTaxonId(String(id)))}))
   const evidence=contentCatalog.evidence.map(item=>({...item,id:asEvidenceId(String(item.id)),taxonId:asTaxonId(String(item.taxonId)),siteId:asSiteId(String(item.siteId)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id)))}))
   const claims=contentCatalog.claims.map(item=>({...item,id:asClaimId(String(item.id)),taxonId:asTaxonId(String(item.taxonId)),evidenceIds:item.evidenceIds.map(id=>asEvidenceId(String(id))),sourceIds:item.sourceIds.map(id=>asSourceId(String(id))),interpretationSetIds:item.interpretationSetIds.map(id=>asInterpretationSetId(String(id)))}))
   const interpretationSets=contentCatalog.interpretationSets
   const interpretationPositions=contentCatalog.interpretationPositions
   const relationshipHypothesisSets=contentCatalog.relationshipHypothesisSets
   const relationshipHypothesisPositions=contentCatalog.relationshipHypothesisPositions
-  const researchGraph=buildResearchGraph(contentCatalog,isBase?catalogRuntimeMetadata.fingerprint:createCatalogFingerprint(contentCatalog))
+  const fingerprint=isBase?catalogRuntimeMetadata.fingerprint:createCatalogFingerprint(contentCatalog)
+  const researchGraph=buildResearchGraph(contentCatalog,fingerprint)
   const researchGraphIndex=buildAdjacencyIndex(researchGraph)
   const provenanceChains:Record<string,ClaimProvenanceSummary>=Object.fromEntries(contentCatalog.claims.map(claim=>{
     const chain=provenanceChainForClaim(researchGraph,researchGraphIndex,String(claim.id))
@@ -353,9 +341,9 @@ export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog
     release:catalogRuntimeMetadata.release,
     graph,
     featured:{defaultTaxonId:projection.defaultTaxonId||String(featured.defaultTaxonId),compareTaxonIds:featured.compareTaxonIds.map(String)},
-    taxaWithMappedSites:Object.freeze([...new Set(sites.flatMap(site=>site.relatedTaxonIds.map(String)))]),
+    taxaWithMappedSites:Object.freeze([...new Set(contentCatalog.siteViews.flatMap(site=>site.relatedTaxonIds.map(String)))]),
     schemaVersion:catalogRuntimeMetadata.schemaVersion,
-    fingerprint:isBase?catalogRuntimeMetadata.fingerprint:createCatalogFingerprint(contentCatalog),
+    fingerprint,
     species,
     relationships,
     media,
@@ -364,23 +352,15 @@ export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog
     migrationCorridors,
     institutions,
     collections,
-    ...((options.includeResearchData??true)?{
-      sites,
-      specimens,
-      occurrences,
-      sources,
-      publications,
-      materialEntities:contentCatalog.materialEntities,
-    }:{}),
+    ...(options.includeResearchData===false?{}:projectResearchRecords(contentCatalog)),
     interpretationSets,
     interpretationPositions,
     relationshipHypothesisSets,
     relationshipHypothesisPositions,
     taxonNames:contentCatalog.taxonNames,
-    ...((options.includeResearchData??true)?{siteContexts:contentCatalog.siteContexts}:{}),
     researchIndexes:isBase?baseResearchIndexes:buildResearchIndexes(contentCatalog),
     copy,
-    indexes:buildIndexes(species,media,sources,publications,institutions,collections,contentCatalog.materialEntities,contentCatalog.taxonNames,contentCatalog.siteContexts,occurrences,sites,claims,evidence,specimens,interpretationSets,interpretationPositions,migrationCorridors),
+    indexes:buildIndexes(species,contentCatalog),
     provenanceChains,
   }
   return deepFreeze(normalized)

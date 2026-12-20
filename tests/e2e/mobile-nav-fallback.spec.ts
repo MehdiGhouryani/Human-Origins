@@ -70,3 +70,24 @@ test.describe('mobile navigation before hydration',()=>{
   })
 })
 
+
+test('a menu opened before hydration receives focus once scripts arrive',async({page})=>{
+  await page.setViewportSize({width:390,height:820})
+  let resume=()=>{}
+  const gate=new Promise<void>(resolve=>{resume=resolve})
+  await page.route(/\/_next\/static\/chunks\/[^?]*\.js(\?.*)?$/,async route=>{
+    await gate
+    await route.continue()
+  })
+  await page.goto('/',{waitUntil:'commit'})
+  const toggle=page.locator('.mobile-menu-toggle')
+  const menu=page.locator('#mobile-navigation')
+  try{
+    await toggle.click()
+    await expect(menu).toBeVisible()
+  }finally{resume()}
+  await expect(menu.locator('a').first()).toBeFocused({timeout:15000})
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeHidden()
+  await expect(toggle).toBeFocused()
+})
