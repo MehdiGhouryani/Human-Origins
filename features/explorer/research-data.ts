@@ -22,9 +22,14 @@ export type ExplorerResearchData={
 const freeze=<T,>(items:readonly T[]):readonly T[]=>Object.freeze([...items])
 const idOf=(value:unknown)=>String(value)
 
+type ResearchInputs=Pick<ExplorerBootstrap,
+  'claims'|'evidence'|'relationships'|'migrationCorridors'|'sources'|'publications'|
+  'specimens'|'occurrences'|'materialEntities'|'sites'|'siteContexts'
+> & {species:readonly {id:string;sourceIds:readonly string[]}[]}
+
 /** Projects the seven phase-7.3 arrays into the smallest request-specific public payload. */
 export function buildExplorerResearchData(
-  bootstrap:ExplorerBootstrap,
+  bootstrap:ResearchInputs,
   request:ExplorerResearchRequest,
 ):ExplorerResearchData{
   const allSources=bootstrap.sources??[]

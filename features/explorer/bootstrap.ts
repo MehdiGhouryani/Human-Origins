@@ -1,4 +1,5 @@
 import 'server-only'
+import type {ExplorerResearchRequest} from './research-data'
 import {contentCatalog as baseCatalog,researchIndexes as baseResearchIndexes} from '../../content/catalog'
 import {catalogRuntimeMetadata,createCatalogFingerprint} from '../../infrastructure/validation/fingerprint'
 import {buildResearchIndexes} from '../../domain/research-indexes'
@@ -246,11 +247,19 @@ function buildIndexes(species:readonly ExplorerSpecies[],catalog:ContentCatalog)
   })
 }
 
-function projectResearchRecords(contentCatalog:ContentCatalog){
+function projectResearchRecords(contentCatalog:ContentCatalog,request?:ExplorerResearchRequest){
   // Client projection (phase 7.3): fields no browser component reads are not sent (see the Client* types above).
   const sources:readonly ClientSourceRecord[]=contentCatalog.sources.map(item=>withoutKeys(item,['identifiers']))
   const publications:readonly ClientPublicationRecord[]=contentCatalog.publications.map(item=>withoutKeys(item,['identifiers','contributors','note','verifiedOn','verification']))
-  const specimens:ExplorerSpecimen[]=contentCatalog.specimens.map(record=>{
+  if(request?.scope==='relationships') return {sources,publications}
+  const sites=contentCatalog.siteViews.map(item=>({...item,id:asSiteId(String(item.id)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id))),relatedTaxonIds:item.relatedTaxonIds.map(id=>asTaxonId(String(id)))}))
+  const siteContexts=contentCatalog.siteContexts
+  if(request?.scope==='atlas') return {sources,publications,sites,siteContexts}
+
+  const selected=<T extends {taxonId:string}>(items:readonly T[])=>request?.scope==='taxon'
+    ?items.filter(item=>String(item.taxonId)===request.taxonId)
+    :items
+  const specimens:ExplorerSpecimen[]=selected(contentCatalog.specimens).map(record=>{
     const source=contentCatalog.sources.find(item=>record.sourceIds.some(sourceId=>String(sourceId)===String(item.id)))
     const site=contentCatalog.sites.find(item=>String(item.id)===String(record.siteId))
     const material=contentCatalog.materialEntities.find(item=>String(item.id)===String(record.materialEntityId))
@@ -271,7 +280,7 @@ function projectResearchRecords(contentCatalog:ContentCatalog){
       objectIdentifier:material?.objectIdentifier,
     }
   })
-  const occurrences:ExplorerOccurrence[]=contentCatalog.occurrences.map(record=>({
+  const occurrences:ExplorerOccurrence[]=selected(contentCatalog.occurrences).map(record=>({
     ...record,
     id:String(asOccurrenceId(String(record.id))),
     taxonId:String(asTaxonId(String(record.taxonId))),
@@ -279,8 +288,12 @@ function projectResearchRecords(contentCatalog:ContentCatalog){
     specimenId:record.specimenId?String(asSpecimenId(String(record.specimenId))):undefined,
     sourceIds:record.sourceIds.map(id=>String(asSourceId(String(id)))),
   }))
-  const sites=contentCatalog.siteViews.map(item=>({...item,id:asSiteId(String(item.id)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id))),relatedTaxonIds:item.relatedTaxonIds.map(id=>asTaxonId(String(id)))}))
-  return {sites,specimens,occurrences,sources,publications,materialEntities:contentCatalog.materialEntities,siteContexts:contentCatalog.siteContexts}
+  return {sites,specimens,occurrences,sources,publications,materialEntities:contentCatalog.materialEntities,siteContexts}
+}
+
+export function projectResearchInputs(catalog:ContentCatalog,request:ExplorerResearchRequest){
+  const {taxa,claims,evidence,relationships,migrationCorridors}=catalog
+  return {species:taxa,claims,evidence,relationships,migrationCorridors,...projectResearchRecords(catalog,request)}
 }
 
 export type ExplorerBootstrapOptions={includeResearchData?:boolean}

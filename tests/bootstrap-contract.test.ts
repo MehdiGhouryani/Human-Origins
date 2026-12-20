@@ -1,9 +1,25 @@
 import {describe,expect,it} from 'vitest'
-import {buildExplorerBootstrap} from '../features/explorer/bootstrap'
+import {contentCatalog} from '../content/catalog'
+import {buildExplorerBootstrap,projectResearchInputs} from '../features/explorer/bootstrap'
 import {buildExplorerResearchData,stripExplorerResearchData} from '../features/explorer/research-data'
 import {getExplorerSpeciesById,getExplorerClaimsForTaxon,getExplorerSpecimensForTaxon,getExplorerSourcesForTaxon,getExplorerSourceById,getExplorerProvenanceChainForClaim} from '../features/explorer/selectors'
 
 describe('Explorer read model',()=>{
+  it('matches the full research payload for every deferred request',()=>{
+    const full=buildExplorerBootstrap()
+    const queries=[{scope:'atlas'},{scope:'relationships'},
+      ...full.species.map(({id})=>({scope:'taxon' as const,taxonId:id})),
+    ] as const
+    for(const query of queries){
+      const inputs=projectResearchInputs(contentCatalog,query)
+      expect(buildExplorerResearchData(inputs,query)).toEqual(buildExplorerResearchData(full,query))
+      if(query.scope!=='taxon'){
+        expect(inputs.specimens).toBeUndefined()
+        expect(inputs.occurrences).toBeUndefined()
+      }
+    }
+  })
+
   it('shares media references and preserves deferred lookup positions',()=>{
     const full=buildExplorerBootstrap()
     const core=buildExplorerBootstrap(undefined,{},undefined,{includeResearchData:false})
