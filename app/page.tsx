@@ -42,7 +42,6 @@ type PageProps = {
 }
 
 export default async function HomePage({searchParams}: PageProps) {
-  preloadHero()
   const live = getLiveContent()
   const bootstrap = buildExplorerBootstrap(live.catalog, live.copy, live.graphConfig, {includeResearchData:false})
   const resolvedParams = searchParams ? await searchParams : {}
@@ -52,6 +51,7 @@ export default async function HomePage({searchParams}: PageProps) {
     else if (Array.isArray(value)) value.forEach(v => query.append(key, v))
   }
   const initialState = readExplorerState(query.toString())
+  if (initialState.journey || initialState.mode !== 'migration') preloadHero()
 
   return (
     <div className="site">

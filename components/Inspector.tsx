@@ -5,7 +5,7 @@ import {useExplorerResearchData} from '../features/explorer/useResearchData'
 import Link from 'next/link'
 import {evidenceClassLabel} from '../domain/media-slots'
 import {Bookmark,ChevronRight,ExternalLink,Image as ImageIcon,X,ArrowRight,MapPin,GitBranch} from 'lucide-react'
-import {MotionConfig,motion} from 'motion/react'
+import ResearchNotice from './ResearchNotice'
 import MediaImage from './MediaImage'
 import type {ExplorerSpecies as Species} from '../features/explorer/types'
 const EvidenceGraph=dynamic(()=>import('./EvidenceGraph'))
@@ -50,7 +50,8 @@ export type InspectorTab=Tab
  */
 export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark,onRevealSite,onClose,open=false,initialTab='Overview'}:Props){
   const [tab,setTab]=useState<Tab>(initialTab)
-  const researchData=useExplorerResearchData({scope:'taxon',taxonId:species.id},tab==='Evidence')
+  const research=useExplorerResearchData({scope:'taxon',taxonId:species.id},tab==='Evidence'||tab==='Lifestyle')
+  const researchData=research.data
   const [saveMessage,setSaveMessage]=useState('')
   const m=species.media.find(item=>item.roles.includes('profile-portrait')&&!item.placeholder) ??
     species.media.find(item=>item.roles.includes('profile-portrait')) ??
@@ -83,23 +84,23 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
   const hasAuthoredDisclaimer=Boolean(m?.note&&/not a fossil photograph/i.test(m.note))
 
   // The record has no portrait: the profile still offers the way to the species page.
-  if(!m) return <MotionConfig reducedMotion="user"><aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
+  if(!m) return <aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
     <div className="inspector-body">
       {closeButton}
       <h2 id="inspector-heading" tabIndex={-1}>{species.name}</h2>
       <p>{species.description}</p>
       <Link className="cta primary-cta" href={profileHref}><span><ArrowRight size={14}/> Explore full species profile</span><ChevronRight size={15}/></Link>
     </div>
-  </aside></MotionConfig>
+  </aside>
 
-  return <MotionConfig reducedMotion="user"><aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
+  return <aside className={`inspector ${sheet}`} aria-label={`${species.name} details`} id="inspector">
     <div className="inspector-top-actions">
       {closeButton}
       <button type="button" className="bookmark" aria-label={bookmarked?`Remove bookmark for ${species.name}`:`Bookmark ${species.name}`} aria-pressed={bookmarked} onClick={toggle}><Bookmark size={15} fill={bookmarked?'currentColor':'none'}/></button>
       <span className="sr-only" role="status">{saveMessage}</span>
     </div>
     {saveMessage.startsWith('Could not')&&<p className="inspector-warning" role="alert">{saveMessage}</p>}
-    <motion.div key={species.id} className="inspector-content" initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.18}}>
+    <div key={species.id} className="inspector-content">
       <figure className="species-visual">
         <MediaImage src={resolveMediaSrc(m,'detail',1024)} alt={m.alt} loading="eager" priority sizes="(max-width: 820px) 100vw, 455px" className={m.placeholder?'species-media-image':'species-media-image is-real'} fallbackText={taxonInitials(species.short)}/>
         <div className="species-visual-scrim"/>
@@ -117,6 +118,7 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
         <div className="evidence-chips" aria-label="Kinds of evidence recorded">{species.evidence.map(e=><span key={e}>{e}</span>)}</div>
         <div className="tabs" role="tablist" aria-label={`${species.name} sections`}>{TABS.map(t=><button type="button" role="tab" id={`species-tab-${t.toLowerCase()}`} aria-selected={tab===t} aria-controls={`species-panel-${t.toLowerCase()}`} tabIndex={tab===t?0:-1} key={t} className={tab===t?'active':''} onClick={()=>setTab(t)} onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();moveTab(1)}if(e.key==='ArrowLeft'){e.preventDefault();moveTab(-1)}if(e.key==='Home'){e.preventDefault();focusTab(TABS[0])}if(e.key==='End'){e.preventDefault();focusTab(TABS[TABS.length-1])}}}>{t}</button>)}</div>
         <div id={panelId} role="tabpanel" tabIndex={0} aria-labelledby={`species-tab-${tab.toLowerCase()}`} className="tab-panel">
+          <ResearchNotice result={research}/>
           {tab==='Overview'&&<><p>{species.description}</p>
             {species.facts.length>0?<dl className="facts">{species.facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>:<NoData what="key-fact" short={species.short}/>}
             {otherFacts.length>0&&<p className="fine-print">Unclassified facts are shown as authored.</p>}
@@ -128,8 +130,8 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
             </>:<NoData what="genetic" short={species.short} hint={species.evidence.includes('Genetics')?'The taxon is tagged with genetic evidence, but no itemised record is attached yet.':undefined}/>}
             <EvidenceGraph bootstrap={bootstrap} species={species} onRevealSite={onRevealSite} researchData={researchData}/>
             <RelationshipHypotheses bootstrap={bootstrap} species={species}/>
-            <div className="evidence-panel"><div className="evidence-head"><strong>Source-backed record</strong><span>{linkedSources.length} {linkedSources.length===1?'source':'sources'}</span></div>{linkedSources.map(s=><a className="source-card" key={s.id} href={s.url} target="_blank" rel="noreferrer"><span><b>{s.title}</b><small>{s.note}</small></span><ExternalLink size={14} aria-hidden="true"/><span className="sr-only">(opens in a new tab)</span></a>)}</div>
-            <SourceIntelligence bootstrap={bootstrap} species={species} researchData={researchData}/>
+            {researchData&&<div className="evidence-panel"><div className="evidence-head"><strong>Source-backed record</strong><span>{linkedSources.length} {linkedSources.length===1?'source':'sources'}</span></div>{linkedSources.map(s=><a className="source-card" key={s.id} href={s.url} target="_blank" rel="noreferrer"><span><b>{s.title}</b><small>{s.note}</small></span><ExternalLink size={14} aria-hidden="true"/><span className="sr-only">(opens in a new tab)</span></a>)}</div>}
+            {researchData&&<SourceIntelligence bootstrap={bootstrap} species={species} researchData={researchData}/>}
           </>}
           {tab==='Lifestyle'&&<>
             {lifestyleFacts.length>0&&<dl className="facts">{lifestyleFacts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
@@ -144,6 +146,6 @@ export default function Inspector({bootstrap,species,bookmarked,onToggleBookmark
         </div>
         {coexisting.length>0&&<div className="inspector-context"><div><b>Overlaps in time with</b><span>{coexisting.map(item=>item.short).join(' · ')}</span></div></div>}
       </div>
-    </motion.div>
-  </aside></MotionConfig>
+    </div>
+  </aside>
 }

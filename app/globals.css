@@ -675,3 +675,8 @@
   margin: 10px 0 0 !important;
 }
 
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journey-card { transition: border-color .25s, background .25s, transform .18s; }
+  .journey-card:hover { transform: translateY(-3px); }
+}

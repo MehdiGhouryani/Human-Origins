@@ -212,3 +212,12 @@
   }
 }
 
+
+@keyframes inspector-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspector-content { animation: inspector-fade .18s ease-out; }
+}

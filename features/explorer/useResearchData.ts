@@ -1,10 +1,18 @@
 'use client'
 
-import {useEffect,useState} from 'react'
+import {useEffect,useSyncExternalStore} from 'react'
 import type {ExplorerResearchData,ExplorerResearchRequest} from './research-data'
 
-const cache=new Map<string,ExplorerResearchData>()
-const pending=new Map<string,Promise<ExplorerResearchData>>()
+// A failed request is distinct from an empty result. Both evidence views share retries.
+const cache=new Map<string,ExplorerResearchData|null>()
+const pending=new Set<string>()
+const listeners=new Set<()=>void>()
+function subscribe(listener:()=>void){
+  listeners.add(listener)
+  return ()=>{listeners.delete(listener)}
+}
+function notify(){for(const listener of listeners) listener()}
+const serverSnapshot=()=>undefined
 
 function requestKey(request:ExplorerResearchRequest):string{
   return request.scope==='taxon'? `taxon:${request.taxonId}`:request.scope
@@ -13,46 +21,38 @@ function requestUrl(request:ExplorerResearchRequest):string{
   if(request.scope==='taxon') return `/api/explorer/research?taxon=${encodeURIComponent(request.taxonId)}`
   return `/api/explorer/research?scope=${request.scope}`
 }
-async function load(request:ExplorerResearchRequest):Promise<ExplorerResearchData>{
+async function load(request:ExplorerResearchRequest){
   const key=requestKey(request)
-  const cached=cache.get(key)
-  if(cached) return cached
-  const existing=pending.get(key)
-  if(existing) return existing
-  const promise=(async()=>{
+  if(cache.get(key)||pending.has(key)) return
+  pending.add(key)
+  if(cache.delete(key)) notify()
+  try{
     const response=await fetch(requestUrl(request),{cache:'no-store',headers:{Accept:'application/json'}})
     if(!response.ok) throw new Error(`Research data request failed (${response.status})`)
     const data=await response.json() as ExplorerResearchData
     if(data.scope!==request.scope) throw new Error('Research data scope mismatch')
     if(request.scope==='taxon'&&data.taxonId!==request.taxonId) throw new Error('Research data taxon mismatch')
     cache.set(key,data)
-    return data
-  })()
-  pending.set(key,promise)
-  try{return await promise}
-  finally{pending.delete(key)}
+  }catch{
+    cache.set(key,null)
+  }finally{
+    pending.delete(key)
+    notify()
+  }
 }
 
-/** Loads evidence, source and specimen records only for the selected taxon or active atlas surface. */
-export function useExplorerResearchData(
-  request:ExplorerResearchRequest,
-  enabled=true,
-):ExplorerResearchData|undefined{
+export function useExplorerResearchData(request:ExplorerResearchRequest,enabled=true){
+  const key=requestKey(request)
   const scope=request.scope
   const taxonId=request.scope==='taxon'?request.taxonId:undefined
-  const key=scope==='taxon'? `taxon:${taxonId}`:scope
-  const url=scope==='taxon'? `/api/explorer/research?taxon=${encodeURIComponent(taxonId??'')}`:`/api/explorer/research?scope=${scope}`
-  const [entry,setEntry]=useState<{key:string;data?:ExplorerResearchData}>({key:''})
+  const entry=useSyncExternalStore(subscribe,()=>enabled?cache.get(key):undefined,serverSnapshot)
   useEffect(()=>{
-    if(!enabled) return
-    let active=true
-    const query:ExplorerResearchRequest=scope==='taxon'?{scope:'taxon',taxonId:taxonId??''}:{scope}
-    void load(query).then(data=>{
-      if(active) setEntry({key,data})
-    }).catch(()=>{
-      // Failed research data stays absent; core graph/catalog content remains available.
-    })
-    return ()=>{active=false}
-  },[key,url,enabled,scope,taxonId])
-  return enabled?(entry.key===key?entry.data:cache.get(key)):undefined
+    if(enabled) void load(scope==='taxon'?{scope,taxonId:taxonId!}:{scope})
+  },[enabled,scope,taxonId])
+  return {
+    data:entry??undefined,
+    failed:entry===null,
+    loading:enabled&&entry===undefined,
+    retry:()=>void load(request),
+  }
 }

@@ -49,7 +49,15 @@ export function useExplorerController(bootstrap:ExplorerBootstrap,initialState:P
   const pendingWriteRef=useRef<number|null>(null)
 
   // Every change made on the page goes through `commit`, so the URL is known to need writing.
-  const commit=useCallback((update:Update)=>{dirtyRef.current=true;setState(update)},[])
+  const commit=useCallback((update:Update)=>{
+    dirtyRef.current=true
+    setState(previous=>{
+      const next=update(previous)
+      // Compare hides the clock and the map owns its own playback.
+      if(next.playing&&!next.journey&&(next.mode==='compare'||next.mode==='migration')) return {...next,playing:false}
+      return next
+    })
+  },[])
 
   const searchParams=useSearchParams()
   const urlSearch=searchParams.toString()
