@@ -2,10 +2,6 @@
 import {useCallback,useMemo,useSyncExternalStore} from 'react'
 import {BOOKMARK_STORAGE_KEY,EMPTY_BOOKMARKS,isBookmarked,parseBookmarks,toggleBookmark,writeBookmarks,type BookmarkState} from './store'
 
-const emptySubscribe=()=>()=>{}
-const getClient=()=>true
-const getServer=()=>false
-
 const listeners=new Set<()=>void>()
 const emit=()=>listeners.forEach(listener=>listener())
 const subscribe=(listener:()=>void)=>{
@@ -29,8 +25,7 @@ const serverSnapshot=()=>EMPTY_BOOKMARKS
 
 /** Bookmarks for the current browser. Server render and first client render are empty, so hydration never mismatches. */
 export function useBookmarks(validIds?:ReadonlySet<string>){
-  const isClient=useSyncExternalStore(emptySubscribe,getClient,getServer)
-  const state=useSyncExternalStore(subscribe,isClient?snapshot:serverSnapshot,serverSnapshot)
+  const state=useSyncExternalStore(subscribe,snapshot,serverSnapshot)
   const items=useMemo(()=>validIds?state.items.filter(item=>validIds.has(item.id)):state.items,[state,validIds])
   const toggle=useCallback((id:string):boolean=>{
     const ok=writeBookmarks(safeStorage(),toggleBookmark(snapshot(),id))

@@ -51,6 +51,7 @@ function SiteHeaderMarkup({params,active,open,headerRef,toggleRef,detailsRef,men
   onToggleKeyDown?:(event:React.KeyboardEvent<HTMLElement>)=>void
 }){
   const href=(item:Item)=>hrefFor(item,params)
+  const query=params.get('q')??''
   return <header ref={headerRef} className={`topbar ${open?'menu-open':''}`} aria-label="Human Origins primary navigation">
     <Link className="brand" href="/" aria-label="Human Origins Our story. A shared past. Home" onClick={onClose}>
       <span className="mark" aria-hidden="true">✦</span>
@@ -60,7 +61,7 @@ function SiteHeaderMarkup({params,active,open,headerRef,toggleRef,detailsRef,men
       {navItems.map(item=><Link className={active===item.label?'active':undefined} href={href(item)} onClick={onNavLink?.(item)} key={item.label} aria-current={active===item.label?'page':undefined}>{item.label}</Link>)}
     </nav>
     <div className="top-actions">
-      <GlobalSearch/>
+      <GlobalSearch key={query} initialQuery={query}/>
       <details ref={detailsRef} className="mobile-menu">
         <summary ref={toggleRef} role="button" className="mobile-menu-toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onKeyDown={onToggleKeyDown}>
           {open?<X size={17} aria-hidden="true"/>:<Menu size={17} aria-hidden="true"/>}

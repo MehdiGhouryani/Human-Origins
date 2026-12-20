@@ -65,3 +65,27 @@ test('query navigation aborts an in-flight search for the previous URL',async({p
 
   releaseResponse()
 })
+
+test('a closed search box follows the URL without fetching duplicate suggestions',async({page})=>{
+  const requests:string[]=[]
+  page.on('request',request=>{
+    const url=new URL(request.url())
+    if(url.pathname==='/api/search') requests.push(url.searchParams.get('q')??'')
+  })
+  await page.goto('/?q=Dmanisi',{waitUntil:'networkidle'})
+  const search=page.getByRole('combobox')
+  await expect(search).toHaveValue('Dmanisi')
+  await expect(page.locator('#search-page-title')).toContainText('Dmanisi')
+  expect(requests).toEqual(['Dmanisi'])
+  await page.evaluate(()=>window.history.pushState(null,'','/?q=Olduvai'))
+  await expect(search).toHaveValue('Olduvai')
+  await expect(page.locator('#search-page-title')).toContainText('Olduvai')
+  await page.locator('.search-clear').click()
+  await expect(search).toHaveValue('')
+  expect(requests).toEqual(['Dmanisi','Olduvai'])
+  await search.fill('Dmanisi')
+  await expect(page.getByRole('option').first()).toBeVisible()
+  await search.press('Escape')
+  await expect(page.getByRole('listbox')).toHaveCount(0)
+  await expect(page.locator('.global-search [role=status]')).toBeEmpty()
+})

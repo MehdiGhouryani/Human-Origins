@@ -44,11 +44,11 @@ export default function SearchResultsPanel({query,onClear,onSelectTaxon}:{query:
   const error=snapshot.query===q&&snapshot.error
 
   return <section className="search-page" aria-labelledby="search-page-title">
-    {!response&&!error&&<p role="status">Searching the full atlas catalogue…</p>}
-    {error&&<p role="alert">Search is temporarily unavailable. Please try again.</p>}
+    {!response&&!error&&<p role="status">Searching…</p>}
+    {error&&<p role="alert">Search unavailable. Please try again.</p>}
     {response&&<>
       <h2 id="search-page-title">{response.total? `${response.total} ${response.total===1?'result':'results'} for “${q}”`:`No results for “${q}”`}</h2>
-      {response.total===0&&<p className="empty-state">Nothing in the atlas matches that. Try a taxon name (for example “erectus”), a site, or a source title. Searching covers taxa, specimens, sites, evidence, claims, sources, publications and institutions.</p>}
+      {response.total===0&&<p className="empty-state">Try a species, site or source title, such as “erectus” or “Dmanisi”.</p>}
       {response.groups.map(group=><div key={group.kind} className="search-page-group"><h3>{group.label}</h3><ul>{group.items.map(item=><li key={`${group.kind}:${item.id}`}>
         {group.kind==='taxon'?<button type="button" className="search-taxon" onClick={()=>onSelectTaxon(item.id)}><strong>{item.title}</strong>{item.subtitle&&<small>{item.subtitle}</small>}</button>:<a href={item.href} {...(item.external?{target:'_blank',rel:'noopener noreferrer'}:{})}>
           <strong>{item.title}</strong>{item.subtitle&&<small>{item.subtitle}</small>}

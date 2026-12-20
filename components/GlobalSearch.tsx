@@ -1,5 +1,5 @@
 'use client'
-import {useEffect,useId,useMemo,useRef,useState,useSyncExternalStore} from 'react'
+import {useEffect,useId,useMemo,useRef,useState} from 'react'
 import Link from 'next/link'
 import {ExternalLink,Search,X} from 'lucide-react'
 import {MAX_QUERY_LENGTH,SEARCH_KIND_SINGULAR,type SearchGroup} from '../features/search/targets'
@@ -8,32 +8,14 @@ type ApiItem={id:string;title:string;subtitle?:string;href:string;external:boole
 type ApiGroup={kind:SearchGroup['kind'];label:string;items:ApiItem[]}
 type Status='idle'|'loading'|'done'|'error'
 
-const emptySubscribe=()=>()=>{}
-const getClient=()=>true
-const getServer=()=>false
-
-const searchListeners=new Set<()=>void>()
-function getSearchSnapshot():string{
-  if(typeof window==='undefined') return ''
-  return (new URLSearchParams(window.location.search).get('q')??'').slice(0,MAX_QUERY_LENGTH)
-}
-const getServerSearchSnapshot=()=>''
-function subscribeSearch(listener:()=>void){
-  searchListeners.add(listener)
-  return ()=>{searchListeners.delete(listener)}
-}
-
 /**
  * Header search: an ARIA combobox over a server-side typed search. The popup is positioned against its own wrapper (no
  * viewport offsets). Options are real links, so open-in-new-tab, copy-link and no-JS fallback all work natively.
  */
-export default function GlobalSearch(){
+export default function GlobalSearch({initialQuery}:{initialQuery:string}){
   const uid=useId()
   const listId=`${uid}-list`
-  const isClient=useSyncExternalStore(emptySubscribe,getClient,getServer)
-  const urlQuery=useSyncExternalStore(subscribeSearch,isClient?getSearchSnapshot:getServerSearchSnapshot,getServerSearchSnapshot)
-  const [typed,setTyped]=useState<string|null>(null)
-  const value=typed??urlQuery
+  const [value,setValue]=useState(()=>initialQuery.slice(0,MAX_QUERY_LENGTH))
   const [result,setResult]=useState<{q:string;groups:ApiGroup[];error:boolean}>({q:'',groups:[],error:false})
   const [open,setOpen]=useState(false)
   const [active,setActive]=useState(-1)
@@ -48,7 +30,7 @@ export default function GlobalSearch(){
   const groupStart=useMemo(()=>groups.map((_,gi)=>groups.slice(0,gi).reduce((n,g)=>n+g.items.length,0)),[groups])
 
   useEffect(()=>{
-    if(query.length<2) return
+    if(!open||query.length<2) return
     const controller=new AbortController()
     const timer=window.setTimeout(async()=>{
       try{
@@ -59,7 +41,7 @@ export default function GlobalSearch(){
       }catch(error){if((error as Error).name!=='AbortError') setResult({q:query,groups:[],error:true})}
     },200)
     return ()=>{window.clearTimeout(timer);controller.abort()}
-  },[query])
+  },[open,query])
 
   useEffect(()=>{
     if(!open) return
@@ -75,28 +57,28 @@ export default function GlobalSearch(){
   const onKeyDown=(event:React.KeyboardEvent<HTMLInputElement>)=>{
     if(event.key==='ArrowDown'){event.preventDefault();setOpen(true);setActive(i=>Math.min(flat.length-1,i+1))}
     else if(event.key==='ArrowUp'){event.preventDefault();setActive(i=>Math.max(-1,i-1))}
-    else if(event.key==='Escape'){if(open){event.preventDefault();setOpen(false);setActive(-1)}else if(value){setTyped('')}}
+    else if(event.key==='Escape'){if(open){event.preventDefault();setOpen(false);setActive(-1)}else if(value){setValue('')}}
     else if(event.key==='Enter'){const el=activeEl();if(el){event.preventDefault();el.click()}}
   }
 
   const showPanel=open&&query.length>=2
-  const live=status==='loading'?'Searching…':status==='error'?'Search is unavailable right now.':status==='done'?(flat.length?`${flat.length} results. Use the up and down arrow keys to review them.`:`No results for ${query}.`):''
+  const live=!showPanel?'':status==='loading'?'Searching…':status==='error'?'Search is unavailable right now.':status==='done'?(flat.length?`${flat.length} results. Use the up and down arrow keys to review them.`:`No results for ${query}.`):''
 
   return <div className="global-search" ref={wrapRef} role="search">
     <form className="search" action="/" method="get" onSubmit={event=>{if(activeEl()) event.preventDefault()}}>
       <Search size={15} aria-hidden="true"/>
       <label className="sr-only" htmlFor={`${uid}-input`}>Search taxa, specimens, sites, evidence or sources</label>
-      <input ref={inputRef} id={`${uid}-input`} name="q" type="search" role="combobox" aria-expanded={showPanel&&flat.length>0} aria-controls={showPanel&&flat.length>0?listId:undefined} aria-autocomplete="list" aria-activedescendant={active>=0?optionId(active):undefined}
+      <input ref={inputRef} id={`${uid}-input`} name="q" type="search" role="combobox" aria-expanded={showPanel&&flat.length>0} aria-controls={showPanel&&flat.length>0?listId:undefined} aria-autocomplete="list" aria-activedescendant={showPanel&&active>=0&&active<flat.length?optionId(active):undefined}
         placeholder="Search species or evidence..." autoComplete="off" maxLength={MAX_QUERY_LENGTH} value={value}
-        onChange={event=>{setTyped(event.target.value);setOpen(true)}} onFocus={()=>setOpen(true)} onKeyDown={onKeyDown}/>
+        onChange={event=>{setValue(event.target.value);setActive(-1);setOpen(true)}} onFocus={()=>setOpen(true)} onKeyDown={onKeyDown}/>
       <input type="hidden" name="mode" value="tree"/>
-      {value&&<button type="button" className="search-clear-btn" aria-label="Clear search" onClick={()=>{setTyped('');setOpen(false);inputRef.current?.focus()}}><X size={14} aria-hidden="true"/></button>}
+      {value&&<button type="button" className="search-clear-btn" aria-label="Clear search" onClick={()=>{setValue('');setOpen(false);inputRef.current?.focus()}}><X size={14} aria-hidden="true"/></button>}
     </form>
     <p className="sr-only" role="status">{live}</p>
     {showPanel&&<div className="global-search-panel">
       {status==='loading'&&!flat.length&&<p className="gs-note">Searching…</p>}
-      {status==='error'&&<p className="gs-note" role="alert">Search is unavailable right now. Press Enter to search on a full page instead.</p>}
-      {status==='done'&&!flat.length&&<p className="gs-note">No results for “{query}”. Try a taxon name, a site, or a source title.</p>}
+      {status==='error'&&<p className="gs-note" role="alert">Search unavailable. Press Enter to retry.</p>}
+      {status==='done'&&!flat.length&&<p className="gs-note">No results for “{query}”.</p>}
       {flat.length>0&&<div id={listId} role="listbox" aria-label="Search results">
         {groups.map((group,gi)=><div role="group" aria-label={group.label} key={group.kind} className="gs-group">
           <div className="gs-group-title" aria-hidden="true">{group.label}</div>
@@ -107,7 +89,7 @@ export default function GlobalSearch(){
           </a>})}
         </div>)}
       </div>}
-      {flat.length>0&&<Link className="gs-all" href={`/?${new URLSearchParams({q:query,mode:'tree'}).toString()}`}>See all results on a page</Link>}
+      {flat.length>0&&<Link className="gs-all" href={`/?${new URLSearchParams({q:query,mode:'tree'}).toString()}`}>View all results</Link>}
     </div>}
   </div>
 }

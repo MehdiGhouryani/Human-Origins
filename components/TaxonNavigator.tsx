@@ -75,7 +75,7 @@ function TaxonNavigator({species,selectedId,onSelect,savedIds,graphIds}:Props){
             title={!isInferredNode(taxon) ? (!graphIds.has(taxon.id) ? `${taxon.short} (outside main graph)` : `Select ${taxon.short}`) : undefined}
             onKeyDown={e=>move(e,flat)}
           >
-            <span className="taxon-chip-thumb">{media&&<MediaImage src={resolveMediaSrc(media,'icon',256)} alt="" loading="lazy" sizes="48px" className="species-thumb-image" fallbackText={taxonInitials(taxon.short)}/>}</span>
+            <span className="taxon-chip-thumb">{media&&<MediaImage src={resolveMediaSrc(media,'icon',256)} alt="" loading="lazy" squareSize={48} className="species-thumb-image" fallbackText={taxonInitials(taxon.short)}/>}</span>
             <span className="taxon-chip-text"><strong>{taxon.short}</strong><small>{compactDate(taxon.date)}</small></span>
             {isInferredNode(taxon)&&<span className="taxon-chip-tag">Inferred</span>}
             {savedIds.has(taxon.id)&&<Bookmark size={12} fill="currentColor" className="taxon-chip-saved" aria-label="Saved"/>}

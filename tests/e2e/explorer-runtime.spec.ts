@@ -62,3 +62,26 @@ test('Evidence recovers shared sources after a failed request',async({page})=>{
   await expect(page.locator('.inspector .source-card').first()).toBeVisible()
   expect(attempts).toBe(2)
 })
+
+test('saved taxa survive hydration and can be removed after a reload',async({page})=>{
+  await page.goto('/',{waitUntil:'networkidle'})
+  const bookmark=page.locator('.inspector .bookmark')
+  const saved=page.locator('.taxon-chip[data-taxon="neanderthal"] .taxon-chip-saved')
+  await bookmark.click()
+  await expect(saved).toBeVisible()
+  await page.reload({waitUntil:'networkidle'})
+  await expect(saved).toBeVisible()
+  await expect(bookmark).toHaveAttribute('aria-pressed','true')
+  await bookmark.click()
+  await expect(saved).toHaveCount(0)
+})
+
+test('small mobile thumbnails use bounded image candidates',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/')
+  const icons=page.locator('.taxon-chip-thumb img')
+  await expect(icons).toHaveCount(18)
+  for(const image of await icons.all()){
+    await expect(image).toHaveAttribute('srcset',/ 1x, .* 2x$/)
+  }
+})
