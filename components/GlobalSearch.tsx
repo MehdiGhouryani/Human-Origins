@@ -2,7 +2,7 @@
 import {useEffect,useId,useMemo,useRef,useState} from 'react'
 import Link from 'next/link'
 import {ExternalLink,Search,X} from 'lucide-react'
-import {MAX_QUERY_LENGTH,SEARCH_KIND_SINGULAR,type SearchGroup} from '../features/search/targets'
+import {MAX_QUERY_LENGTH,normalizeQuery,SEARCH_KIND_SINGULAR,type SearchGroup} from '../features/search/targets'
 
 type ApiItem={id:string;title:string;subtitle?:string;href:string;external:boolean}
 type ApiGroup={kind:SearchGroup['kind'];label:string;items:ApiItem[]}
@@ -18,10 +18,12 @@ export default function GlobalSearch({initialQuery}:{initialQuery:string}){
   const [value,setValue]=useState(()=>initialQuery.slice(0,MAX_QUERY_LENGTH))
   const [result,setResult]=useState<{q:string;groups:ApiGroup[];error:boolean}>({q:'',groups:[],error:false})
   const [open,setOpen]=useState(false)
+  const [attempt,setAttempt]=useState(0)
   const [active,setActive]=useState(-1)
   const wrapRef=useRef<HTMLDivElement>(null)
   const inputRef=useRef<HTMLInputElement>(null)
-  const query=value.replace(/\s+/g,' ').trim()
+  const query=normalizeQuery(value)
+  const dismiss=()=>{setOpen(false);setActive(-1)}
   // Loading and empty states are derived, so the effect below only ever sets state from an async callback.
   const settled=result.q===query
   const status:Status=query.length<2?'idle':!settled?'loading':result.error?'error':'done'
@@ -36,16 +38,18 @@ export default function GlobalSearch({initialQuery}:{initialQuery:string}){
       try{
         const response=await fetch(`/api/search?q=${encodeURIComponent(query)}`,{signal:controller.signal})
         if(!response.ok) throw new Error(String(response.status))
-        const data=await response.json() as {groups:ApiGroup[]}
+        const data=await response.json() as {query:string;groups:ApiGroup[]}
+        if(controller.signal.aborted) return
+        if(data.query!==query) throw new Error('Search query mismatch')
         setResult({q:query,groups:data.groups,error:false});setActive(-1)
-      }catch(error){if((error as Error).name!=='AbortError') setResult({q:query,groups:[],error:true})}
+      }catch(error){if(!controller.signal.aborted&&(error as Error).name!=='AbortError') setResult({q:query,groups:[],error:true})}
     },200)
     return ()=>{window.clearTimeout(timer);controller.abort()}
-  },[open,query])
+  },[open,query,attempt])
 
   useEffect(()=>{
     if(!open) return
-    const onPointer=(event:PointerEvent)=>{if(!wrapRef.current?.contains(event.target as Node)) setOpen(false)}
+    const onPointer=(event:PointerEvent)=>{if(!wrapRef.current?.contains(event.target as Node)) dismiss()}
     document.addEventListener('pointerdown',onPointer)
     return ()=>document.removeEventListener('pointerdown',onPointer)
   },[open])
@@ -57,15 +61,24 @@ export default function GlobalSearch({initialQuery}:{initialQuery:string}){
   const onKeyDown=(event:React.KeyboardEvent<HTMLInputElement>)=>{
     if(event.key==='ArrowDown'){event.preventDefault();setOpen(true);setActive(i=>Math.min(flat.length-1,i+1))}
     else if(event.key==='ArrowUp'){event.preventDefault();setActive(i=>Math.max(-1,i-1))}
-    else if(event.key==='Escape'){if(open){event.preventDefault();setOpen(false);setActive(-1)}else if(value){setValue('')}}
+    else if(event.key==='Escape'){if(open){event.preventDefault();dismiss()}else if(value){setValue('')}}
     else if(event.key==='Enter'){const el=activeEl();if(el){event.preventDefault();el.click()}}
   }
 
   const showPanel=open&&query.length>=2
-  const live=!showPanel?'':status==='loading'?'Searching…':status==='error'?'Search is unavailable right now.':status==='done'?(flat.length?`${flat.length} results. Use the up and down arrow keys to review them.`:`No results for ${query}.`):''
+  const live=!showPanel?'':status==='loading'?'Searching…':status==='done'?(flat.length?`${flat.length} results. Use the up and down arrow keys to review them.`:`No results for ${query}.`):''
 
-  return <div className="global-search" ref={wrapRef} role="search">
-    <form className="search" action="/" method="get" onSubmit={event=>{if(activeEl()) event.preventDefault()}}>
+  return <div className="global-search" ref={wrapRef} role="search"
+    onBlur={event=>{if(event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget)) dismiss()}}
+    onKeyDown={event=>{if(event.key==='Escape'&&open&&event.target!==inputRef.current){event.preventDefault();inputRef.current?.focus();dismiss()}}}>
+    <form className="search" action="/" method="get" onSubmit={event=>{
+      if(activeEl()) event.preventDefault()
+      if(showPanel&&status==='error'){
+        event.preventDefault()
+        setResult({q:'',groups:[],error:false})
+        setAttempt(n=>n+1)
+      }
+    }}>
       <Search size={15} aria-hidden="true"/>
       <label className="sr-only" htmlFor={`${uid}-input`}>Search taxa, specimens, sites, evidence or sources</label>
       <input ref={inputRef} id={`${uid}-input`} name="q" type="search" role="combobox" aria-expanded={showPanel&&flat.length>0} aria-controls={showPanel&&flat.length>0?listId:undefined} aria-autocomplete="list" aria-activedescendant={showPanel&&active>=0&&active<flat.length?optionId(active):undefined}
@@ -78,7 +91,7 @@ export default function GlobalSearch({initialQuery}:{initialQuery:string}){
     {showPanel&&<div className="global-search-panel">
       {status==='loading'&&!flat.length&&<p className="gs-note">Searching…</p>}
       {status==='error'&&<p className="gs-note" role="alert">Search unavailable. Press Enter to retry.</p>}
-      {status==='done'&&!flat.length&&<p className="gs-note">No results for “{query}”.</p>}
+      {status==='done'&&!flat.length&&<p className="gs-note">No results found.</p>}
       {flat.length>0&&<div id={listId} role="listbox" aria-label="Search results">
         {groups.map((group,gi)=><div role="group" aria-label={group.label} key={group.kind} className="gs-group">
           <div className="gs-group-title" aria-hidden="true">{group.label}</div>

@@ -1,5 +1,5 @@
 import type {SearchResult,SearchResultKind} from '../../domain/contracts'
-import type {ExplorerBootstrap} from '../explorer/bootstrap'
+import type {SearchCatalog} from '../explorer/bootstrap'
 
 /** Where a search result leads. `external` results leave the atlas and are announced as such in the UI. */
 export type SearchTarget={href:string;external:boolean}
@@ -19,7 +19,7 @@ export function safeExternalUrl(raw:string|undefined|null):string|null{
 const internal=(params:Record<string,string>):SearchTarget=>({href:`/?${new URLSearchParams(params).toString()}`,external:false})
 
 /** Resolves a result to a destination, or null when it has none (such results are dropped, never shown as dead ends). */
-export function resolveSearchTarget(bootstrap:ExplorerBootstrap,result:SearchResult):SearchTarget|null{
+export function resolveSearchTarget(bootstrap:SearchCatalog,result:SearchResult):SearchTarget|null{
   switch(result.kind){
     case 'taxon': return bootstrap.species.some(t=>t.id===result.id)?internal({species:result.id,mode:'tree'}):null
     case 'specimen': {const s=(bootstrap.specimens??[]).find(x=>String(x.id)===result.id);return s?internal({species:String(s.taxonId),mode:'evidence'}):null}
@@ -33,7 +33,7 @@ export function resolveSearchTarget(bootstrap:ExplorerBootstrap,result:SearchRes
 }
 
 /** Groups results by type in a fixed, meaningful order, capping each group so one type cannot crowd out the rest. */
-export function groupSearchResults(bootstrap:ExplorerBootstrap,results:readonly SearchResult[],perKind=5):SearchGroup[]{
+export function groupSearchResults(bootstrap:SearchCatalog,results:readonly SearchResult[],perKind=5):SearchGroup[]{
   const groups:SearchGroup[]=[]
   const seenExternalByKind=new Map<SearchResultKind,Set<string>>()   // keep distinct source/publication records; only collapse duplicate links within a result type
   for(const kind of SEARCH_KIND_ORDER){

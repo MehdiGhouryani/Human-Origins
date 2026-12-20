@@ -1,10 +1,22 @@
 import {describe,expect,it} from 'vitest'
 import {contentCatalog} from '../content/catalog'
-import {buildExplorerBootstrap,projectResearchInputs} from '../features/explorer/bootstrap'
+import {buildExplorerBootstrap,projectResearchInputs,projectSearchCatalog} from '../features/explorer/bootstrap'
 import {buildExplorerResearchData,stripExplorerResearchData} from '../features/explorer/research-data'
-import {getExplorerSpeciesById,getExplorerClaimsForTaxon,getExplorerSpecimensForTaxon,getExplorerSourcesForTaxon,getExplorerSourceById,getExplorerProvenanceChainForClaim} from '../features/explorer/selectors'
+import {groupSearchResults} from '../features/search/targets'
+import {searchExplorerCatalog,getExplorerSpeciesById,getExplorerClaimsForTaxon,getExplorerSpecimensForTaxon,getExplorerSourcesForTaxon,getExplorerSourceById,getExplorerProvenanceChainForClaim} from '../features/explorer/selectors'
 
 describe('Explorer read model',()=>{
+  it('preserves search ranking, groups and links without the full explorer',()=>{
+    const full=buildExplorerBootstrap()
+    const catalog=projectSearchCatalog(contentCatalog)
+    for(const q of ['Dmanisi',' HOMO ','smithsonian','10.','Olduvai','Africa','zzzz']){
+      const results=searchExplorerCatalog(catalog,q,80)
+      const expected=searchExplorerCatalog(full,q,80)
+      expect(results).toEqual(expected)
+      expect(groupSearchResults(catalog,results)).toEqual(groupSearchResults(full,expected))
+    }
+  })
+
   it('matches the full research payload for every deferred request',()=>{
     const full=buildExplorerBootstrap()
     const queries=[{scope:'atlas'},{scope:'relationships'},

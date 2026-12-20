@@ -1,6 +1,6 @@
 import type {EvidenceRecord,MediaRole,ProvenanceClaim,RelationshipRecord,SearchResult,EvidenceSite,InstitutionRecord,InterpretationSetRecord,InterpretationPositionRecord,RelationshipHypothesisSetRecord,RelationshipHypothesisPositionRecord,MigrationCorridorRecord,SourceRecord} from '../../domain/contracts'
 import type {ExplorerOccurrence} from './types'
-import type {ClaimProvenanceSummary,ExplorerBootstrap,ClientPublicationRecord,ClientSourceRecord} from './bootstrap'
+import type {ClaimProvenanceSummary,ExplorerBootstrap,SearchCatalog,ClientPublicationRecord,ClientSourceRecord} from './bootstrap'
 import type {ExplorerMedia,ExplorerSpecies,ExplorerSpecimen} from './types'
 import type {ExplorerResearchData} from './research-data'
 
@@ -30,13 +30,13 @@ export const getExplorerMediaForTaxonByRole=(bootstrap:ExplorerBootstrap,id:stri
 export const getExplorerTaxonNamesForTaxon=(bootstrap:ExplorerBootstrap,id:string)=> (bootstrap.researchIndexes.taxonNamesByTaxonId[id]??[]).map(position=>bootstrap.taxonNames[position])
 export const getExplorerSiteContextsForSite=(bootstrap:ExplorerBootstrap,id:string,researchData?:ExplorerResearchData)=>researchData?researchData.siteContexts.filter(context=>String(context.siteId)===id):(bootstrap.researchIndexes.siteContextsBySiteId[id]??[]).map(position=>bootstrap.siteContexts?.[position]).filter((item):item is NonNullable<typeof item>=>item!==undefined)
 export const getExplorerMaterialEntityById=(bootstrap:ExplorerBootstrap,id:string,researchData?:ExplorerResearchData)=>researchData?researchData.materialEntities.find(item=>String(item.id)===id):(bootstrap.indexes.materialEntitiesById[id]===undefined?undefined:bootstrap.materialEntities?.[bootstrap.indexes.materialEntitiesById[id]])
-export const getExplorerPublicationById=(bootstrap:ExplorerBootstrap,id:string,researchData?:ExplorerResearchData):ClientPublicationRecord|undefined=>researchData?.publications.find(item=>String(item.id)===id)??(bootstrap.indexes.publicationsById[id]===undefined?undefined:bootstrap.publications?.[bootstrap.indexes.publicationsById[id]])
+export const getExplorerPublicationById=(bootstrap:SearchCatalog,id:string,researchData?:ExplorerResearchData):ClientPublicationRecord|undefined=>researchData?.publications.find(item=>String(item.id)===id)??(bootstrap.indexes.publicationsById[id]===undefined?undefined:bootstrap.publications?.[bootstrap.indexes.publicationsById[id]])
 export const getExplorerInstitutionById=(bootstrap:ExplorerBootstrap,id:string):InstitutionRecord|undefined=>{
   const position=indices(bootstrap).institutionsById[id]
   return position===undefined?undefined:bootstrap.institutions[position]
 }
 export const getExplorerOccurrenceById=(bootstrap:ExplorerBootstrap,id:string,researchData?:ExplorerResearchData):ExplorerOccurrence|undefined=>researchData?.occurrences.find(item=>String(item.id)===id)??(bootstrap.indexes.occurrencesById[id]===undefined?undefined:bootstrap.occurrences?.[bootstrap.indexes.occurrencesById[id]])
-export const getExplorerPublicationForSource=(bootstrap:ExplorerBootstrap,source:ClientSourceRecord,researchData?:ExplorerResearchData):ClientPublicationRecord|undefined=>source.publicationId?getExplorerPublicationById(bootstrap,String(source.publicationId),researchData):undefined
+export const getExplorerPublicationForSource=(bootstrap:SearchCatalog,source:ClientSourceRecord,researchData?:ExplorerResearchData):ClientPublicationRecord|undefined=>source.publicationId?getExplorerPublicationById(bootstrap,String(source.publicationId),researchData):undefined
 export const getExplorerSourceById=(bootstrap:ExplorerBootstrap,id:string,researchData?:ExplorerResearchData):ClientSourceRecord|undefined=>researchData?.sources.find(item=>String(item.id)===id)??(bootstrap.indexes.sourcesById[id]===undefined?undefined:bootstrap.sources?.[bootstrap.indexes.sourcesById[id]])
 export const getExplorerEvidenceById=(bootstrap:ExplorerBootstrap,id:string):EvidenceRecord|undefined=>{
   const position=indices(bootstrap).evidenceById[id]
@@ -72,8 +72,7 @@ export const getExplorerProvenanceChainForClaim=(bootstrap:ExplorerBootstrap,cla
   bootstrap.provenanceChains[claimId]
 
 const normalize=(value:string)=>value.trim().toLowerCase()
-const scoreText=(query:string,...fields:string[]):number=>{
-  const q=normalize(query)
+const scoreText=(q:string,...fields:string[]):number=>{
   const normalizedFields=fields.map(normalize)
   const hay=normalizedFields.join(' ')
   if(hay===q) return 1
@@ -83,8 +82,8 @@ const scoreText=(query:string,...fields:string[]):number=>{
   return 0
 }
 
-export function searchExplorerCatalog(bootstrap:ExplorerBootstrap,query:string,limit=16):SearchResult[]{
-  const q=query.trim()
+export function searchExplorerCatalog(bootstrap:SearchCatalog,query:string,limit=16):SearchResult[]{
+  const q=normalize(query)
   if(!q) return []
   const results:SearchResult[]=[]
   for(const item of bootstrap.species){const score=scoreText(q,item.name,item.short,item.group,item.description,item.date);if(score)results.push({id:item.id,kind:'taxon',title:item.name,subtitle:item.date,score})}

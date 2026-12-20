@@ -247,19 +247,8 @@ function buildIndexes(species:readonly ExplorerSpecies[],catalog:ContentCatalog)
   })
 }
 
-function projectResearchRecords(contentCatalog:ContentCatalog,request?:ExplorerResearchRequest){
-  // Client projection (phase 7.3): fields no browser component reads are not sent (see the Client* types above).
-  const sources:readonly ClientSourceRecord[]=contentCatalog.sources.map(item=>withoutKeys(item,['identifiers']))
-  const publications:readonly ClientPublicationRecord[]=contentCatalog.publications.map(item=>withoutKeys(item,['identifiers','contributors','note','verifiedOn','verification']))
-  if(request?.scope==='relationships') return {sources,publications}
-  const sites=contentCatalog.siteViews.map(item=>({...item,id:asSiteId(String(item.id)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id))),relatedTaxonIds:item.relatedTaxonIds.map(id=>asTaxonId(String(id)))}))
-  const siteContexts=contentCatalog.siteContexts
-  if(request?.scope==='atlas') return {sources,publications,sites,siteContexts}
-
-  const selected=<T extends {taxonId:string}>(items:readonly T[])=>request?.scope==='taxon'
-    ?items.filter(item=>String(item.taxonId)===request.taxonId)
-    :items
-  const specimens:ExplorerSpecimen[]=selected(contentCatalog.specimens).map(record=>{
+function projectSpecimens(contentCatalog:ContentCatalog,records:ContentCatalog['specimens']):ExplorerSpecimen[]{
+  return records.map(record=>{
     const source=contentCatalog.sources.find(item=>record.sourceIds.some(sourceId=>String(sourceId)===String(item.id)))
     const site=contentCatalog.sites.find(item=>String(item.id)===String(record.siteId))
     const material=contentCatalog.materialEntities.find(item=>String(item.id)===String(record.materialEntityId))
@@ -280,6 +269,40 @@ function projectResearchRecords(contentCatalog:ContentCatalog,request?:ExplorerR
       objectIdentifier:material?.objectIdentifier,
     }
   })
+}
+
+const oldestFirst=(a:Pick<ExplorerSpecies,'id'|'start'|'end'>,b:Pick<ExplorerSpecies,'id'|'start'|'end'>)=>
+  b.start-a.start||a.end-b.end||a.id.localeCompare(b.id)
+
+export type SearchCatalog=Pick<ExplorerBootstrap,'sites'|'specimens'|'evidence'|'claims'|'institutions'|'sources'|'publications'> & {
+  species:readonly Pick<ExplorerSpecies,'id'|'name'|'short'|'group'|'description'|'date'>[]
+  indexes:Pick<ExplorerBootstrapIndexes,'publicationsById'>
+}
+
+export function projectSearchCatalog(catalog:ContentCatalog):SearchCatalog{
+  const {taxa,siteViews:sites,evidence,claims,institutions,sources,publications}=catalog
+  const publicationsById=Object.fromEntries(publications.map((item,index)=>[item.id,index]))
+  return {
+    species:[...taxa].sort(oldestFirst),
+    specimens:projectSpecimens(catalog,catalog.specimens),
+    sites,evidence,claims,institutions,sources,publications,
+    indexes:{publicationsById},
+  }
+}
+
+function projectResearchRecords(contentCatalog:ContentCatalog,request?:ExplorerResearchRequest){
+  // Client projection (phase 7.3): fields no browser component reads are not sent (see the Client* types above).
+  const sources:readonly ClientSourceRecord[]=contentCatalog.sources.map(item=>withoutKeys(item,['identifiers']))
+  const publications:readonly ClientPublicationRecord[]=contentCatalog.publications.map(item=>withoutKeys(item,['identifiers','contributors','note','verifiedOn','verification']))
+  if(request?.scope==='relationships') return {sources,publications}
+  const sites=contentCatalog.siteViews.map(item=>({...item,id:asSiteId(String(item.id)),sourceIds:item.sourceIds.map(id=>asSourceId(String(id))),relatedTaxonIds:item.relatedTaxonIds.map(id=>asTaxonId(String(id)))}))
+  const siteContexts=contentCatalog.siteContexts
+  if(request?.scope==='atlas') return {sources,publications,sites,siteContexts}
+
+  const selected=<T extends {taxonId:string}>(items:readonly T[])=>request?.scope==='taxon'
+    ?items.filter(item=>String(item.taxonId)===request.taxonId)
+    :items
+  const specimens=projectSpecimens(contentCatalog,selected(contentCatalog.specimens))
   const occurrences:ExplorerOccurrence[]=selected(contentCatalog.occurrences).map(record=>({
     ...record,
     id:String(asOccurrenceId(String(record.id))),
@@ -305,7 +328,7 @@ export function buildExplorerBootstrap(contentCatalog:ContentCatalog=baseCatalog
   const mediaLookup=new Map(media.map(item=>[String(item.id),item]))
   const sourceIds=new Set(contentCatalog.sources.map(item=>String(item.id)))
   const {institutions,collections}=contentCatalog
-  const species=contentCatalog.taxa.map(taxon=>toExplorerSpecies(taxon,mediaLookup,sourceIds)).sort((a,b)=>b.start-a.start||a.end-b.end||a.id.localeCompare(b.id))
+  const species=contentCatalog.taxa.map(taxon=>toExplorerSpecies(taxon,mediaLookup,sourceIds)).sort(oldestFirst)
   const migrationCorridors:MigrationCorridorRecord[]=contentCatalog.migrationCorridors.map(record=>({
     ...record,
     id:asMigrationCorridorId(String(record.id)),
