@@ -4,8 +4,8 @@ import {DatabaseSync} from 'node:sqlite'
 import {cpSync,existsSync,mkdirSync,renameSync,rmSync} from 'node:fs'
 import {basename,dirname,join,resolve} from 'node:path'
 
-const dbPath=resolve(process.env.CMS_DB_PATH ?? '.cms-data/cms.sqlite')
-const mediaDir=resolve(process.env.CMS_MEDIA_DIR ?? '.cms-data/media')
+const dbPath=resolve(process.env.CMS_DB_PATH?.trim() || '.cms-data/cms.sqlite')
+const mediaDir=resolve(process.env.CMS_MEDIA_DIR?.trim() || '.cms-data/media')
 const stamp=new Date().toISOString().replace(/[:.]/g,'-')
 const target=resolve(process.argv[2] ?? join('backups',stamp))
 
@@ -30,7 +30,7 @@ try{
     let variants
     try{variants=JSON.parse(row.variants)}catch{throw new Error(`Invalid media variant metadata in row ${row.id}.`)}
     for(const variant of variants){
-      const match=typeof variant.src==='string' && variant.src.match(/^\\/cms-media\\/([a-z0-9-]+)\\/([a-z0-9-]+\\.webp)$/)
+      const match=typeof variant.src==='string' && variant.src.match(/^\/cms-media\/([a-z0-9-]+)\/([a-z0-9-]+\.webp)$/)
       if(!match || match[1]!==row.id || !existsSync(join(staging,'media',match[1],match[2]))){
         throw new Error(`Backup is incomplete: ${row.id} references missing media ${String(variant.src)}.`)
       }

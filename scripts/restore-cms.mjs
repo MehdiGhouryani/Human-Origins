@@ -23,7 +23,7 @@ db.close()
 for(const row of rows){
   const variants=JSON.parse(row.variants)
   for(const variant of variants){
-    const match=typeof variant.src==='string'&&variant.src.match(/^\\/cms-media\\/([a-z0-9-]+)\\/([a-z0-9-]+\\.webp)$/)
+      const match=typeof variant.src==='string' && variant.src.match(/^\/cms-media\/([a-z0-9-]+)\/([a-z0-9-]+\.webp)$/)
     if(!match||match[1]!==row.id||!existsSync(join(mediaPath,match[1],match[2]))){
       throw new Error(`Backup is incomplete: ${row.id} references missing media ${String(variant.src)}.`)
     }
