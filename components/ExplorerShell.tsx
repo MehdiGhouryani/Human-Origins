@@ -1,6 +1,6 @@
 'use client'
 
-import {useCallback,useEffect,useMemo,useRef,useState,useSyncExternalStore,type KeyboardEvent as ReactKeyboardEvent} from 'react'
+import {memo,type CSSProperties,useCallback,useEffect,useMemo,useRef,useState,useSyncExternalStore,type KeyboardEvent as ReactKeyboardEvent} from 'react'
 import dynamic from 'next/dynamic'
 import {ChevronRight,Clock3,Globe2,GitBranch,GitCompare,Pause,Play} from 'lucide-react'
 import {getExplorerSourceById,getExplorerClaimsForTaxon} from '../features/explorer/selectors'
@@ -12,6 +12,7 @@ import {useBookmarks} from '../features/bookmarks/useBookmarks'
 import {getCopy} from '../content/copy-registry'
 import {useExplorerController} from '../features/explorer/useExplorerController'
 import {useExplorerResearchData} from '../features/explorer/useResearchData'
+import type {ExplorerSpecies} from '../features/explorer/types'
 import type {ExplorerState} from '../features/explorer/state'
 
 const EvolutionGraph=dynamic(()=>import('./EvolutionGraph'),{loading:()=><div className="atlas-graph-loading" aria-hidden="true"/>})
@@ -22,10 +23,10 @@ const FamilyView=dynamic(()=>import('./FamilyView'))
 import ResearchNotice from './ResearchNotice'
 import RelationshipLegend from './RelationshipLegend'
 const RelationshipTable=dynamic(()=>import('./RelationshipTable'))
-const Inspector=dynamic(()=>import('./Inspector'))
+const Inspector=memo(dynamic(()=>import('./Inspector')))
 const CompareMatrix=dynamic(()=>import('./CompareMatrix'))
 const MigrationGlobe=dynamic(()=>import('./MigrationGlobe'))
-const SpeciesJourney=dynamic(()=>import('./SpeciesJourney'))
+const SpeciesJourney=memo(dynamic(()=>import('./SpeciesJourney')))
 
 const INSPECTOR_WIDE_QUERY='(min-width: 1024px)'
 function subscribeInspectorViewport(onChange:()=>void){
@@ -36,8 +37,75 @@ function subscribeInspectorViewport(onChange:()=>void){
 const getInspectorViewport=()=>window.matchMedia(INSPECTOR_WIDE_QUERY).matches
 const getServerInspectorViewport=()=>false
 
+type TimelineProps={species:readonly ExplorerSpecies[];age:number;onSelect:(id:string)=>void}
+
+const TimelineRow=memo(function TimelineRow({item,active,onSelect}:{
+  item:ExplorerSpecies;active:boolean;onSelect:TimelineProps['onSelect']
+}){
+  const left=ageMaToFraction(item.start)*100
+  const right=ageMaToFraction(item.end)*100
+  const label=`${item.name}, ${item.date}${active?', alive at the selected time':''}`
+  return <button type="button" className={active?'active':''} onClick={()=>onSelect(item.id)} aria-label={label}>
+    <span>{item.short}</span>
+    <i><b style={{left:`${left}%`,width:`${Math.max(.8,right-left)}%`}}/><em/></i>
+  </button>
+})
+
+const axisLabels=TIME_AXIS_ANCHORS_MA.map(anchor=>
+  <small key={anchor} style={{left:`${ageMaToSlider(anchor)}%`}}>{formatAxisAnchor(anchor)}</small>)
+const ticks=TIME_AXIS_ANCHORS_MA.map(anchor=>
+  <span key={anchor} style={{left:`${ageMaToSlider(anchor)}%`}}>{formatAxisAnchor(anchor)}</span>)
+
+function Timeline({species,age,onSelect}:TimelineProps){
+  const rows=useMemo(()=>orderTaxa(species.filter(t=>!isInferredNode(t))),[species])
+  const position={'--timeline-position':`${ageMaToSlider(age)}%`} as CSSProperties
+  return <div className="timeline-view" style={position}>
+    <div className="view-kicker">TEMPORAL LAYER</div>
+    <h3>Who was alive at <em>{formatAgeMa(age)}</em>?</h3>
+    <p>Each bar spans a taxon’s documented time range on the same deep-time scale as the tree. Highlighted rows were alive at the selected moment.</p>
+    <div className="timeline-scale" aria-hidden="true"><span/><div>{axisLabels}<i/></div></div>
+    <div className="timeline-rows">
+      {rows.map(item=><TimelineRow key={item.id} item={item} active={age<=item.start&&age>=item.end} onSelect={onSelect}/>)}
+    </div>
+  </div>
+}
+
+const EvidenceLibrary=memo(function EvidenceLibrary({bootstrap,current}:{bootstrap:ExplorerBootstrap;current:ExplorerSpecies}){
+  const evidence=useExplorerResearchData({scope:'taxon',taxonId:current.id})
+  const claims=getExplorerClaimsForTaxon(bootstrap,current.id)
+  return <div className="evidence-library-view">
+    <div className="view-kicker">CLAIMS AND EVIDENCE · {current.short}</div>
+    <h3>{getCopy(bootstrap.copy,'evidence.heading')}</h3>
+    <p>{getCopy(bootstrap.copy,'evidence.intro')}</p>
+    <ResearchNotice result={evidence}/>
+    <div className="evidence-library-cards">
+      {claims.map(claim=>{
+        const sources=claim.sourceIds.map(id=>getExplorerSourceById(bootstrap,id,evidence.data)).filter(source=>source!==undefined)
+        const link=(source:typeof sources[number])=><a key={source.id} href={source.url} target="_blank" rel="noreferrer">
+          <span>{source.title}</span><ChevronRight size={13}/>
+        </a>
+        return <article className="evidence-claim-card" key={claim.id}>
+          <div className="evidence-claim-top">
+            <span className={`claim-status ${claimStatusTone[claim.status]}`}>{claimStatusLabel[claim.status]}</span>
+            <small>{claim.scope}</small>
+          </div>
+          <strong>{claim.statement}</strong>
+          <div className="evidence-claim-sources">
+            {sources.slice(0,2).map(link)}
+            {sources.length>2&&<details className="evidence-more-sources">
+              <summary>More sources ({sources.length-2})</summary>
+              <div className="evidence-more-sources-list">{sources.slice(2).map(link)}</div>
+            </details>}
+          </div>
+        </article>
+      })}
+    </div>
+    <div className="evidence-integrity"><b>Evidence standard</b><span>No source → no factual claim. Interpretive synthesis remains labeled, and missing specimen imagery stays missing instead of being replaced by a generic reconstruction.</span></div>
+  </div>
+})
+
 export default function ExplorerShell({bootstrap,initialState}:{bootstrap:ExplorerBootstrap;initialState?:Partial<ExplorerState>}){
-  const {bootstrap:immutableBootstrap,state,setState,current,age,explorerSpecies,setMode,setSelected,setCompare}=useExplorerController(bootstrap,initialState)
+  const {bootstrap:immutableBootstrap,state,setState,current,age,timeLabel,explorerSpecies,setMode,setSelected,setCompare}=useExplorerController(bootstrap,initialState)
   const inspectorWide=useSyncExternalStore(subscribeInspectorViewport,getInspectorViewport,getServerInspectorViewport)
   // On narrow screens the profile is a bottom sheet; on wide screens it is always shown and this flag is unused.
   const [sheetOpen,setSheetOpen]=useState(false)
@@ -50,7 +118,9 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
   const savedIds=useMemo(()=>new Set(bookmarks.items.map(i=>i.id)),[bookmarks.items])
   // The taxa drawn on the main graph; the navigator labels the others.
   const graphIds=useMemo(()=>new Set(immutableBootstrap.graph.taxonIds),[immutableBootstrap])
-  const timelineSpecies=useMemo(()=>orderTaxa(explorerSpecies.filter(t=>!isInferredNode(t))),[explorerSpecies])
+  const {toggle}=bookmarks
+  const toggleBookmark=useCallback(()=>toggle(current.id),[toggle,current.id])
+  const revealSite=useCallback((id:string)=>setState(prev=>({...prev,focusSite:id,mode:'migration',journey:false})),[setState])
   const clades=useMemo(()=>groupTaxaByClade(explorerSpecies),[explorerSpecies])
   const presentRelations=useMemo(()=>new Set<string>(immutableBootstrap.relationships.map(r=>r.relation)),[immutableBootstrap])
 
@@ -76,7 +146,6 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
   const coexisting=taxaAliveAt(explorerSpecies,age)
   // Migration is a map-first stage with its own story timeline: the species rail, global timebar and milestones stay out of its way.
   const atlasMode=!state.journey&&state.mode==='migration'
-  const evidence=useExplorerResearchData({scope:'taxon',taxonId:current.id},!state.journey&&state.mode==='evidence')
   const {data:atlasResearchData}=useExplorerResearchData({scope:'atlas'},atlasMode)
   const {data:relationshipResearchData}=useExplorerResearchData({scope:'relationships'},!state.journey&&state.mode==='tree')
   const migrationSpecies=useMemo(()=>explorerSpecies.map(species=>({id:species.id,label:species.short})),[explorerSpecies])
@@ -122,7 +191,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
 
 
     {!state.journey&&state.mode==='compare'?<main className="compare-stage">{modeTabBar}<div id="explorer-stage"><CompareMatrix bootstrap={immutableBootstrap} selectedIds={state.compare} onChange={setCompare}/></div></main>:<main className={`workspace with-inspector${sheetOpen?' sheet-open':''}`}>
-      <div className="sr-only" aria-live="polite" aria-atomic="true">Viewing {current?.name ?? 'species'} in {state.mode} mode.</div>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">Viewing {current?.name ?? 'species'} in {state.journey?'Journey':state.mode} mode.</div>
       <section className="tree-panel" aria-label="Human Origins explorer">
         {state.query&&<SearchResultsPanel query={state.query} onClear={()=>setState(previous=>({...previous,query:''}))} onSelectTaxon={selectFromSearch}/>}
         {modeTabBar}
@@ -131,13 +200,9 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
 
         <div id="explorer-stage" className={`tree-shell ${!state.journey&&state.mode==='tree'?'is-tree':'is-panel'} ${!state.journey&&state.mode==='evidence'?'is-evidence':''}`}>
           {!state.journey&&state.mode==='tree'&&<><div className="graph-region"><EvolutionGraph bootstrap={immutableBootstrap} researchData={relationshipResearchData} selected={state.selectedId} setSelected={handleSelectSpecies} time={state.time} pinnedRelationId={pinnedRelationId} onPinRelation={setPinnedRelationId}/></div><FamilyView bootstrap={immutableBootstrap} taxonId={state.selectedId} onSelect={handleSelectSpecies}/></>}
-          {!state.journey&&state.mode==='timeline'&&<div className="timeline-view"><div className="view-kicker">TEMPORAL LAYER</div><h3>Who was alive at <em>{formatAgeMa(age)}</em>?</h3><p>Each bar spans a taxon’s documented time range on the same deep-time scale as the tree. Highlighted rows were alive at the selected moment.</p><div className="timeline-scale" aria-hidden="true"><span/><div>{TIME_AXIS_ANCHORS_MA.map(anchor=><small key={anchor} style={{left:`${ageMaToFraction(anchor)*100}%`}}>{formatAxisAnchor(anchor)}</small>)}<i style={{left:`${ageMaToFraction(age)*100}%`}}/></div></div><div className="timeline-rows">{timelineSpecies.map(s=>{const active=age<=s.start&&age>=s.end;const left=ageMaToFraction(s.start)*100;const right=ageMaToFraction(s.end)*100;return <button type="button" key={s.id} className={active?'active':''} onClick={()=>handleSelectSpecies(s.id)} aria-label={`${s.name}, ${s.date}${active?', alive at the selected time':''}`}><span>{s.short}</span><i><b style={{left:`${left}%`,width:`${Math.max(.8,right-left)}%`}}/><em style={{left:`${ageMaToFraction(age)*100}%`}}/></i></button>})}</div></div>}
+          {!state.journey&&state.mode==='timeline'&&<Timeline species={explorerSpecies} age={age} onSelect={handleSelectSpecies}/>}
           {state.journey&&<SpeciesJourney species={current} bootstrap={immutableBootstrap}/>} 
-          {!state.journey&&state.mode==='evidence'&&<div className="evidence-library-view"><div className="view-kicker">CLAIMS AND EVIDENCE · {current.short}</div><h3>{getCopy(immutableBootstrap.copy,'evidence.heading')}</h3><p>{getCopy(immutableBootstrap.copy,'evidence.intro')}</p><ResearchNotice result={evidence}/><div className="evidence-library-cards">{getExplorerClaimsForTaxon(immutableBootstrap,current.id).map(claim=><article className="evidence-claim-card" key={claim.id}><div className="evidence-claim-top"><span className={`claim-status ${claimStatusTone[claim.status]}`}>{claimStatusLabel[claim.status]}</span><small>{claim.scope}</small></div><strong>{claim.statement}</strong><div className="evidence-claim-sources">{(()=>{
-            const sources=claim.sourceIds.map(id=>getExplorerSourceById(immutableBootstrap,id,evidence.data)).filter(source=>source!==undefined)
-            const link=(source:NonNullable<typeof sources[number]>)=><a key={source.id} href={source.url} target="_blank" rel="noreferrer"><span>{source.title}</span><ChevronRight size={13}/></a>
-            return <>{sources.slice(0,2).map(link)}{sources.length>2&&<details className="evidence-more-sources"><summary>More sources ({sources.length-2})</summary><div className="evidence-more-sources-list">{sources.slice(2).map(link)}</div></details>}</>
-          })()}</div></article>)}</div><div className="evidence-integrity"><b>Evidence standard</b><span>No source → no factual claim. Interpretive synthesis remains labeled, and missing specimen imagery stays missing instead of being replaced by a generic reconstruction.</span></div></div>}
+          {!state.journey&&state.mode==='evidence'&&<EvidenceLibrary bootstrap={immutableBootstrap} current={current}/>}
           {atlasMode&&<MigrationGlobe bootstrap={immutableBootstrap} researchData={atlasResearchData} time={age} selected={state.selectedId} speciesOptions={migrationSpecies} onSelectSpecies={handleSelectSpecies} onTimeChange={jumpToAge} focusSite={state.focusSite} onFocused={()=>setState(prev=>({...prev,focusSite:null}))} temporalMode={state.temporalMode ?? 'trail'} onTemporalModeChange={(mode)=>setState(prev=>({...prev,temporalMode:mode}))}/>}
         </div>
         {!atlasMode&&state.mode!=='evidence'&&<div className="model-note">Scientific framing: each species sits at its first appearance in the fossil record; branches are contextual or possible relationships, not guaranteed direct ancestry. Migration lines are generalized population corridors.</div>}
@@ -146,8 +211,8 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
         {!atlasMode&&<>
         <div className="timebar">
           <button type="button" className="play" onClick={()=>setState(prev=>({...prev,playing:!prev.playing}))} aria-label={state.playing?'Pause time':'Play time'}>{state.playing?<Pause size={18}/>:<Play size={18}/>}</button>
-          <div className="time-readout"><strong>{formatAgeMa(age)}</strong><small>{coexisting.length?`Coexisting: ${coexisting.map(s=>s.short).join(' · ')}`:'Deep-time control · nonlinear scale'}</small></div>
-          <div className="scrubber"><div className="ticks" aria-hidden="true">{TIME_AXIS_ANCHORS_MA.map(anchor=><span key={anchor} style={{left:`${ageMaToSlider(anchor)}%`}}>{formatAxisAnchor(anchor)}</span>)}</div><input aria-label="Time travel" aria-valuetext={formatAgeMa(age)} type="range" min="0" max="100" step="0.1" value={state.time} onChange={e=>setState(prev=>({...prev,time:+e.target.value}))}/></div>
+          <div className="time-readout"><strong>{timeLabel}</strong><small>{coexisting.length?`Coexisting: ${coexisting.map(s=>s.short).join(' · ')}`:'Deep-time control · nonlinear scale'}</small></div>
+          <div className="scrubber"><div className="ticks" aria-hidden="true">{ticks}</div><input aria-label="Time travel" aria-valuetext={timeLabel} type="range" min="0" max="100" step="0.1" value={state.time} onChange={event=>{const time=event.currentTarget.valueAsNumber;setState(prev=>({...prev,time,playing:false}))}}/></div>
           {(state.journey||state.mode!=='migration')&&<button type="button" className="world" onClick={()=>setMode('migration')}><Globe2 size={15}/> View World at This Time</button>}
         </div>
         {state.mode==='evidence'
@@ -156,7 +221,7 @@ export default function ExplorerShell({bootstrap,initialState}:{bootstrap:Explor
         </>}
       </section>
 
-      {(inspectorWide||inspectorMounted)&&<Inspector bootstrap={immutableBootstrap} species={current} bookmarked={bookmarks.has(current.id)} onToggleBookmark={()=>bookmarks.toggle(current.id)} open={sheetOpen} onClose={closeSheet} onRevealSite={(id)=>setState(prev=>({...prev,focusSite:id,mode:'migration',journey:false}))}/>} 
+      {(inspectorWide||inspectorMounted)&&<Inspector bootstrap={immutableBootstrap} species={current} bookmarked={bookmarks.has(current.id)} onToggleBookmark={toggleBookmark} open={sheetOpen} onClose={closeSheet} onRevealSite={revealSite}/>}
     </main>}
 
     <footer id="about" className="evidence-strip"><div><b>◉</b><strong>Fossil Record</strong></div><div><b>〽</b><strong>Genetic Evidence</strong></div><div><b>◈</b><strong>Archaeology</strong></div><div><b>▤</b><strong>Geology & Dating</strong></div><em>Evidence · interpretation · provenance</em></footer>

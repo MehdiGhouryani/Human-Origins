@@ -99,3 +99,43 @@ test('mobile home defers the italic face until a view needs it',async({page})=>{
   await expect(page.locator('.hero .tagline')).toBeVisible()
   await expect.poll(()=>italic.length).toBe(1)
 })
+
+test('scrubbing pauses playback and keeps all timeline markers aligned',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/?mode=timeline&time=20',{waitUntil:'networkidle'})
+  const slider=page.getByRole('slider',{name:'Time travel'})
+  await page.getByRole('button',{name:'Play time',exact:true}).click()
+  await expect(slider).not.toHaveValue('20')
+  await slider.fill('66')
+  await expect(page.getByRole('button',{name:'Play time',exact:true})).toBeVisible()
+  await expect(page.locator('.timeline-view h3 em')).toHaveText('500 ka ago')
+  await expect.poll(()=>new URL(page.url()).searchParams.get('time')).toBe('66')
+  for(const value of [0,40,100]){
+    await slider.fill(String(value))
+    const markers=page.locator('.timeline-scale i,.timeline-rows em')
+    const positions=await markers.evaluateAll(items=>items.map(item=>{
+      const track=item.parentElement!.getBoundingClientRect()
+      return Math.round(100*(item.getBoundingClientRect().left-track.left)/track.width)
+    }))
+    expect(positions.length).toBeGreaterThan(1)
+    expect([...new Set(positions)]).toEqual([value])
+  }
+  await expect(page.locator('.timeline-rows button.active').first()).toHaveAccessibleName(/alive at the selected time/)
+})
+
+test('hiding the page stops the global clock until explicitly restarted',async({page})=>{
+  await page.goto('/?mode=timeline&time=20',{waitUntil:'networkidle'})
+  const play=page.getByRole('button',{name:'Play time',exact:true})
+  await play.click()
+  await expect(page.getByRole('slider',{name:'Time travel'})).not.toHaveValue('20')
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:true})
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(play).toBeVisible()
+  await page.evaluate(()=>{
+    Reflect.deleteProperty(document,'hidden')
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(play).toBeVisible()
+})

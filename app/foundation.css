@@ -499,6 +499,7 @@
 .timeline-scale i,
 .timeline-rows button i em {
   position: absolute;
+  left: var(--timeline-position);
   top: -3px;
   bottom: -3px;
   width: 1px;

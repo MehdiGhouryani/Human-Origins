@@ -133,15 +133,21 @@ export function useExplorerController(bootstrap:ExplorerBootstrap,initialState:P
 
   useEffect(()=>{
     if(!state.playing) return
-    const id=window.setInterval(writeUrl,300)
-    return ()=>window.clearInterval(id)
-  },[state.playing,writeUrl])
-
-  useEffect(()=>{
-    if(!state.playing) return
-    const id=window.setInterval(()=>commit(prev=>({...prev,time:prev.time>=100?0:Math.min(100,prev.time+0.6)})),80)
-    return ()=>window.clearInterval(id)
-  },[state.playing,commit])
+    const pauseWhenHidden=()=>{
+      if(document.hidden) commit(prev=>({...prev,playing:false}))
+    }
+    document.addEventListener('visibilitychange',pauseWhenHidden)
+    const sync=window.setInterval(writeUrl,300)
+    const tick=window.setInterval(()=>commit(prev=>{
+      if(!prev.playing) return prev
+      return {...prev,time:prev.time>=100?0:Math.min(100,prev.time+0.6)}
+    }),80)
+    return ()=>{
+      window.clearInterval(sync)
+      window.clearInterval(tick)
+      document.removeEventListener('visibilitychange',pauseWhenHidden)
+    }
+  },[state.playing,commit,writeUrl])
 
   const current=getExplorerSpeciesById(immutableBootstrap,state.selectedId)
   const age=sliderToAgeMa(state.time)
