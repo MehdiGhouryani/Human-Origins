@@ -1,5 +1,4 @@
 import './species.css'
-import './species-page.css'
 import type {ReactNode} from 'react'
 import SiteHeader from '../../components/SiteHeader'
 
